@@ -1,0 +1,26 @@
+import { fixtures } from './fixtures.js';
+
+export function checkImpact(run, detection) {
+  const specification = fixtures[run.fixtureId];
+  if (!specification) throw new Error(`Unknown fixture: ${run.fixtureId}`);
+  const segments = Array.isArray(run.path) ? run.path : run.path.split('.');
+  const focused = segments.length === 2 && segments[0] === '__proto__' && segments[1] === specification.target;
+  const expectedDecision = focused ? specification.focusedDecision : specification.baselineDecision;
+  const expectedDeletion = focused && specification.focusedDeletion;
+  const baselineDecision = run.control.decision;
+  const observedDecision = run.test.decision;
+  const decisionChanged = baselineDecision !== observedDecision;
+  return {
+    expectedDeletion,
+    observedDeletion: detection.changes.removed.includes(specification.target),
+    expectedBaselineDecision: specification.baselineDecision,
+    observedBaselineDecision: baselineDecision,
+    expectedDecision,
+    observedDecision,
+    decisionChanged,
+    securityEffect: detection.changes.removed.length > 0 && decisionChanged,
+    expectationsMet: baselineDecision === specification.baselineDecision &&
+      observedDecision === expectedDecision &&
+      (detection.changes.removed.includes(specification.target)) === expectedDeletion,
+  };
+}
