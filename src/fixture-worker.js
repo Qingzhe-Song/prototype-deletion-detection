@@ -1,12 +1,14 @@
 import { fixtures } from './fixtures.js';
+import { packageFixtures } from './package-fixtures.js';
 
 const [fixtureId, pathJson, applyFlag] = process.argv.slice(2);
-if (!Object.hasOwn(fixtures, fixtureId)) {
+const specification = fixtures[fixtureId] ?? packageFixtures[fixtureId];
+if (!specification) {
   process.stderr.write(`Unknown fixture: ${fixtureId}\n`);
   process.exitCode = 2;
 } else {
-  const fixtureModule = await import(fixtures[fixtureId].module);
-  const fixture = fixtureModule.createFixture();
+  const fixtureModule = await import(specification.module);
+  const fixture = fixtureModule.createFixture(fixtureId);
   const before = Object.getOwnPropertyNames(fixture.prototype);
   let operationError = null;
   if (applyFlag === 'apply') {

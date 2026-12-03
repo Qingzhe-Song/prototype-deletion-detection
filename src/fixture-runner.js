@@ -1,11 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fixtures } from './fixtures.js';
+import { packageFixtures } from './package-fixtures.js';
 
 const worker = fileURLToPath(new URL('./fixture-worker.js', import.meta.url));
 
 function execute(fixtureId, path, apply) {
-  if (!Object.hasOwn(fixtures, fixtureId)) throw new Error(`Unknown fixture: ${fixtureId}`);
+  if (!Object.hasOwn(fixtures, fixtureId) && !Object.hasOwn(packageFixtures, fixtureId)) {
+    throw new Error(`Unknown fixture: ${fixtureId}`);
+  }
   const result = spawnSync(process.execPath, [worker, fixtureId, JSON.stringify(path), apply ? 'apply' : 'control'], {
     encoding: 'utf8',
     timeout: 5000,
