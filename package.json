@@ -13,8 +13,8 @@
     "evaluate:lodash": "node scripts/evaluate-lodash.js"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
-    "eslint": "9.39.5",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
     "globals": "16.5.0",
     "lodash-41721": "npm:lodash@4.17.21",
     "lodash-41723": "npm:lodash@4.17.23",
