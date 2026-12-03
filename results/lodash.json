@@ -1,0 +1,89 @@
+{
+  "command": "npm run evaluate:lodash",
+  "nodeVersion": "v24.12.0",
+  "budgetDefinition": "One paired control and treated process per case.",
+  "cases": [
+    {
+      "fixtureId": "lodash-41721-string",
+      "package": "lodash",
+      "version": "4.17.21",
+      "function": "unset",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "observedDecision": "deny",
+      "securityEffect": true,
+      "expectationsMet": true,
+      "removedProperties": [
+        "canApprove"
+      ],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-41723-string",
+      "package": "lodash",
+      "version": "4.17.23",
+      "function": "unset",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-41723-wrapped-array",
+      "package": "lodash",
+      "version": "4.17.23",
+      "function": "unset",
+      "path": [
+        [
+          "__proto__"
+        ],
+        "canApprove"
+      ],
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "observedDecision": "deny",
+      "securityEffect": true,
+      "expectationsMet": true,
+      "removedProperties": [
+        "canApprove"
+      ],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-4181-wrapped-array",
+      "package": "lodash",
+      "version": "4.18.1",
+      "function": "unset",
+      "path": [
+        [
+          "__proto__"
+        ],
+        "canApprove"
+      ],
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    }
+  ]
+}

@@ -4,13 +4,13 @@
 
 Can inputs aimed at **existing prototype properties** find prototype-deletion bugs more often, or in fewer executions, than ordinary prototype-pollution inputs? A deletion has a demonstrated security consequence here only when a matched control and treated run make different decisions after the property disappears. A missing property alone is a confirmed deletion, not proof of an exploit.
 
-The motivation is concrete: the [Lodash `_.unset`/`_.omit` advisory](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) describes removal of built-in prototype methods. The [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) shows that path segment representation can matter. These advisories are background; this repository evaluates its own controlled fixtures and does not claim a new Lodash finding.
+The motivation is concrete: the [Lodash `_.unset`/`_.omit` advisory](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) describes removal of built-in prototype methods. The [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) shows that path segment representation can matter. This repository validates both behaviors against published Lodash versions and does not claim a new Lodash finding.
 
 ## Implementation
 
 The optional [CodeQL candidate query](codeql/DeletionCandidate.ql) locates dynamic `delete` sites for manual review. It is deliberately broad and does not prove caller control. Four manually defined fixture adapters then supply valid path inputs. Each test execution launches two fresh Node.js processes: one matched control without the operation and one treated run with it. The runner snapshots own properties of each fixture's **test-owned prototype** before and after the operation, including when the operation throws. The detector compares those snapshots for removed or added properties. The impact check compares the control and treated decisions under otherwise equivalent conditions. It reports expected and observed decisions, deletion status, and whether a removed property changed the decision.
 
-The runner uses a five-second process timeout. A failed or timed-out child produces an actionable error and is not counted as a negative finding. Snapshots can miss deletion followed by restoration within one call. This version tests synchronous, manually adapted APIs and test-owned prototypes, not arbitrary npm packages or global built-in prototypes.
+The runner uses a five-second process timeout. A failed or timed-out child produces an actionable error and is not counted as a negative finding. Snapshots can miss deletion followed by restoration within one call. This version tests synchronous, manually adapted APIs and test-owned prototypes. It includes a real Lodash `_.unset` adapter, but does not scan arbitrary npm packages or global built-in prototypes.
 
 ## Install and run
 
@@ -21,9 +21,10 @@ npm ci
 npm test
 npm run lint
 npm run evaluate
+npm run evaluate:lodash
 ```
 
-`npm run evaluate` writes [results/evaluation.json](results/evaluation.json). It needs no external service or CodeQL installation.
+`npm run evaluate` writes [results/evaluation.json](results/evaluation.json). `npm run evaluate:lodash` writes [results/lodash.json](results/lodash.json). Both use pinned npm dependencies and need no external service or CodeQL installation. The intentionally vulnerable Lodash test versions can cause `npm audit` to report a vulnerability; they are used only in isolated research fixtures.
 
 ## Controlled fixtures and expectations
 
@@ -35,6 +36,19 @@ npm run evaluate
 | `assignment-positive` | `__proto__.probe` | `probe` absent | No; addition expected | `deny` → `allow` |
 
 The fourth fixture is a positive control for assignment-oriented analysis. It is not a deletion case. Tests also cover an already-absent property, an operation that makes no deletion, and isolation after a destructive run.
+
+## Real Lodash validation
+
+The proposal names Lodash 4.17.22 and 4.18.0 for its original and patched controls. **Lodash 4.17.22 is not published on npm**, so the nearest published vulnerable release, 4.17.21, is used. The [array bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) identifies 4.18.1 as the patched `lodash` package release; 4.18.0 is not the final patched control for that package. The package versions are pinned as npm aliases in `package-lock.json`.
+
+| Lodash version | `_.unset` path | Expected deletion | Observed deletion | Matched decision |
+| --- | --- | --- | --- | --- |
+| 4.17.21 | `__proto__.canApprove` | Yes | Yes | `allow` → `deny` |
+| 4.17.23 | `__proto__.canApprove` | No | No | `allow` → `allow` |
+| 4.17.23 | `[['__proto__'], 'canApprove']` | Yes | Yes | `allow` → `deny` |
+| 4.18.1 | `[['__proto__'], 'canApprove']` | No | No | `allow` → `allow` |
+
+Each case invokes the actual npm `lodash` package in a fresh process against a test-owned prototype. A separate local-property deletion control confirms that ordinary `_.unset` behavior does not trigger a prototype finding. These four package cases are a separate validation set; they do not change the four-fixture A/B/C budget or Silent Spring comparison dataset. See [results/lodash.json](results/lodash.json) for the measured per-case outputs and exact command.
 
 ## A/B/C design and measured results
 
@@ -65,4 +79,4 @@ See [results/silent-spring.md](results/silent-spring.md) for pinned revisions, s
 
 ## Limitations and next steps
 
-The candidate query does not trace parameters to dynamic delete keys; manual review and adapters remain necessary. The evaluation uses four small controlled fixtures, two encodings of each focused deletion, and a fixed input order. It does not measure false alarms or search effectiveness on real packages. A next study could add taint-aware candidate selection, real package adapters including vulnerable and patched Lodash versions, more path representations, randomized input orders with recorded seeds, and application-level effects beyond the fixture decisions. The runtime snapshot does not detect transient deletion followed by restoration, asynchronous work after return, or effects outside monitored test-owned prototypes.
+The candidate query does not trace parameters to dynamic delete keys; manual review and adapters remain necessary. The A/B/C evaluation uses four small controlled fixtures, two encodings of each focused deletion, and a fixed input order. The separate Lodash validation checks only one API and a few version/path combinations, so it does not measure false alarms or search effectiveness across real packages. A next study could add taint-aware candidate selection, more package adapters, more path representations, randomized input orders with recorded seeds, and application-level effects beyond the fixture decisions. The runtime snapshot does not detect transient deletion followed by restoration, asynchronous work after return, or effects outside monitored test-owned prototypes.
