@@ -10,7 +10,7 @@ export default [
     rules: {
       "no-var": "error",
       "prefer-const": "error",
-      quotes: ["error", "single", { avoidEscape: true }],
+      quotes: ["error", "double", { avoidEscape: true }],
       semi: ["error", "always"],
     },
   },
