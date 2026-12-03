@@ -8,6 +8,7 @@
   },
   "scripts": {
     "lint": "eslint .",
+    "format": "prettier --write src test scripts eslint.config.js README.md package.json",
     "test": "node --test 'test/*.test.js'",
     "evaluate": "node scripts/evaluate.js",
     "evaluate:lodash": "node scripts/evaluate-lodash.js"
