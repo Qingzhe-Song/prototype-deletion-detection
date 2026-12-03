@@ -1,0 +1,2 @@
+"PrototypePollutingAnyFuncArgIsSource",,"warning","[ANY ARG] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [[""here""|""relative:///assignment-positive.js:1:33:1:36""]].
+[ANY ARG] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [[""here""|""relative:///assignment-positive.js:13:13:13:16""]].","/assignment-positive.js","5","3","5","9"
