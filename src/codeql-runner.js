@@ -1,0 +1,108 @@
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const root = fileURLToPath(new URL("../", import.meta.url));
+
+function execute(binary, args) {
+  const result = spawnSync(binary, args, {
+    cwd: root,
+    encoding: "utf8",
+    timeout: 120_000,
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  if (result.error || result.status !== 0) {
+    const detail = result.error?.message ?? result.stderr.trim();
+    throw new Error(
+      `CodeQL command failed (${args.slice(0, 2).join(" ")}): ${detail}`,
+    );
+  }
+  return result.stdout.trim();
+}
+
+export function parseCandidateSarif(sarif) {
+  if (!Array.isArray(sarif?.runs))
+    throw new Error("CodeQL returned invalid SARIF: missing runs");
+  return sarif.runs.flatMap((run) =>
+    (run.results ?? []).map((result) => {
+      const match = /function '([^']+)'/.exec(result.message?.text ?? "");
+      const location = result.locations?.[0]?.physicalLocation;
+      if (
+        !match ||
+        !location?.artifactLocation?.uri ||
+        !location.region?.startLine
+      ) {
+        throw new Error(
+          "CodeQL candidate is missing a function name or source location",
+        );
+      }
+      return {
+        functionName: match[1],
+        file: location.artifactLocation.uri,
+        line: location.region.startLine,
+      };
+    }),
+  );
+}
+
+export function findLodashCandidates(options = {}) {
+  const codeqlBin =
+    options.codeqlBin ??
+    process.env.CODEQL_BIN ??
+    path.join(root, ".work/codeql/codeql");
+  const searchPath =
+    options.searchPath ??
+    process.env.CODEQL_SEARCH_PATH ??
+    path.join(root, ".work/silent-spring/codeql/ql");
+  const workDir =
+    options.workDir ?? path.join(root, ".work/discovery/lodash-41721");
+  if (!existsSync(codeqlBin))
+    throw new Error(`CodeQL CLI not found at ${codeqlBin}; see README setup`);
+  if (!existsSync(searchPath))
+    throw new Error(
+      `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
+    );
+
+  const version = require("lodash-41721/package.json").version;
+  if (version !== "4.17.21")
+    throw new Error(`Expected lodash 4.17.21, found ${version}`);
+  const packageSource = require.resolve("lodash-41721");
+  const source = path.join(workDir, "source");
+  const database = path.join(workDir, "database");
+  const output = path.join(workDir, "candidates.sarif");
+  const query = path.join(root, "codeql/DeletionCandidate.ql");
+  mkdirSync(source, { recursive: true });
+  copyFileSync(packageSource, path.join(source, "lodash.js"));
+  const sourceSha256 = createHash("sha256")
+    .update(readFileSync(packageSource))
+    .digest("hex");
+  const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
+  execute(codeqlBin, [
+    "database",
+    "create",
+    database,
+    "--language=javascript",
+    `--source-root=${source}`,
+    "--overwrite",
+  ]);
+  execute(codeqlBin, [
+    "database",
+    "analyze",
+    database,
+    query,
+    `--search-path=${searchPath}`,
+    "--format=sarif-latest",
+    `--output=${output}`,
+    "--threads=2",
+    "--ram=4096",
+    "--rerun",
+  ]);
+  const candidates = parseCandidateSarif(
+    JSON.parse(readFileSync(output, "utf8")),
+  );
+  return { codeqlVersion, packageVersion: version, sourceSha256, candidates };
+}
