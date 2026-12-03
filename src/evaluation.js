@@ -1,3 +1,4 @@
+import { performance } from 'node:perf_hooks';
 import { detectChange } from './detection.js';
 import { runFixture } from './fixture-runner.js';
 import { fixtures } from './fixtures.js';
@@ -25,6 +26,7 @@ export function generateInputs(fixtureId, kind) {
 export function evaluate() {
   const configurations = {};
   for (const [name, configuration] of Object.entries(CONFIGURATIONS)) {
+    const started = performance.now();
     const cases = [];
     for (const fixtureId of Object.keys(fixtures)) {
       const inputs = generateInputs(fixtureId, configuration.inputs);
@@ -69,6 +71,9 @@ export function evaluate() {
       confirmedDeletions: Object.values(perFixture).reduce((sum, item) => sum + item.confirmedDeletions, 0),
       securityEffects: Object.values(perFixture).reduce((sum, item) => sum + item.securityEffects, 0),
       findings: cases.filter((item) => item.finding).length,
+      fixturesWithConfirmedDeletion: Object.values(perFixture).filter((item) => item.confirmedDeletions > 0).length,
+      fixturesWithSecurityEffect: Object.values(perFixture).filter((item) => item.securityEffects > 0).length,
+      durationMs: Math.round(performance.now() - started),
       perFixture,
       cases,
     };
