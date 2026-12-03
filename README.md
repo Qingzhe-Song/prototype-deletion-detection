@@ -8,7 +8,7 @@ The motivation is concrete: the [Lodash `_.unset`/`_.omit` advisory](https://git
 
 ## Implementation
 
-The optional [CodeQL candidate query](codeql/DeletionCandidate.ql) locates dynamic `delete` sites for manual review. It is deliberately broad and does not prove caller control. Four manually defined fixture adapters then supply valid path inputs. Each test execution launches two fresh Node.js processes: one matched control without the operation and one treated run with it. The runner snapshots own properties of each fixture's **test-owned prototype** before and after the operation, including when the operation throws. The detector compares those snapshots for removed or added properties. The impact check compares the control and treated decisions under otherwise equivalent conditions. It reports expected and observed decisions, deletion status, and whether a removed property changed the decision.
+The [CodeQL candidate query](codeql/DeletionCandidate.ql) locates dynamic `delete` sites for manual review. It is deliberately broad and does not prove caller control. The controlled A/B/C and direct Lodash workflows do not require CodeQL; the separate discovery workflow does. Four manually defined fixture adapters supply valid path inputs. Each test execution launches two fresh Node.js processes: one matched control without the operation and one treated run with it. The runner snapshots own properties of each fixture's **test-owned prototype** before and after the operation, including when the operation throws. The detector compares those snapshots for removed or added properties. The impact check compares the control and treated decisions under otherwise equivalent conditions. It reports expected and observed decisions, deletion status, and whether a removed property changed the decision.
 
 The runner uses a five-second process timeout. A failed or timed-out child produces an actionable error and is not counted as a negative finding. Snapshots can miss deletion followed by restoration within one call. This version tests synchronous, manually adapted APIs and test-owned prototypes. It includes a real Lodash `_.unset` adapter, but does not scan arbitrary npm packages or global built-in prototypes.
 
@@ -25,6 +25,8 @@ npm run evaluate:lodash
 ```
 
 `npm run evaluate` writes [results/evaluation.json](results/evaluation.json). `npm run evaluate:lodash` writes [results/lodash.json](results/lodash.json). Both use pinned npm dependencies and need no external service or CodeQL installation. The intentionally vulnerable Lodash test versions can cause `npm audit` to report a vulnerability; they are used only in isolated research fixtures.
+
+The third workflow, `npm run evaluate:discovery`, additionally needs CodeQL 2.9.2 and the JavaScript libraries from the pinned Silent Spring submodule. See [results/discovery.md](results/discovery.md) for setup and reproduction commands. It writes [results/discovery.json](results/discovery.json).
 
 ## Controlled fixtures and expectations
 
@@ -49,6 +51,10 @@ The proposal names Lodash 4.17.22 and 4.18.0 for its original and patched contro
 | 4.18.1         | `[['__proto__'], 'canApprove']` | No                | No                | `allow` → `allow` |
 
 Each case invokes the actual npm `lodash` package in a fresh process against a test-owned prototype. A separate local-property deletion control confirms that ordinary `_.unset` behavior does not trigger a prototype finding. These four package cases are a separate validation set; they do not change the four-fixture A/B/C budget or Silent Spring comparison dataset. See [results/lodash.json](results/lodash.json) for the measured per-case outputs and exact command.
+
+## Third category: CodeQL-guided Lodash detection
+
+This separate workflow stages the pinned `lodash@4.17.21` source in `.work/`, runs the deletion candidate query, and reads its SARIF results. CodeQL found three dynamic delete sites: `hashDelete` at line 1980, `baseUnset` at line 4374, and `getRawTag` at line 6062. A reviewed adapter maps the `baseUnset` candidate to the public `_.unset` API; the other two sites are recorded as unsupported candidates, not vulnerability findings. The runtime detector runs only if CodeQL reports the supported candidate. It confirmed removal of `canApprove` and a matched `allow` → `deny` decision change. CodeQL supplies a candidate location; the runtime check supplies the deletion and impact evidence. The mapping is manual and specific to this pinned version.
 
 ## A/B/C design and measured results
 
@@ -79,4 +85,4 @@ See [results/silent-spring.md](results/silent-spring.md) for pinned revisions, s
 
 ## Limitations and next steps
 
-The candidate query does not trace parameters to dynamic delete keys; manual review and adapters remain necessary. The A/B/C evaluation uses four small controlled fixtures, two encodings of each focused deletion, and a fixed input order. The separate Lodash validation checks only one API and a few version/path combinations, so it does not measure false alarms or search effectiveness across real packages. A next study could add taint-aware candidate selection, more package adapters, more path representations, randomized input orders with recorded seeds, and application-level effects beyond the fixture decisions. The runtime snapshot does not detect transient deletion followed by restoration, asynchronous work after return, or effects outside monitored test-owned prototypes.
+The candidate query does not trace parameters to dynamic delete keys; manual review and adapters remain necessary. The A/B/C evaluation uses four small controlled fixtures, two encodings of each focused deletion, and a fixed input order. The separate Lodash validation and discovery workflows check only one public API and a few version/path combinations, so they do not measure false alarms or search effectiveness across real packages. A next study could add taint-aware candidate selection, more package adapters, more path representations, randomized input orders with recorded seeds, and application-level effects beyond the fixture decisions. The runtime snapshot does not detect transient deletion followed by restoration, asynchronous work after return, or effects outside monitored test-owned prototypes.
