@@ -1,5 +1,5 @@
-import { fixtures } from './fixtures.js';
-import { packageFixtures } from './package-fixtures.js';
+import { fixtures } from "./fixtures.js";
+import { packageFixtures } from "./package-fixtures.js";
 
 const [fixtureId, pathJson, applyFlag] = process.argv.slice(2);
 const specification = fixtures[fixtureId] ?? packageFixtures[fixtureId];
@@ -11,7 +11,7 @@ if (!specification) {
   const fixture = fixtureModule.createFixture(fixtureId);
   const before = Object.getOwnPropertyNames(fixture.prototype);
   let operationError = null;
-  if (applyFlag === 'apply') {
+  if (applyFlag === "apply") {
     try {
       fixture.apply(JSON.parse(pathJson));
     } catch (error) {
@@ -25,5 +25,7 @@ if (!specification) {
   } catch (error) {
     decision = `${error.name}: ${error.message}`;
   }
-  process.stdout.write(JSON.stringify({ before, after, decision, operationError }));
+  process.stdout.write(
+    JSON.stringify({ before, after, decision, operationError }),
+  );
 }

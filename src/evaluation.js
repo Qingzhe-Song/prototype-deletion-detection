@@ -1,24 +1,34 @@
-import { performance } from 'node:perf_hooks';
-import { detectChange } from './detection.js';
-import { runFixture } from './fixture-runner.js';
-import { fixtures } from './fixtures.js';
-import { checkImpact } from './impact.js';
+import { performance } from "node:perf_hooks";
+import { detectChange } from "./detection.js";
+import { runFixture } from "./fixture-runner.js";
+import { fixtures } from "./fixtures.js";
+import { checkImpact } from "./impact.js";
 
 export const BUDGET_PER_FIXTURE = 4;
 export const CONFIGURATIONS = {
-  A: { inputs: 'injection-oriented', check: 'addition' },
-  B: { inputs: 'injection-oriented', check: 'deletion' },
-  C: { inputs: 'deletion-focused', check: 'deletion' },
+  A: { inputs: "injection-oriented", check: "addition" },
+  B: { inputs: "injection-oriented", check: "deletion" },
+  C: { inputs: "deletion-focused", check: "deletion" },
 };
 
 export function generateInputs(fixtureId, kind) {
   const fixture = fixtures[fixtureId];
   if (!fixture) throw new Error(`Unknown fixture: ${fixtureId}`);
-  if (kind === 'injection-oriented') {
-    return ['__proto__.probe', ['__proto__', 'marker'], '__proto__.other', ['__proto__', 'unused']];
+  if (kind === "injection-oriented") {
+    return [
+      "__proto__.probe",
+      ["__proto__", "marker"],
+      "__proto__.other",
+      ["__proto__", "unused"],
+    ];
   }
-  if (kind === 'deletion-focused') {
-    return [`__proto__.${fixture.target}`, ['__proto__', 'missing'], '__proto__.absent', ['__proto__', fixture.target]];
+  if (kind === "deletion-focused") {
+    return [
+      `__proto__.${fixture.target}`,
+      ["__proto__", "missing"],
+      "__proto__.absent",
+      ["__proto__", fixture.target],
+    ];
   }
   throw new Error(`Unknown input kind: ${kind}`);
 }
@@ -55,24 +65,42 @@ export function evaluate() {
         });
       }
     }
-    const perFixture = Object.fromEntries(Object.keys(fixtures).map((fixtureId) => {
-      const ownCases = cases.filter((item) => item.fixtureId === fixtureId);
-      return [fixtureId, {
-        confirmedDeletions: ownCases.filter((item) => item.observedDeletion).length,
-        securityEffects: ownCases.filter((item) => item.securityEffect).length,
-        firstFindingExecution: ownCases.find((item) => item.finding)?.inputIndex ?? null,
-      }];
-    }));
+    const perFixture = Object.fromEntries(
+      Object.keys(fixtures).map((fixtureId) => {
+        const ownCases = cases.filter((item) => item.fixtureId === fixtureId);
+        return [
+          fixtureId,
+          {
+            confirmedDeletions: ownCases.filter((item) => item.observedDeletion)
+              .length,
+            securityEffects: ownCases.filter((item) => item.securityEffect)
+              .length,
+            firstFindingExecution:
+              ownCases.find((item) => item.finding)?.inputIndex ?? null,
+          },
+        ];
+      }),
+    );
     configurations[name] = {
       ...configuration,
       budgetPerFixture: BUDGET_PER_FIXTURE,
       testExecutions: cases.length,
       subprocessExecutions: cases.length * 2,
-      confirmedDeletions: Object.values(perFixture).reduce((sum, item) => sum + item.confirmedDeletions, 0),
-      securityEffects: Object.values(perFixture).reduce((sum, item) => sum + item.securityEffects, 0),
+      confirmedDeletions: Object.values(perFixture).reduce(
+        (sum, item) => sum + item.confirmedDeletions,
+        0,
+      ),
+      securityEffects: Object.values(perFixture).reduce(
+        (sum, item) => sum + item.securityEffects,
+        0,
+      ),
       findings: cases.filter((item) => item.finding).length,
-      fixturesWithConfirmedDeletion: Object.values(perFixture).filter((item) => item.confirmedDeletions > 0).length,
-      fixturesWithSecurityEffect: Object.values(perFixture).filter((item) => item.securityEffects > 0).length,
+      fixturesWithConfirmedDeletion: Object.values(perFixture).filter(
+        (item) => item.confirmedDeletions > 0,
+      ).length,
+      fixturesWithSecurityEffect: Object.values(perFixture).filter(
+        (item) => item.securityEffects > 0,
+      ).length,
       durationMs: Math.round(performance.now() - started),
       perFixture,
       cases,
@@ -80,10 +108,16 @@ export function evaluate() {
   }
   return {
     nodeVersion: process.version,
-    budgetDefinition: 'One test execution is one path on one fixture, with one matched control process and one treated process.',
+    budgetDefinition:
+      "One test execution is one path on one fixture, with one matched control process and one treated process.",
     randomSeed: null,
-    ordering: 'Fixed input order; no randomization.',
-    fixtureDescriptions: Object.fromEntries(Object.entries(fixtures).map(([id, fixture]) => [id, fixture.description])),
+    ordering: "Fixed input order; no randomization.",
+    fixtureDescriptions: Object.fromEntries(
+      Object.entries(fixtures).map(([id, fixture]) => [
+        id,
+        fixture.description,
+      ]),
+    ),
     configurations,
   };
 }

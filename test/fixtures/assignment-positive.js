@@ -1,8 +1,8 @@
 export function setPath(object, path) {
-  const segments = Array.isArray(path) ? path : path.split('.');
+  const segments = Array.isArray(path) ? path : path.split(".");
   let current = object;
   for (const segment of segments.slice(0, -1)) current = current[segment];
-  current[segments.at(-1)] = 'allow';
+  current[segments.at(-1)] = "allow";
 }
 
 export function createFixture() {
@@ -11,6 +11,6 @@ export function createFixture() {
   return {
     prototype,
     apply: (path) => setPath(subject, path),
-    decision: () => subject.probe === 'allow' ? 'allow' : 'deny',
+    decision: () => (subject.probe === "allow" ? "allow" : "deny"),
   };
 }

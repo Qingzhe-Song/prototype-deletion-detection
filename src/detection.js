@@ -8,13 +8,13 @@ export function comparePrototype(before, after) {
 }
 
 export function detectChange(run, check) {
-  if (check !== 'deletion' && check !== 'addition') {
+  if (check !== "deletion" && check !== "addition") {
     throw new Error(`Unknown runtime check: ${check}`);
   }
   if (JSON.stringify(run.control.before) !== JSON.stringify(run.test.before)) {
     throw new Error(`Fixture ${run.fixtureId} had unequal starting prototypes`);
   }
   const changes = comparePrototype(run.test.before, run.test.after);
-  const properties = check === 'deletion' ? changes.removed : changes.added;
+  const properties = check === "deletion" ? changes.removed : changes.added;
   return { check, properties, finding: properties.length > 0, changes };
 }

@@ -1,5 +1,5 @@
-import { createRequire } from 'node:module';
-import { packageFixtures } from '../package-fixtures.js';
+import { createRequire } from "node:module";
+import { packageFixtures } from "../package-fixtures.js";
 
 const require = createRequire(import.meta.url);
 
@@ -12,6 +12,6 @@ export function createFixture(fixtureId) {
   return {
     prototype,
     apply: (path) => lodash.unset(subject, path),
-    decision: () => subject.canApprove ? 'allow' : 'deny',
+    decision: () => (subject.canApprove ? "allow" : "deny"),
   };
 }
