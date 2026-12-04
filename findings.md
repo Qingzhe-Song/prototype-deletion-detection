@@ -10,49 +10,45 @@ The published [Lodash deletion advisory](https://github.com/lodash/lodash/securi
 
 ## Main result: four experiments
 
-| Experiment                                            |                                               Cases | Source-level result                                                                     | Confirmed deletion result                                                                              |
-| ----------------------------------------------------- | --------------------------------------------------: | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| 1. Our CodeQL-guided detector on controlled functions |                                         10 fixtures | Candidate at **8 of 9** deletion operations; the tenth fixture is an assignment control | **5 of 8** candidate-backed runs deleted a prototype property                                          |
-| 2. Our CodeQL-guided detector on Lodash               |                                5 version/path cases | Supported `baseUnset` candidate for **5 of 5** cases                                    | **3 of 5** cases deleted a prototype property                                                          |
-| 3. Silent Spring on the same controlled functions     |                                         10 fixtures | **0 of 9** deletion operations reported; **1 of 1** assignment control reported         | **6 of 10** fixtures delete in separate runtime reference runs; Silent Spring itself does not run them |
-| 4. Silent Spring on Lodash                            | 10 version/path cases, including the 5 guided cases | **0 of 10** tested deletion operations reported                                         | **4 of 10** cases delete in separate runtime reference runs; Silent Spring itself does not run them    |
+“Tests run” counts the labeled cases evaluated by each workflow. Our controlled CodeQL workflow evaluated ten cases, but only eight reached its runtime detector; the other two are explained below. Silent Spring is a static source query, so its result means a report at the tested deletion operation, not a runtime check.
 
-The tools use different methods. Our workflow checks CodeQL's deletion candidates at runtime. The tested Silent Spring query, `PrototypePollutingAnyFuncArgIsSource.ql`, looks for possible prototype **assignments**. Its successful assignment-control result shows that the query ran; its zero deletion-operation findings are limited to this query and these cases. The five guided Lodash cases are contained in the ten-case Silent Spring set, so those counts must not be added as independent vulnerabilities.
+| Experiment                                       | Tests run | Prototype deletions detected |
+| ------------------------------------------------ | --------: | ---------------------------: |
+| Our CodeQL-guided detector: controlled functions |    **10** |                        **5** |
+| Our CodeQL-guided detector: Lodash               |     **5** |                        **3** |
+| Silent Spring: controlled functions              |    **10** |                        **0** |
+| Silent Spring: Lodash                            |    **10** |                        **0** |
 
-### What happened to the controlled fixtures?
+The two tools tested the same ten controlled source files. The five guided Lodash cases are included in Silent Spring's ten Lodash cases. These totals describe **test cases**, not distinct bugs. Silent Spring's selected `PrototypePollutingAnyFuncArgIsSource.ql` query looks for possible prototype **assignments**, so its zero deletion reports apply only to that query and these cases. It did report the one controlled assignment positive control, confirming that the query ran.
 
-| Fixture group                               |  Count | CodeQL candidate | Our detector ran | Guided deletions | Interpretation                                                                         |
-| ------------------------------------------- | -----: | ---------------: | ---------------: | ---------------: | -------------------------------------------------------------------------------------- |
-| Deletion reached the monitored prototype    |      5 |                5 |                5 |                5 | The full CodeQL → detector path found these removals.                                  |
-| Delete syntax, but no net prototype removal |      3 |                3 |                3 |                0 | A source candidate alone would have been misleading.                                   |
-| `Reflect.deleteProperty`                    |      1 |                0 |                0 |                0 | Our candidate query missed this deletion; a separate direct runtime test confirmed it. |
-| Assignment positive control                 |      1 |                0 |                0 |                0 | It is intentionally outside our deletion query; Silent Spring reported its assignment. |
-| **Total**                                   | **10** |            **8** |            **8** |            **5** | One known deletion was missed before runtime testing.                                  |
+### Why did our controlled result stop at five?
 
-The first group includes deletions through ordinary paths, an array-only path, and a deletion followed by an exception. The second group includes a guarded delete, a deletion that is restored before return, and a delete from a copy. The controlled CodeQL analysis and runtime results are in [discovery.json](results/discovery.json); Silent Spring's per-fixture reports and the direct runtime reference are in [silent-spring-expanded.json](results/silent-spring-expanded.json). All source analyses completed without setup failure.
+Of the **10** controlled cases, CodeQL supplied a deletion candidate for **8**. The runtime detector ran on those eight: **5** actually removed a monitored prototype property and **3** did not. The three with no removal used a guard, restored the property before returning, or deleted from a copy.
 
-### How did the Lodash versions differ?
+One of the two cases without a candidate used `Reflect.deleteProperty`. A separate direct runtime run confirmed that it **does** delete the property, so this is a measured gap in our CodeQL candidate query. The other case is the assignment positive control, which is intentionally outside our deletion query. [discovery.json](results/discovery.json) records candidate and detector status for every controlled case; [silent-spring-expanded.json](results/silent-spring-expanded.json) records the independent runtime reference and Silent Spring output. All analyses completed without setup failure.
 
-| Lodash version | CodeQL-guided deletions | Direct runtime deletions | Silent Spring findings at tested operation |
-| -------------- | ----------------------: | -----------------------: | -----------------------------------------: |
-| 4.17.21        |                 **2/2** |                  **3/3** |                                    **0/3** |
-| 4.17.23        |                 **1/2** |                  **1/3** |                                    **0/3** |
-| 4.18.1         |                 **0/1** |                  **0/4** |                                    **0/4** |
-| **Total**      |                 **3/5** |                 **4/10** |                                   **0/10** |
+### Lodash results by version
 
-The guided workflow scans three pinned Lodash sources and finds three dynamic `delete` sites per version. A reviewed adapter maps one of them, `baseUnset`, to public `_.unset`; the other two sites per version are not tested by this adapter. The direct ten-case set also includes `_.omit`. Version **4.17.21** reproduced deletion, **4.17.23** blocked ordinary paths but still deleted through one wrapped-array path, and **4.18.1** did not delete on the tested paths. These are version/path cases, not ten distinct package functions. See [discovery.json](results/discovery.json), [lodash.json](results/lodash.json), and [silent-spring-expanded.json](results/silent-spring-expanded.json) for individual paths and outputs. Silent Spring had three reports elsewhere in each unique Lodash source, but none at the tested deletion operation; those source-wide reports are not summed across paths.
+| Lodash version | Guided tests run | Guided deletions detected | Direct tests run | Direct deletions detected |
+| -------------- | ---------------: | ------------------------: | ---------------: | ------------------------: |
+| 4.17.21        |                2 |                         2 |                3 |                         3 |
+| 4.17.23        |                2 |                         1 |                3 |                         1 |
+| 4.18.1         |                1 |                         0 |                4 |                         0 |
+| **Total**      |            **5** |                     **3** |           **10** |                     **4** |
+
+The direct tests include the five guided cases plus five other version/path cases. Version **4.17.21** deleted on the tested paths. Version **4.17.23** blocked ordinary paths but still deleted through one wrapped-array path. Version **4.18.1** did not delete on the tested paths. These are version/path cases, not distinct package functions. The guided query found three dynamic `delete` sites per version, but only its reviewed `baseUnset` → `_.unset` adapter was tested. Silent Spring analyzed each Lodash version source once and had **zero reports at the tested deletion operation** across all ten paths; its three reports per source were elsewhere in the file. Individual paths and outputs are in [discovery.json](results/discovery.json), [lodash.json](results/lodash.json), and [silent-spring-expanded.json](results/silent-spring-expanded.json).
 
 ## Supporting A/B/C experiment
 
 The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/proposal_presentation.pdf) define A/B/C as follows. **A** uses injection-oriented paths and checks for prototype property addition. **B** uses the same paths and checks for deletion. **C** uses deletion-focused paths and the same deletion check as B. A versus B changes only the check; B versus C changes only the path set. The instructor and TA's additional impact check is still recorded in the raw results but is outside this summary.
 
-| Configuration | Paths              | Check    | Test executions | Findings | Confirmed deletion executions | Fixtures with deletion |
-| ------------- | ------------------ | -------- | --------------: | -------: | ----------------------------: | ---------------------: |
-| A             | Injection-oriented | Addition |              40 |        4 |                             0 |                      0 |
-| B             | Same as A          | Deletion |              40 |        0 |                             0 |                      0 |
-| C             | Deletion-focused   | Deletion |              40 |       11 |                            11 |                      6 |
+| Configuration | Tests run | Deletions detected |
+| ------------- | --------: | -----------------: |
+| A             |        40 |                  0 |
+| B             |        40 |                  0 |
+| C             |        40 |                 11 |
 
-The same ten fixtures, four paths per fixture, fixed input order, and five-second timeout were used in each configuration. One test execution is one path on one fixture with a fresh control and treated process; **40 test executions mean 80 child processes** per configuration. No random seed applies. A's four findings came from the assignment control. B's paths did not remove existing prototype properties. C's 11 findings include repeated paths across six fixtures; they are not 11 distinct bugs. Full per-input expectations and outputs are in [evaluation.json](results/evaluation.json).
+The same ten fixtures, four paths per fixture, fixed input order, and five-second timeout were used in each configuration. One test execution is one path on one fixture with a fresh control and treated process; **40 test executions mean 80 child processes** per configuration. No random seed applies. A's four addition findings came from the assignment control. B's paths did not remove existing prototype properties. C's 11 deletion findings span six fixtures and include repeated paths; they are not 11 distinct bugs. Full per-input expectations and outputs are in [evaluation.json](results/evaluation.json).
 
 ## Reproduce and limits
 
