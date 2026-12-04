@@ -27,7 +27,7 @@
       "findings": 4,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1619,
+      "durationMs": 1791,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -930,7 +930,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1647,
+      "durationMs": 1344,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -1825,7 +1825,7 @@
       "findings": 11,
       "fixturesWithConfirmedDeletion": 6,
       "fixturesWithSecurityEffect": 5,
-      "durationMs": 1677,
+      "durationMs": 1343,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 2,

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write src test scripts eslint.config.js README.md package.json",
+    "format": "prettier --write src test scripts eslint.config.js README.md findings.md package.json",
     "test": "node --test 'test/*.test.js'",
     "evaluate": "node scripts/evaluate.js",
     "evaluate:discovery": "node scripts/evaluate-discovery.js",

@@ -134,9 +134,7 @@ export function compareWithSilentSpring(options = {}) {
   const workDir =
     options.workDir ?? path.join(root, ".work/silent-spring-expanded");
   if (!existsSync(codeqlBin) || !existsSync(query) || !existsSync(searchPath)) {
-    throw new Error(
-      "Silent Spring or CodeQL setup is missing; see results/silent-spring-expanded.md",
-    );
+    throw new Error("Silent Spring or CodeQL setup is missing; see README.md");
   }
   const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
   const silentSpringRevision = execute("git", ["rev-parse", "HEAD"], springDir);
