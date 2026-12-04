@@ -6,14 +6,9 @@ import { runFixture } from "./fixture-runner.js";
 import { fixtures } from "./fixtures.js";
 import { checkImpact } from "./impact.js";
 import { operationLine } from "./operation-location.js";
-import { packageFixtures } from "./package-fixtures.js";
+import { packageFixtures, VULNERABLE_LODASH_IDS } from "./package-fixtures.js";
 
-export const GUIDED_FIXTURE_IDS = [
-  "lodash-41721-string",
-  "lodash-41721-plain-array",
-  "lodash-41723-wrapped-array",
-  "lodash-41721-omit-string",
-];
+export const GUIDED_FIXTURE_IDS = VULNERABLE_LODASH_IDS;
 
 export function evaluateDiscoveredControlled(
   analysis,

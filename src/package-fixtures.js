@@ -114,6 +114,14 @@ export const packageFixtures = {
   },
 };
 
+export const VULNERABLE_LODASH_IDS = Object.keys(packageFixtures).filter(
+  (fixtureId) => packageFixtures[fixtureId].focusedDeletion,
+);
+
+export const LODASH_CONTROL_IDS = Object.keys(packageFixtures).filter(
+  (fixtureId) => !packageFixtures[fixtureId].focusedDeletion,
+);
+
 export function getFixture(fixtureId) {
   return packageFixtures[fixtureId];
 }

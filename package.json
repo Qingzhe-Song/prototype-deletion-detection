@@ -15,6 +15,7 @@
     "evaluate:false-positives": "node scripts/evaluate-false-positives.js",
     "evaluate:discovery": "node scripts/evaluate-discovery.js",
     "evaluate:lodash": "node scripts/evaluate-lodash.js",
+    "evaluate:lodash-controls": "node scripts/evaluate-lodash-controls.js",
     "evaluate:silent-spring": "node scripts/evaluate-silent-spring.js"
   },
   "devDependencies": {

@@ -3,10 +3,16 @@ import test from "node:test";
 import { detectChange } from "../src/detection.js";
 import { runFixture } from "../src/fixture-runner.js";
 import { checkImpact } from "../src/impact.js";
-import { packageFixtures } from "../src/package-fixtures.js";
+import {
+  LODASH_CONTROL_IDS,
+  packageFixtures,
+  VULNERABLE_LODASH_IDS,
+} from "../src/package-fixtures.js";
 
 test("Lodash versions reproduce the original deletion, bypass, and patched control", () => {
   assert.equal(Object.keys(packageFixtures).length, 10);
+  assert.equal(VULNERABLE_LODASH_IDS.length, 4);
+  assert.equal(LODASH_CONTROL_IDS.length, 6);
   for (const [fixtureId, specification] of Object.entries(packageFixtures)) {
     const run = runFixture(fixtureId, specification.focusedPath);
     const detection = detectChange(run, "deletion");

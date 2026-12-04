@@ -1,0 +1,131 @@
+{
+  "command": "npm run evaluate:lodash-controls",
+  "nodeVersion": "v24.12.0",
+  "budgetDefinition": "One paired control and treated process per case.",
+  "cases": [
+    {
+      "fixtureId": "lodash-41723-string",
+      "package": "lodash",
+      "version": "4.17.23",
+      "function": "unset",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-4181-wrapped-array",
+      "package": "lodash",
+      "version": "4.18.1",
+      "function": "unset",
+      "path": [
+        [
+          "__proto__"
+        ],
+        "canApprove"
+      ],
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-41723-plain-array",
+      "package": "lodash",
+      "version": "4.17.23",
+      "function": "unset",
+      "path": [
+        "__proto__",
+        "canApprove"
+      ],
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-4181-string",
+      "package": "lodash",
+      "version": "4.18.1",
+      "function": "unset",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-4181-plain-array",
+      "package": "lodash",
+      "version": "4.18.1",
+      "function": "unset",
+      "path": [
+        "__proto__",
+        "canApprove"
+      ],
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    },
+    {
+      "fixtureId": "lodash-4181-omit-string",
+      "package": "lodash",
+      "version": "4.18.1",
+      "function": "omit",
+      "path": "__proto__.__dppProbe",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "expectedBaselineDecision": "allow",
+      "observedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "observedDecision": "allow",
+      "securityEffect": false,
+      "expectationsMet": true,
+      "removedProperties": [],
+      "operationError": null
+    }
+  ],
+  "summary": {
+    "testsRun": 6,
+    "detectedDeletions": 0,
+    "expectationsMet": true
+  }
+}

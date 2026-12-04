@@ -1,0 +1,43 @@
+import { detectChange } from "./detection.js";
+import { runFixture } from "./fixture-runner.js";
+import { checkImpact } from "./impact.js";
+import { packageFixtures } from "./package-fixtures.js";
+
+export function evaluateLodashCases(fixtureIds, command, runner = runFixture) {
+  const cases = fixtureIds.map((fixtureId) => {
+    const specification = packageFixtures[fixtureId];
+    if (!specification) throw new Error(`Unknown Lodash fixture: ${fixtureId}`);
+    const run = runner(fixtureId, specification.focusedPath);
+    const detection = detectChange(run, "deletion");
+    const impact = checkImpact(run, detection);
+    return {
+      fixtureId,
+      package: "lodash",
+      version: specification.packageVersion,
+      function: specification.functionName ?? "unset",
+      path: specification.focusedPath,
+      expectedDeletion: impact.expectedDeletion,
+      observedDeletion: impact.observedDeletion,
+      finding: detection.finding,
+      expectedBaselineDecision: impact.expectedBaselineDecision,
+      observedBaselineDecision: impact.observedBaselineDecision,
+      expectedDecision: impact.expectedDecision,
+      observedDecision: impact.observedDecision,
+      securityEffect: impact.securityEffect,
+      expectationsMet: impact.expectationsMet,
+      removedProperties: detection.changes.removed,
+      operationError: run.test.operationError,
+    };
+  });
+  return {
+    command,
+    nodeVersion: process.version,
+    budgetDefinition: "One paired control and treated process per case.",
+    cases,
+    summary: {
+      testsRun: cases.length,
+      detectedDeletions: cases.filter((item) => item.finding).length,
+      expectationsMet: cases.every((item) => item.expectationsMet),
+    },
+  };
+}
