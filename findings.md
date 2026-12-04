@@ -12,20 +12,27 @@ The published [Lodash deletion advisory](https://github.com/lodash/lodash/securi
 
 “Tests run” counts the labeled cases evaluated by each workflow. Our controlled CodeQL workflow evaluated ten cases, but only eight reached its runtime detector; the other two are explained below. Silent Spring is a static source query, so its result means a report at the tested deletion operation, not a runtime check.
 
-| Experiment                                       | Tests run | Prototype deletions detected |
-| ------------------------------------------------ | --------: | ---------------------------: |
-| Our CodeQL-guided detector: controlled functions |    **10** |                        **5** |
-| Our CodeQL-guided detector: Lodash               |     **5** |                        **3** |
-| Silent Spring: controlled functions              |    **10** |                        **0** |
-| Silent Spring: Lodash                            |    **10** |                        **0** |
+| Experiment                                           | Tests run | Prototype deletions detected |
+| ---------------------------------------------------- | --------: | ---------------------------: |
+| Our CodeQL → detector workflow: controlled functions |    **10** |                        **5** |
+| Our CodeQL → detector workflow: Lodash               |     **5** |                        **3** |
+| Silent Spring: controlled functions                  |    **10** |                        **0** |
+| Silent Spring: Lodash                                |    **10** |                        **0** |
 
 The two tools tested the same ten controlled source files. The five guided Lodash cases are included in Silent Spring's ten Lodash cases. These totals describe **test cases**, not distinct bugs. Silent Spring's selected `PrototypePollutingAnyFuncArgIsSource.ql` query looks for possible prototype **assignments**, so its zero deletion reports apply only to that query and these cases. It did report the one controlled assignment positive control, confirming that the query ran.
 
-### Why did our controlled result stop at five?
+### Why include cases without a lasting deletion?
 
-Of the **10** controlled cases, CodeQL supplied a deletion candidate for **8**. The runtime detector ran on those eight: **5** actually removed a monitored prototype property and **3** did not. The three with no removal used a guard, restored the property before returning, or deleted from a copy.
+A detector that reported every `delete` statement as a prototype deletion would appear successful if we tested only vulnerable functions. The controlled set includes cases that should produce a finding and cases that should not:
 
-One of the two cases without a candidate used `Reflect.deleteProperty`. A separate direct runtime run confirmed that it **does** delete the property, so this is a measured gap in our CodeQL candidate query. The other case is the assignment positive control, which is intentionally outside our deletion query. [discovery.json](results/discovery.json) records candidate and detector status for every controlled case; [silent-spring-expanded.json](results/silent-spring-expanded.json) records the independent runtime reference and Silent Spring output. All analyses completed without setup failure.
+| Expected result after the call                  |  Cases | Reached runtime detector | Deletions detected |
+| ----------------------------------------------- | -----: | -----------------------: | -----------------: |
+| Prototype property remains deleted              |      6 |                        5 |                  5 |
+| No lasting removal from the monitored prototype |      3 |                        3 |                  0 |
+| Assignment control for Silent Spring            |      1 |                        0 |                  0 |
+| **Total**                                       | **10** |                    **8** |              **5** |
+
+The runtime detector found **all five lasting deletions it was given** and reported **zero** deletions in the three no-lasting-removal cases. One of those three briefly deletes a property and restores it before returning; this snapshot-based detector measures the state **after** the call, not every intermediate operation. The sixth lasting deletion used `Reflect.deleteProperty`. CodeQL did not supply that candidate, so our runtime detector was never called for it in the guided workflow. A separate direct runtime test confirmed the deletion. [discovery.json](results/discovery.json) records the guided results, and [silent-spring-expanded.json](results/silent-spring-expanded.json) records the direct runtime reference. All analyses completed without setup failure.
 
 ### Lodash results by version
 
