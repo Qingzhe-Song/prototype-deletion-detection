@@ -28,9 +28,10 @@ test("evaluation keeps budgets equal and reports per-case expectations", () => {
     result.configurations.C.perFixture["no-impact-delete"].securityEffects,
     0,
   );
-  assert.equal(
-    result.configurations.C.perFixture["safe-delete"].confirmedDeletions,
-    0,
+  assert.ok(
+    Object.values(result.configurations.C.perFixture).every(
+      (item) => item.confirmedDeletions > 0,
+    ),
   );
   assert.equal(
     result.configurations.C.perFixture["array-only-delete"]
@@ -41,8 +42,5 @@ test("evaluation keeps budgets equal and reports per-case expectations", () => {
     result.configurations.C.perFixture["denylist-delete"].securityEffects,
     2,
   );
-  assert.equal(
-    result.configurations.C.perFixture["restored-delete"].confirmedDeletions,
-    0,
-  );
+  assert.equal(result.configurations.C.confirmedDeletions, 19);
 });

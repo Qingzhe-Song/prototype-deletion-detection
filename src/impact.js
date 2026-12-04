@@ -1,9 +1,16 @@
-import { fixtures } from "./fixtures.js";
+import {
+  assignmentControl,
+  falsePositiveFixtures,
+  fixtures,
+} from "./fixtures.js";
 import { packageFixtures } from "./package-fixtures.js";
 
 export function checkImpact(run, detection) {
   const specification =
-    fixtures[run.fixtureId] ?? packageFixtures[run.fixtureId];
+    fixtures[run.fixtureId] ??
+    falsePositiveFixtures[run.fixtureId] ??
+    assignmentControl[run.fixtureId] ??
+    packageFixtures[run.fixtureId];
   if (!specification) throw new Error(`Unknown fixture: ${run.fixtureId}`);
   const segments = Array.isArray(run.path) ? run.path : run.path.split(".");
   const focused =

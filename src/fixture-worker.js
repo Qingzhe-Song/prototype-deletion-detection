@@ -1,8 +1,16 @@
-import { fixtures } from "./fixtures.js";
+import {
+  assignmentControl,
+  falsePositiveFixtures,
+  fixtures,
+} from "./fixtures.js";
 import { packageFixtures } from "./package-fixtures.js";
 
 const [fixtureId, pathJson, applyFlag] = process.argv.slice(2);
-const specification = fixtures[fixtureId] ?? packageFixtures[fixtureId];
+const specification =
+  fixtures[fixtureId] ??
+  falsePositiveFixtures[fixtureId] ??
+  assignmentControl[fixtureId] ??
+  packageFixtures[fixtureId];
 if (!specification) {
   process.stderr.write(`Unknown fixture: ${fixtureId}\n`);
   process.exitCode = 2;

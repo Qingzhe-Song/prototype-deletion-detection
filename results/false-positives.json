@@ -1,0 +1,66 @@
+{
+  "command": "npm run evaluate:false-positives",
+  "nodeVersion": "v24.12.0",
+  "cases": [
+    {
+      "fixtureId": "safe-delete",
+      "description": "An own-property guard prevents prototype traversal.",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "removedProperties": [],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "restored-delete",
+      "description": "A transient deletion is restored before return.",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "removedProperties": [],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "copy-delete",
+      "description": "Deleting from a copy leaves the prototype unchanged.",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "removedProperties": [],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "absent-delete",
+      "description": "Deleting an already absent prototype property changes nothing.",
+      "path": "__proto__.missing",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "removedProperties": [],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "own-property-delete",
+      "description": "Deleting an own property leaves the prototype unchanged.",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": false,
+      "observedDeletion": false,
+      "finding": false,
+      "removedProperties": [],
+      "expectationsMet": true,
+      "operationError": null
+    }
+  ],
+  "summary": {
+    "testsRun": 5,
+    "falsePositiveFindings": 0,
+    "expectationsMet": true
+  }
+}

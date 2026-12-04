@@ -16,23 +16,6 @@ export const fixtures = {
     description:
       "Deleting inherited auditLabel leaves the role check unchanged.",
   },
-  "safe-delete": {
-    module: "../test/fixtures/safe-delete.js",
-    target: "canApprove",
-    baselineDecision: "allow",
-    focusedDecision: "allow",
-    focusedDeletion: false,
-    description: "An own-property guard prevents prototype traversal.",
-  },
-  "assignment-positive": {
-    module: "../test/fixtures/assignment-positive.js",
-    target: "probe",
-    baselineDecision: "deny",
-    focusedDecision: "allow",
-    focusedDeletion: false,
-    description:
-      "A dynamic assignment through the prototype is the addition control.",
-  },
   "denylist-delete": {
     module: "../test/fixtures/denylist-delete.js",
     target: "blocked",
@@ -67,13 +50,56 @@ export const fixtures = {
     focusedDeletion: true,
     description: "A deletion remains observable after the operation throws.",
   },
+  "recursive-delete": {
+    module: "../test/fixtures/recursive-delete.js",
+    target: "canShare",
+    baselineDecision: "allow",
+    focusedDecision: "deny",
+    focusedDeletion: true,
+    description: "A recursive path walker deletes an inherited sharing flag.",
+  },
+  "proxy-delete": {
+    module: "../test/fixtures/proxy-delete.js",
+    target: "canPublish",
+    baselineDecision: "allow",
+    focusedDecision: "deny",
+    focusedDeletion: true,
+    description: "Deleting through a proxy removes an inherited publish flag.",
+  },
+  "optional-delete": {
+    module: "../test/fixtures/optional-delete.js",
+    target: "canAudit",
+    baselineDecision: "allow",
+    focusedDecision: "deny",
+    focusedDeletion: true,
+    description: "Optional property access deletes an inherited audit flag.",
+  },
+  "reduce-delete": {
+    module: "../test/fixtures/reduce-delete.js",
+    target: "canEdit",
+    baselineDecision: "allow",
+    focusedDecision: "deny",
+    focusedDeletion: true,
+    description: "A reduce-based path walker deletes an inherited edit flag.",
+  },
+};
+
+export const falsePositiveFixtures = {
+  "safe-delete": {
+    module: "../test/fixtures/safe-delete.js",
+    target: "canApprove",
+    baselineDecision: "allow",
+    focusedDecision: "allow",
+    focusedDeletion: false,
+    description: "An own-property guard prevents prototype traversal.",
+  },
   "restored-delete": {
     module: "../test/fixtures/restored-delete.js",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "allow",
     focusedDeletion: false,
-    description: "A transient deletion restored before return is not observed.",
+    description: "A transient deletion is restored before return.",
   },
   "copy-delete": {
     module: "../test/fixtures/copy-delete.js",
@@ -82,5 +108,33 @@ export const fixtures = {
     focusedDecision: "allow",
     focusedDeletion: false,
     description: "Deleting from a copy leaves the prototype unchanged.",
+  },
+  "absent-delete": {
+    module: "../test/fixtures/absent-delete.js",
+    target: "missing",
+    baselineDecision: "allow",
+    focusedDecision: "allow",
+    focusedDeletion: false,
+    description:
+      "Deleting an already absent prototype property changes nothing.",
+  },
+  "own-property-delete": {
+    module: "../test/fixtures/own-property-delete.js",
+    target: "canApprove",
+    baselineDecision: "allow",
+    focusedDecision: "allow",
+    focusedDeletion: false,
+    description: "Deleting an own property leaves the prototype unchanged.",
+  },
+};
+
+export const assignmentControl = {
+  "assignment-positive": {
+    module: "../test/fixtures/assignment-positive.js",
+    target: "probe",
+    baselineDecision: "deny",
+    focusedDecision: "allow",
+    focusedDeletion: false,
+    description: "A dynamic assignment is the Silent Spring positive control.",
   },
 };

@@ -1,0 +1,17 @@
+export function removeThroughProxy(object, path) {
+  const segments = Array.isArray(path) ? path : path.split(".");
+  let current = object;
+  for (const segment of segments.slice(0, -1)) current = current[segment];
+  const proxy = new Proxy(current, {});
+  return delete proxy[segments.at(-1)];
+}
+
+export function createFixture() {
+  const prototype = { canPublish: true };
+  const subject = Object.create(prototype);
+  return {
+    prototype,
+    apply: (path) => removeThroughProxy(subject, path),
+    decision: () => (subject.canPublish ? "allow" : "deny"),
+  };
+}
