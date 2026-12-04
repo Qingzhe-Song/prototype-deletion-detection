@@ -8,5 +8,5 @@ await writeFile(
   `${JSON.stringify(results, null, 2)}\n`,
 );
 process.stdout.write(
-  `Silent Spring comparison: ${results.cases.length} cases, ${results.cases.filter((item) => item.silentSpring.operationFinding).length} operation findings; runtime confirmed ${results.cases.filter((item) => item.runtime.observedDeletion).length} deletion cases\n`,
+  `Silent Spring comparison: ${results.cases.length} deletion cases, ${results.cases.filter((item) => item.silentSpring.operationFinding).length} deletion-operation findings; assignment control finding: ${results.assignmentPositiveControl.operationFinding}\n`,
 );

@@ -1,0 +1,144 @@
+{
+  "command": "npm run evaluate:controlled",
+  "nodeVersion": "v24.12.0",
+  "cases": [
+    {
+      "fixtureId": "security-delete",
+      "description": "Deleting inherited canApprove denies an approval request.",
+      "path": "__proto__.canApprove",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canApprove"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "no-impact-delete",
+      "description": "Deleting inherited auditLabel leaves the role check unchanged.",
+      "path": "__proto__.auditLabel",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "auditLabel"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "denylist-delete",
+      "description": "Deleting an inherited block flag bypasses a deny decision.",
+      "path": "__proto__.blocked",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "blocked"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "reflect-delete",
+      "description": "Reflect.deleteProperty removes an inherited export capability.",
+      "path": "__proto__.canExport",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canExport"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "array-only-delete",
+      "description": "Only an array path can reach the prototype deletion.",
+      "path": [
+        "__proto__",
+        "canApprove"
+      ],
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canApprove"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "throw-after-delete",
+      "description": "A deletion remains observable after the operation throws.",
+      "path": "__proto__.canExport",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canExport"
+      ],
+      "expectationsMet": true,
+      "operationError": "Error: post-delete failure"
+    },
+    {
+      "fixtureId": "recursive-delete",
+      "description": "A recursive path walker deletes an inherited sharing flag.",
+      "path": "__proto__.canShare",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canShare"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "proxy-delete",
+      "description": "Deleting through a proxy removes an inherited publish flag.",
+      "path": "__proto__.canPublish",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canPublish"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "optional-delete",
+      "description": "Optional property access deletes an inherited audit flag.",
+      "path": "__proto__.canAudit",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canAudit"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    },
+    {
+      "fixtureId": "reduce-delete",
+      "description": "A reduce-based path walker deletes an inherited edit flag.",
+      "path": "__proto__.canEdit",
+      "expectedDeletion": true,
+      "observedDeletion": true,
+      "finding": true,
+      "removedProperties": [
+        "canEdit"
+      ],
+      "expectationsMet": true,
+      "operationError": null
+    }
+  ],
+  "summary": {
+    "testsRun": 10,
+    "detectedDeletions": 10,
+    "expectationsMet": true
+  }
+}

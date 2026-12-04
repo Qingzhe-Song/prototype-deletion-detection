@@ -1,6 +1,12 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,16 +138,24 @@ export function findControlledCandidates(options = {}) {
     options.searchPath ??
     process.env.CODEQL_SEARCH_PATH ??
     path.join(root, ".work/silent-spring/codeql/ql");
-  const source = path.join(root, "test/fixtures");
+  const fixtureRoot = path.join(root, "test/fixtures");
   const workDir =
     options.workDir ?? path.join(root, ".work/discovery/controlled");
+  const source = path.join(workDir, "source");
   if (!existsSync(codeqlBin))
     throw new Error(`CodeQL CLI not found at ${codeqlBin}; see README setup`);
   if (!existsSync(searchPath))
     throw new Error(
       `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
     );
-  mkdirSync(workDir, { recursive: true });
+  rmSync(source, { recursive: true, force: true });
+  mkdirSync(source, { recursive: true });
+  for (const fixtureId of Object.keys(fixtures)) {
+    copyFileSync(
+      path.join(fixtureRoot, `${fixtureId}.js`),
+      path.join(source, `${fixtureId}.js`),
+    );
+  }
   const database = path.join(workDir, "database");
   const output = path.join(workDir, "candidates.sarif");
   const query = path.join(root, "codeql/DeletionCandidate.ql");
@@ -173,7 +187,7 @@ export function findControlledCandidates(options = {}) {
       Object.keys(fixtures).map((fixtureId) => [
         fixtureId,
         createHash("sha256")
-          .update(readFileSync(path.join(source, `${fixtureId}.js`)))
+          .update(readFileSync(path.join(fixtureRoot, `${fixtureId}.js`)))
           .digest("hex"),
       ]),
     ),

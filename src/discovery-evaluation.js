@@ -11,9 +11,8 @@ import { packageFixtures } from "./package-fixtures.js";
 export const GUIDED_FIXTURE_IDS = [
   "lodash-41721-string",
   "lodash-41721-plain-array",
-  "lodash-41723-string",
   "lodash-41723-wrapped-array",
-  "lodash-4181-wrapped-array",
+  "lodash-41721-omit-string",
 ];
 
 export function evaluateDiscoveredControlled(
@@ -31,11 +30,7 @@ export function evaluateDiscoveredControlled(
     fileURLToPath(new URL(specification.module, import.meta.url)),
     "utf8",
   );
-  const isAssignmentControl = fixtureId === "assignment-positive";
-  const line = operationLine(
-    source,
-    isAssignmentControl ? "assignment" : "deletion",
-  );
+  const line = operationLine(source, "deletion");
   const fileCandidates = analysis.candidates.filter(
     (item) => path.posix.basename(item.file) === sourceFile,
   );
@@ -49,13 +44,6 @@ export function evaluateDiscoveredControlled(
     expectedDecision: specification.focusedDecision,
     fileCandidates,
   };
-  if (isAssignmentControl) {
-    return {
-      ...base,
-      status: "assignment-positive-control",
-      detectorExecuted: false,
-    };
-  }
   if (!candidate) {
     return {
       ...base,
@@ -97,8 +85,11 @@ export function evaluateDiscoveredLodash(
   runner = runFixture,
 ) {
   const specification = packageFixtures[fixtureId];
-  if (!specification || (specification.functionName ?? "unset") !== "unset") {
-    throw new Error(`No CodeQL-guided unset adapter for fixture: ${fixtureId}`);
+  const functionName = specification?.functionName ?? "unset";
+  if (!specification || !["unset", "omit"].includes(functionName)) {
+    throw new Error(
+      `No CodeQL-guided Lodash adapter for fixture: ${fixtureId}`,
+    );
   }
   if (analysis.packageVersion !== specification.packageVersion) {
     throw new Error(
@@ -108,7 +99,7 @@ export function evaluateDiscoveredLodash(
   const supportedAdapter = {
     sourceFile: "lodash.js",
     internalFunction: "baseUnset",
-    publicFunction: "lodash.unset",
+    publicFunction: `lodash.${functionName}`,
     fixtureId,
   };
   const candidate = analysis.candidates.find(

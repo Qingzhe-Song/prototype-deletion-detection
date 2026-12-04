@@ -1,12 +1,19 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectChange } from "./detection.js";
+import { GUIDED_FIXTURE_IDS } from "./discovery-evaluation.js";
 import { runFixture } from "./fixture-runner.js";
-import { fixtures } from "./fixtures.js";
+import { assignmentControl, fixtures } from "./fixtures.js";
 import { checkImpact } from "./impact.js";
 import { operationLine } from "./operation-location.js";
 import { packageFixtures } from "./package-fixtures.js";
@@ -117,7 +124,19 @@ export function compareWithSilentSpring(options = {}) {
   }
   const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
   const silentSpringRevision = execute("git", ["rev-parse", "HEAD"], springDir);
-  const controlledRoot = path.join(root, "test/fixtures");
+  const fixtureRoot = path.join(root, "test/fixtures");
+  const controlledRoot = path.join(workDir, "controlled/source");
+  rmSync(controlledRoot, { recursive: true, force: true });
+  mkdirSync(controlledRoot, { recursive: true });
+  for (const fixtureId of [
+    ...Object.keys(fixtures),
+    ...Object.keys(assignmentControl),
+  ]) {
+    copyFileSync(
+      path.join(fixtureRoot, `${fixtureId}.js`),
+      path.join(controlledRoot, `${fixtureId}.js`),
+    );
+  }
   const controlledReports = analyzeSource({
     codeqlBin,
     searchPath,
@@ -129,7 +148,9 @@ export function compareWithSilentSpring(options = {}) {
   const packageSources = {};
   for (const alias of [
     ...new Set(
-      Object.values(packageFixtures).map((fixture) => fixture.packageAlias),
+      GUIDED_FIXTURE_IDS.map(
+        (fixtureId) => packageFixtures[fixtureId].packageAlias,
+      ),
     ),
   ]) {
     const source = require.resolve(alias);
@@ -149,10 +170,7 @@ export function compareWithSilentSpring(options = {}) {
   for (const [fixtureId, specification] of Object.entries(fixtures)) {
     const file = `${fixtureId}.js`;
     const source = readFileSync(path.join(controlledRoot, file), "utf8");
-    const line = operationLine(
-      source,
-      fixtureId === "assignment-positive" ? "assignment" : "deletion",
-    );
+    const line = operationLine(source, "deletion");
     const pathValue =
       specification.focusedPath ?? `__proto__.${specification.target}`;
     const reports = controlledReports.filter((report) => report.file === file);
@@ -165,19 +183,13 @@ export function compareWithSilentSpring(options = {}) {
         status: "completed",
         fileReports: reports.length,
         operationFinding: reports.some((report) => report.line === line),
-        sinkModel:
-          fixtureId === "assignment-positive"
-            ? "assignment"
-            : "deletion-outside-assignment-model",
+        sinkModel: "deletion-outside-assignment-model",
       },
-      runtime: runtimeCase(
-        fixtureId,
-        pathValue,
-        fixtureId === "assignment-positive" ? "addition" : "deletion",
-      ),
+      runtime: runtimeCase(fixtureId, pathValue, "deletion"),
     });
   }
-  for (const [fixtureId, specification] of Object.entries(packageFixtures)) {
+  for (const fixtureId of GUIDED_FIXTURE_IDS) {
+    const specification = packageFixtures[fixtureId];
     const alias = specification.packageAlias;
     const line = operationLine(packageSources[alias], "lodash");
     cases.push({
@@ -198,11 +210,31 @@ export function compareWithSilentSpring(options = {}) {
       runtime: runtimeCase(fixtureId, specification.focusedPath, "deletion"),
     });
   }
+  const assignmentFixtureId = Object.keys(assignmentControl)[0];
+  const assignmentSource = `${assignmentFixtureId}.js`;
+  const assignmentLine = operationLine(
+    readFileSync(path.join(controlledRoot, assignmentSource), "utf8"),
+    "assignment",
+  );
+  const assignmentReports = controlledReports.filter(
+    (report) => report.file === assignmentSource,
+  );
+  const assignmentPositiveControl = {
+    fixtureId: assignmentFixtureId,
+    source: assignmentSource,
+    operationLine: assignmentLine,
+    sourceReports: assignmentReports.length,
+    operationFinding: assignmentReports.some(
+      (report) => report.line === assignmentLine,
+    ),
+    runtime: runtimeCase(assignmentFixtureId, "__proto__.probe", "addition"),
+  };
   return {
     command: "npm run evaluate:silent-spring",
     codeqlVersion,
     silentSpringRevision,
     query: "PrototypePollutingAnyFuncArgIsSource.ql",
+    assignmentPositiveControl,
     summary: {
       cases: cases.length,
       operationFindings: cases.filter(
