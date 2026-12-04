@@ -1,5 +1,7 @@
 # Silent Spring comparison record
 
+This is the original four-fixture record. The expanded 20-case run is in [silent-spring-expanded.md](silent-spring-expanded.md) and [silent-spring-expanded.json](silent-spring-expanded.json).
+
 Recorded 2026-12-03. The local detector, impact checks, and A/B/C workflow passed `npm test`, `npm run lint`, and `npm run evaluate` before this comparison began.
 
 ## Versions and configuration
@@ -10,6 +12,10 @@ Recorded 2026-12-03. The local detector, impact checks, and A/B/C workflow passe
 - CodeQL CLI: 2.9.2, the version specified by Silent Spring's README.
 - Silent Spring query: `codeql/js-queries/PrototypePollutingAnyFuncArgIsSource.ql` (any function parameter as source; assignment sink).
 - Dataset: the four JavaScript files in `test/fixtures/`, with `test/fixtures` as the CodeQL database source root. No packages or generated outputs were indexed.
+- This record predates the expansion to ten controlled fixtures.
+- Its raw CSV contains only the original assignment result.
+- The expanded comparison also analyzes the Lodash package sources.
+- Use the expanded JSON for current per-case counts.
 - Our query: `codeql/DeletionCandidate.ql`, a broad dynamic-delete candidate query. It does not claim taint reachability.
 
 ## Reproduction commands
