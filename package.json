@@ -12,7 +12,8 @@
     "test": "node --test 'test/*.test.js'",
     "evaluate": "node scripts/evaluate.js",
     "evaluate:discovery": "node scripts/evaluate-discovery.js",
-    "evaluate:lodash": "node scripts/evaluate-lodash.js"
+    "evaluate:lodash": "node scripts/evaluate-lodash.js",
+    "evaluate:silent-spring": "node scripts/evaluate-silent-spring.js"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

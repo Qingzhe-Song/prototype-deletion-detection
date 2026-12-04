@@ -13,7 +13,7 @@ for (const [fixtureId, specification] of Object.entries(packageFixtures)) {
     fixtureId,
     package: "lodash",
     version: specification.packageVersion,
-    function: "unset",
+    function: specification.functionName ?? "unset",
     path: specification.focusedPath,
     expectedDeletion: impact.expectedDeletion,
     observedDeletion: impact.observedDeletion,

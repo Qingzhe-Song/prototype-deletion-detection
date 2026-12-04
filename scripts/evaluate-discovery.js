@@ -1,11 +1,34 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { findLodashCandidates } from "../src/codeql-runner.js";
-import { evaluateDiscoveredLodash } from "../src/discovery-evaluation.js";
+import {
+  evaluateDiscoveredLodash,
+  GUIDED_FIXTURE_IDS,
+} from "../src/discovery-evaluation.js";
+import { packageFixtures } from "../src/package-fixtures.js";
 
-const analysis = findLodashCandidates();
+const analyses = Object.fromEntries(
+  [
+    ...new Set(
+      GUIDED_FIXTURE_IDS.map(
+        (fixtureId) => packageFixtures[fixtureId].packageAlias,
+      ),
+    ),
+  ].map((packageAlias) => [
+    packageAlias,
+    findLodashCandidates({ packageAlias }),
+  ]),
+);
+const cases = GUIDED_FIXTURE_IDS.map((fixtureId) =>
+  evaluateDiscoveredLodash(
+    analyses[packageFixtures[fixtureId].packageAlias],
+    fixtureId,
+  ),
+);
 const results = {
   command: "npm run evaluate:discovery",
-  ...evaluateDiscoveredLodash(analysis),
+  codeqlVersion: Object.values(analyses)[0].codeqlVersion,
+  analyses,
+  cases,
 };
 await mkdir("results", { recursive: true });
 await writeFile(
@@ -13,5 +36,5 @@ await writeFile(
   `${JSON.stringify(results, null, 2)}\n`,
 );
 process.stdout.write(
-  `CodeQL candidates: ${analysis.candidates.length}; selected: ${results.selectedCandidate?.functionName ?? "none"}; detector deletion: ${results.detector?.observedDeletion ?? "not run"}; decision: ${results.detector?.observedBaselineDecision ?? "n/a"}->${results.detector?.observedDecision ?? "n/a"}\n`,
+  `CodeQL-guided cases: ${cases.length}; confirmed deletions: ${cases.filter((item) => item.detector?.observedDeletion).length}; security effects: ${cases.filter((item) => item.detector?.securityEffect).length}\n`,
 );

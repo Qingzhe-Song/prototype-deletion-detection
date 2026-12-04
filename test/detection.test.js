@@ -30,3 +30,21 @@ test("distinguishes addition from deletion and no deletion", () => {
     false,
   );
 });
+
+test("observes Reflect deletion and deletion before a thrown error", () => {
+  const reflected = runFixture("reflect-delete", "__proto__.canExport");
+  assert.deepEqual(detectChange(reflected, "deletion").properties, [
+    "canExport",
+  ]);
+
+  const thrown = runFixture("throw-after-delete", "__proto__.canExport");
+  assert.match(thrown.test.operationError, /post-delete failure/);
+  assert.deepEqual(detectChange(thrown, "deletion").properties, ["canExport"]);
+});
+
+test("restoration and deletion from a copy leave no net prototype removal", () => {
+  for (const id of ["restored-delete", "copy-delete"]) {
+    const run = runFixture(id, "__proto__.canApprove");
+    assert.equal(detectChange(run, "deletion").finding, false, id);
+  }
+});

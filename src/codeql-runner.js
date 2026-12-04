@@ -4,6 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { packageFixtures } from "./package-fixtures.js";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -50,6 +51,12 @@ export function parseCandidateSarif(sarif) {
 }
 
 export function findLodashCandidates(options = {}) {
+  const packageAlias = options.packageAlias ?? "lodash-41721";
+  const knownFixture = Object.values(packageFixtures).find(
+    (fixture) => fixture.packageAlias === packageAlias,
+  );
+  if (!knownFixture)
+    throw new Error(`Unsupported Lodash package alias: ${packageAlias}`);
   const codeqlBin =
     options.codeqlBin ??
     process.env.CODEQL_BIN ??
@@ -59,7 +66,7 @@ export function findLodashCandidates(options = {}) {
     process.env.CODEQL_SEARCH_PATH ??
     path.join(root, ".work/silent-spring/codeql/ql");
   const workDir =
-    options.workDir ?? path.join(root, ".work/discovery/lodash-41721");
+    options.workDir ?? path.join(root, `.work/discovery/${packageAlias}`);
   if (!existsSync(codeqlBin))
     throw new Error(`CodeQL CLI not found at ${codeqlBin}; see README setup`);
   if (!existsSync(searchPath))
@@ -67,10 +74,12 @@ export function findLodashCandidates(options = {}) {
       `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
     );
 
-  const version = require("lodash-41721/package.json").version;
-  if (version !== "4.17.21")
-    throw new Error(`Expected lodash 4.17.21, found ${version}`);
-  const packageSource = require.resolve("lodash-41721");
+  const version = require(`${packageAlias}/package.json`).version;
+  if (version !== knownFixture.packageVersion)
+    throw new Error(
+      `Expected lodash ${knownFixture.packageVersion}, found ${version}`,
+    );
+  const packageSource = require.resolve(packageAlias);
   const source = path.join(workDir, "source");
   const database = path.join(workDir, "database");
   const output = path.join(workDir, "candidates.sarif");
@@ -104,5 +113,11 @@ export function findLodashCandidates(options = {}) {
   const candidates = parseCandidateSarif(
     JSON.parse(readFileSync(output, "utf8")),
   );
-  return { codeqlVersion, packageVersion: version, sourceSha256, candidates };
+  return {
+    codeqlVersion,
+    packageAlias,
+    packageVersion: version,
+    sourceSha256,
+    candidates,
+  };
 }

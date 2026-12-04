@@ -6,6 +6,7 @@ import { checkImpact } from "../src/impact.js";
 import { packageFixtures } from "../src/package-fixtures.js";
 
 test("Lodash versions reproduce the original deletion, bypass, and patched control", () => {
+  assert.equal(Object.keys(packageFixtures).length, 10);
   for (const [fixtureId, specification] of Object.entries(packageFixtures)) {
     const run = runFixture(fixtureId, specification.focusedPath);
     const detection = detectChange(run, "deletion");

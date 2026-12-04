@@ -1,0 +1,16 @@
+export function removeArrayPath(object, path) {
+  if (!Array.isArray(path)) return false;
+  let current = object;
+  for (const segment of path.slice(0, -1)) current = current[segment];
+  return delete current[path.at(-1)];
+}
+
+export function createFixture() {
+  const prototype = { canApprove: true };
+  const subject = Object.create(prototype);
+  return {
+    prototype,
+    apply: (path) => removeArrayPath(subject, path),
+    decision: () => (subject.canApprove ? "allow" : "deny"),
+  };
+}

@@ -1,14 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluateDiscoveredLodash } from "../src/discovery-evaluation.js";
+import {
+  evaluateDiscoveredLodash,
+  GUIDED_FIXTURE_IDS,
+} from "../src/discovery-evaluation.js";
 
 const unrelated = { functionName: "hashDelete", file: "lodash.js", line: 1980 };
 const supported = { functionName: "baseUnset", file: "lodash.js", line: 4374 };
+
+test("five guided cases cover vulnerable, bypass, and patched paths", () => {
+  assert.equal(GUIDED_FIXTURE_IDS.length, 5);
+  assert.equal(new Set(GUIDED_FIXTURE_IDS).size, 5);
+  assert.ok(GUIDED_FIXTURE_IDS.includes("lodash-41723-wrapped-array"));
+  assert.ok(GUIDED_FIXTURE_IDS.includes("lodash-4181-wrapped-array"));
+});
 
 test("does not run the detector without a supported CodeQL candidate", () => {
   let calls = 0;
   const result = evaluateDiscoveredLodash(
     { packageVersion: "4.17.21", candidates: [unrelated] },
+    "lodash-41721-string",
     () => {
       calls += 1;
     },
@@ -19,10 +30,13 @@ test("does not run the detector without a supported CodeQL candidate", () => {
 });
 
 test("feeds a CodeQL baseUnset candidate to the real Lodash adapter", () => {
-  const result = evaluateDiscoveredLodash({
-    packageVersion: "4.17.21",
-    candidates: [unrelated, supported],
-  });
+  const result = evaluateDiscoveredLodash(
+    {
+      packageVersion: "4.17.21",
+      candidates: [unrelated, supported],
+    },
+    "lodash-41721-string",
+  );
   assert.equal(result.status, "completed");
   assert.deepEqual(result.selectedCandidate, supported);
   assert.deepEqual(result.detector.removedProperties, ["canApprove"]);

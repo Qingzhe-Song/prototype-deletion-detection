@@ -1,6 +1,6 @@
 # CodeQL-guided Lodash evaluation
 
-This is a third test category. It leaves the controlled A/B/C and direct Lodash workflows unchanged.
+This is the third test category. It evaluates five Lodash version/path cases while the controlled A/B/C and direct Lodash workflows remain separate.
 
 ## Setup and command
 
@@ -16,18 +16,26 @@ unzip -q .work/codeql-linux64.zip -d .work
 npm run evaluate:discovery
 ```
 
-If CodeQL is elsewhere, set `CODEQL_BIN` to its executable and `CODEQL_SEARCH_PATH` to the JavaScript library root. The script stages `node_modules/lodash-41721/lodash.js` under `.work/discovery/lodash-41721/source`, creates a fresh CodeQL JavaScript database, runs `codeql/DeletionCandidate.ql` with SARIF output, and saves [discovery.json](discovery.json). Generated databases and the cloned tools remain ignored under `.work/`.
+If CodeQL is elsewhere, set `CODEQL_BIN` to its executable and `CODEQL_SEARCH_PATH` to the JavaScript library root. The script stages Lodash 4.17.21, 4.17.23, and 4.18.1 source under `.work/discovery/`, creates a fresh CodeQL JavaScript database for each unique version, runs `codeql/DeletionCandidate.ql` with SARIF output, and saves [discovery.json](discovery.json). Generated databases and the cloned tools remain ignored under `.work/`.
 
 ## Measured outcome
 
-CodeQL 2.9.2 processed Lodash 4.17.21 source SHA-256 `4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54` and reported three dynamic delete sites. The supported `baseUnset` site is at `lodash.js:4374`. Lodash's public `unset` function calls `baseUnset`; the workflow maps that reviewed internal candidate to the existing `lodash-41721-string` adapter. The two other CodeQL candidates, `hashDelete` and `getRawTag`, have no adapter in this project and are recorded as unsupported.
+CodeQL 2.9.2 reported three dynamic delete sites in each version, including `baseUnset`. Lodash's public `unset` function calls `baseUnset`; the workflow maps that reviewed internal candidate to supported public adapters. The two other candidate functions, `hashDelete` and `getRawTag`, have no adapter in this project and are recorded as unsupported. Exact source hashes and candidate lines for each version are in [discovery.json](discovery.json).
 
-The selected adapter then ran `_.unset` with `__proto__.canApprove` in fresh control and treated processes. The test-owned prototype had `canApprove` before the call and lacked it afterward. The expected and observed decisions were `allow` without deletion and `deny` with deletion. The detector was executed because CodeQL returned the supported candidate; a missing candidate stops before runtime testing. CodeQL's broad result alone is not a confirmed vulnerability.
+| Version | Path                            | Observed deletion | Matched decision  |
+| ------- | ------------------------------- | ----------------- | ----------------- |
+| 4.17.21 | `__proto__.canApprove`          | Yes               | `allow` → `deny`  |
+| 4.17.21 | `['__proto__', 'canApprove']`   | Yes               | `allow` → `deny`  |
+| 4.17.23 | `__proto__.canApprove`          | No                | `allow` → `allow` |
+| 4.17.23 | `[['__proto__'], 'canApprove']` | Yes               | `allow` → `deny`  |
+| 4.18.1  | `[['__proto__'], 'canApprove']` | No                | `allow` → `allow` |
+
+Each detector run used fresh control and treated processes. CodeQL returned the supported candidate for all three versions, while runtime checking separated three deletions from two no-deletion cases. A missing supported candidate stops before runtime testing. CodeQL's broad result alone is not a confirmed vulnerability.
 
 ## Interpretation limits
 
 - The query finds dynamic deletion syntax; it does not prove caller control.
-- The `baseUnset` to `_.unset` mapping is reviewed and version-specific.
+- The `baseUnset` to `_.unset` mapping is reviewed for these pinned versions.
 - Unmatched candidates were not classified as safe or vulnerable.
 - This run mutates a test-owned prototype, not a built-in prototype.
 - The attack path is predefined, so this does not measure input search.

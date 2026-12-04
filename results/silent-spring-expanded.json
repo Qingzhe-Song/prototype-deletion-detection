@@ -1,0 +1,604 @@
+{
+  "command": "npm run evaluate:silent-spring",
+  "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
+  "silentSpringRevision": "a48fcff103db2610555f31b5311e2bd74c5adb40",
+  "query": "PrototypePollutingAnyFuncArgIsSource.ql",
+  "summary": {
+    "cases": 20,
+    "operationFindings": 1,
+    "completedWithoutOperationFinding": 19,
+    "outsideAssignmentSinkModel": 19,
+    "setupFailures": 0,
+    "runtimeConfirmedDeletions": 10,
+    "runtimeSecurityEffects": 9
+  },
+  "controlledReports": [
+    {
+      "file": "assignment-positive.js",
+      "line": 5,
+      "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2)."
+    },
+    {
+      "file": "restored-delete.js",
+      "line": 9,
+      "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2)."
+    }
+  ],
+  "controlledSourceSha256": {
+    "security-delete": "a87194ec8c54532667e17a12fe3f753de490197b7fcf284c635add1fdf310c21",
+    "no-impact-delete": "add9d2e6ea344d2f7937beb7e6fae739f28861626ef7e432004d2c764faf576f",
+    "safe-delete": "9573889e06739789a010ce58c67bade189a9c51f7ce02b1a84e2f8288b8e60c6",
+    "assignment-positive": "d29eb505c4151f45abc11fe01d71ae2e29c547ce30a3a0c85a6dd19926f00960",
+    "denylist-delete": "6102e03f676d63d7ecf281384d2432f6ecf585e50e1318ce9cd5faaeca96c921",
+    "reflect-delete": "aa0dfc23376093a9b727092892570933e30379d768ec03b5b1eb16b814ae3a6c",
+    "array-only-delete": "d8e9e29150c3c3be944b9cf37febe7ae831448c04b8d99e532a3ea0ae1d673e3",
+    "throw-after-delete": "7dffbfac5cc2e8b606e24c23779c34c3aabea0d5254053f01e3f1eff9ea1a0a1",
+    "restored-delete": "546dee35baae164c8393192cfcafbe8b1d9caa0a3f4e49c9e2d026b226c875b7",
+    "copy-delete": "e4be2873cddc328de89030d1054918983f9595b9a0ede572028073f46f5dc4c5"
+  },
+  "packageReports": {
+    "lodash-41721": [
+      {
+        "file": "lodash.js",
+        "line": 2601,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6053,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6060,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      }
+    ],
+    "lodash-41723": [
+      {
+        "file": "lodash.js",
+        "line": 2601,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6092,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6099,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      }
+    ],
+    "lodash-4181": [
+      {
+        "file": "lodash.js",
+        "line": 2606,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6084,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      },
+      {
+        "file": "lodash.js",
+        "line": 6091,
+        "message": "\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](1).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](2).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](3).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](4).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](5).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](6).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](7).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](8).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](9).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](10).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](11).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](12).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](13).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](14).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](15).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](16).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](17).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](18).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](19).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](20).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](21).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](22).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](23).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](24).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](25).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](26).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](27).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](28).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](29).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](30).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](31).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](32).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](33).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](34).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](35).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](36).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](37).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](38).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](39).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](40).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](41).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](42).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](43).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](44).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](45).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](46).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](47).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](48).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](49).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](50).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](51).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](52).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](53).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](54).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](55).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](56).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](57).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](58).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](59).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](60).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](61).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](62).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](63).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](64).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](65).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](66).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](67).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](68).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](69).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](70).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](71).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](72).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](73).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](74).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](75).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](76).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](77).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](78).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](79).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](80).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](81).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](82).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](83).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](84).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](85).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](86).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](87).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](88).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](89).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](90).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](91).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](92).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](93).\n\\[ANY ARG\\] This assignment may alter Object.prototype if a malicious '__proto__' string is injected from [here](94)."
+      }
+    ]
+  },
+  "packageReportCounts": {
+    "lodash-41721": 3,
+    "lodash-41723": 3,
+    "lodash-4181": 3
+  },
+  "packageSourceSha256": {
+    "lodash-41721": "4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54",
+    "lodash-41723": "71b4b7f5d2fc2d69399fd3edd7104fa10f9fd73fc600130825c3032ee8c50dad",
+    "lodash-4181": "f5465f55566bf544aad0a31c6135889ca1ed81eea8f53ec61c6cbe86926f07cf"
+  },
+  "cases": [
+    {
+      "category": "controlled",
+      "fixtureId": "security-delete",
+      "source": "security-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "no-impact-delete",
+      "source": "no-impact-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "safe-delete",
+      "source": "safe-delete.js",
+      "operationLine": 9,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "assignment-positive",
+      "source": "assignment-positive.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 1,
+        "operationFinding": true,
+        "sinkModel": "assignment"
+      },
+      "runtime": {
+        "check": "addition",
+        "finding": true,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "deny",
+        "observedBaselineDecision": "deny",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "denylist-delete",
+      "source": "denylist-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "deny",
+        "observedBaselineDecision": "deny",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "reflect-delete",
+      "source": "reflect-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "array-only-delete",
+      "source": "array-only-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "throw-after-delete",
+      "source": "throw-after-delete.js",
+      "operationLine": 5,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "restored-delete",
+      "source": "restored-delete.js",
+      "operationLine": 8,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 1,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "controlled",
+      "fixtureId": "copy-delete",
+      "source": "copy-delete.js",
+      "operationLine": 6,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 0,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41721-string",
+      "packageVersion": "4.17.21",
+      "publicFunction": "unset",
+      "source": "lodash-41721/lodash.js",
+      "operationLine": 4374,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41723-string",
+      "packageVersion": "4.17.23",
+      "publicFunction": "unset",
+      "source": "lodash-41723/lodash.js",
+      "operationLine": 4413,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41723-wrapped-array",
+      "packageVersion": "4.17.23",
+      "publicFunction": "unset",
+      "source": "lodash-41723/lodash.js",
+      "operationLine": 4413,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-4181-wrapped-array",
+      "packageVersion": "4.18.1",
+      "publicFunction": "unset",
+      "source": "lodash-4181/lodash.js",
+      "operationLine": 4405,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41721-plain-array",
+      "packageVersion": "4.17.21",
+      "publicFunction": "unset",
+      "source": "lodash-41721/lodash.js",
+      "operationLine": 4374,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41723-plain-array",
+      "packageVersion": "4.17.23",
+      "publicFunction": "unset",
+      "source": "lodash-41723/lodash.js",
+      "operationLine": 4413,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-4181-string",
+      "packageVersion": "4.18.1",
+      "publicFunction": "unset",
+      "source": "lodash-4181/lodash.js",
+      "operationLine": 4405,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-4181-plain-array",
+      "packageVersion": "4.18.1",
+      "publicFunction": "unset",
+      "source": "lodash-4181/lodash.js",
+      "operationLine": 4405,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-41721-omit-string",
+      "packageVersion": "4.17.21",
+      "publicFunction": "omit",
+      "source": "lodash-41721/lodash.js",
+      "operationLine": 4374,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": true,
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true
+      }
+    },
+    {
+      "category": "lodash",
+      "fixtureId": "lodash-4181-omit-string",
+      "packageVersion": "4.18.1",
+      "publicFunction": "omit",
+      "source": "lodash-4181/lodash.js",
+      "operationLine": 4405,
+      "silentSpring": {
+        "status": "completed",
+        "fileReports": 3,
+        "operationFinding": false,
+        "sinkModel": "deletion-outside-assignment-model"
+      },
+      "runtime": {
+        "check": "deletion",
+        "finding": false,
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true
+      }
+    }
+  ]
+}
