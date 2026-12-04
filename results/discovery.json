@@ -412,5 +412,388 @@
         "operationError": null
       }
     }
+  ],
+  "controlledAnalysis": {
+    "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
+    "query": "codeql/DeletionCandidate.ql",
+    "sourceSha256": {
+      "security-delete": "a87194ec8c54532667e17a12fe3f753de490197b7fcf284c635add1fdf310c21",
+      "no-impact-delete": "add9d2e6ea344d2f7937beb7e6fae739f28861626ef7e432004d2c764faf576f",
+      "safe-delete": "9573889e06739789a010ce58c67bade189a9c51f7ce02b1a84e2f8288b8e60c6",
+      "assignment-positive": "d29eb505c4151f45abc11fe01d71ae2e29c547ce30a3a0c85a6dd19926f00960",
+      "denylist-delete": "6102e03f676d63d7ecf281384d2432f6ecf585e50e1318ce9cd5faaeca96c921",
+      "reflect-delete": "aa0dfc23376093a9b727092892570933e30379d768ec03b5b1eb16b814ae3a6c",
+      "array-only-delete": "d8e9e29150c3c3be944b9cf37febe7ae831448c04b8d99e532a3ea0ae1d673e3",
+      "throw-after-delete": "7dffbfac5cc2e8b606e24c23779c34c3aabea0d5254053f01e3f1eff9ea1a0a1",
+      "restored-delete": "546dee35baae164c8393192cfcafbe8b1d9caa0a3f4e49c9e2d026b226c875b7",
+      "copy-delete": "e4be2873cddc328de89030d1054918983f9595b9a0ede572028073f46f5dc4c5"
+    },
+    "candidates": [
+      {
+        "functionName": "removeArrayPath",
+        "file": "array-only-delete.js",
+        "line": 5
+      },
+      {
+        "functionName": "removeFromCopy",
+        "file": "copy-delete.js",
+        "line": 6
+      },
+      {
+        "functionName": "removePath",
+        "file": "denylist-delete.js",
+        "line": 5
+      },
+      {
+        "functionName": "removePath",
+        "file": "no-impact-delete.js",
+        "line": 5
+      },
+      {
+        "functionName": "removeThenRestore",
+        "file": "restored-delete.js",
+        "line": 8
+      },
+      {
+        "functionName": "removeOwnPath",
+        "file": "safe-delete.js",
+        "line": 9
+      },
+      {
+        "functionName": "removePath",
+        "file": "security-delete.js",
+        "line": 5
+      },
+      {
+        "functionName": "removeThenThrow",
+        "file": "throw-after-delete.js",
+        "line": 5
+      }
+    ]
+  },
+  "controlledCases": [
+    {
+      "fixtureId": "security-delete",
+      "source": "security-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "fileCandidates": [
+        {
+          "functionName": "removePath",
+          "file": "security-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removePath",
+        "file": "security-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": "__proto__.canApprove",
+        "finding": true,
+        "removedProperties": [
+          "canApprove"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "no-impact-delete",
+      "source": "no-impact-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "fileCandidates": [
+        {
+          "functionName": "removePath",
+          "file": "no-impact-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removePath",
+        "file": "no-impact-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": "__proto__.auditLabel",
+        "finding": true,
+        "removedProperties": [
+          "auditLabel"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "safe-delete",
+      "source": "safe-delete.js",
+      "operationLine": 9,
+      "expectedDeletion": false,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "fileCandidates": [
+        {
+          "functionName": "removeOwnPath",
+          "file": "safe-delete.js",
+          "line": 9
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removeOwnPath",
+        "file": "safe-delete.js",
+        "line": 9
+      },
+      "detector": {
+        "path": "__proto__.canApprove",
+        "finding": false,
+        "removedProperties": [],
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "assignment-positive",
+      "source": "assignment-positive.js",
+      "operationLine": 5,
+      "expectedDeletion": false,
+      "expectedBaselineDecision": "deny",
+      "expectedDecision": "allow",
+      "fileCandidates": [],
+      "status": "assignment-positive-control",
+      "detectorExecuted": false
+    },
+    {
+      "fixtureId": "denylist-delete",
+      "source": "denylist-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "deny",
+      "expectedDecision": "allow",
+      "fileCandidates": [
+        {
+          "functionName": "removePath",
+          "file": "denylist-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removePath",
+        "file": "denylist-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": "__proto__.blocked",
+        "finding": true,
+        "removedProperties": [
+          "blocked"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "deny",
+        "observedBaselineDecision": "deny",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "reflect-delete",
+      "source": "reflect-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "fileCandidates": [],
+      "status": "no-operation-candidate",
+      "detectorExecuted": false
+    },
+    {
+      "fixtureId": "array-only-delete",
+      "source": "array-only-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "fileCandidates": [
+        {
+          "functionName": "removeArrayPath",
+          "file": "array-only-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removeArrayPath",
+        "file": "array-only-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": [
+          "__proto__",
+          "canApprove"
+        ],
+        "finding": true,
+        "removedProperties": [
+          "canApprove"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "throw-after-delete",
+      "source": "throw-after-delete.js",
+      "operationLine": 5,
+      "expectedDeletion": true,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "deny",
+      "fileCandidates": [
+        {
+          "functionName": "removeThenThrow",
+          "file": "throw-after-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removeThenThrow",
+        "file": "throw-after-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": "__proto__.canExport",
+        "finding": true,
+        "removedProperties": [
+          "canExport"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": "Error: post-delete failure"
+      }
+    },
+    {
+      "fixtureId": "restored-delete",
+      "source": "restored-delete.js",
+      "operationLine": 8,
+      "expectedDeletion": false,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "fileCandidates": [
+        {
+          "functionName": "removeThenRestore",
+          "file": "restored-delete.js",
+          "line": 8
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removeThenRestore",
+        "file": "restored-delete.js",
+        "line": 8
+      },
+      "detector": {
+        "path": "__proto__.canApprove",
+        "finding": false,
+        "removedProperties": [],
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "fixtureId": "copy-delete",
+      "source": "copy-delete.js",
+      "operationLine": 6,
+      "expectedDeletion": false,
+      "expectedBaselineDecision": "allow",
+      "expectedDecision": "allow",
+      "fileCandidates": [
+        {
+          "functionName": "removeFromCopy",
+          "file": "copy-delete.js",
+          "line": 6
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removeFromCopy",
+        "file": "copy-delete.js",
+        "line": 6
+      },
+      "detector": {
+        "path": "__proto__.canApprove",
+        "finding": false,
+        "removedProperties": [],
+        "expectedDeletion": false,
+        "observedDeletion": false,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "allow",
+        "observedDecision": "allow",
+        "securityEffect": false,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    }
   ]
 }

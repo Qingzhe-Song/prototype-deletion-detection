@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { packageFixtures } from "./package-fixtures.js";
+import { fixtures } from "./fixtures.js";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -119,5 +120,63 @@ export function findLodashCandidates(options = {}) {
     packageVersion: version,
     sourceSha256,
     candidates,
+  };
+}
+
+export function findControlledCandidates(options = {}) {
+  const codeqlBin =
+    options.codeqlBin ??
+    process.env.CODEQL_BIN ??
+    path.join(root, ".work/codeql/codeql");
+  const searchPath =
+    options.searchPath ??
+    process.env.CODEQL_SEARCH_PATH ??
+    path.join(root, ".work/silent-spring/codeql/ql");
+  const source = path.join(root, "test/fixtures");
+  const workDir =
+    options.workDir ?? path.join(root, ".work/discovery/controlled");
+  if (!existsSync(codeqlBin))
+    throw new Error(`CodeQL CLI not found at ${codeqlBin}; see README setup`);
+  if (!existsSync(searchPath))
+    throw new Error(
+      `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
+    );
+  mkdirSync(workDir, { recursive: true });
+  const database = path.join(workDir, "database");
+  const output = path.join(workDir, "candidates.sarif");
+  const query = path.join(root, "codeql/DeletionCandidate.ql");
+  const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
+  execute(codeqlBin, [
+    "database",
+    "create",
+    database,
+    "--language=javascript",
+    `--source-root=${source}`,
+    "--overwrite",
+  ]);
+  execute(codeqlBin, [
+    "database",
+    "analyze",
+    database,
+    query,
+    `--search-path=${searchPath}`,
+    "--format=sarif-latest",
+    `--output=${output}`,
+    "--threads=2",
+    "--ram=4096",
+    "--rerun",
+  ]);
+  return {
+    codeqlVersion,
+    query: "codeql/DeletionCandidate.ql",
+    sourceSha256: Object.fromEntries(
+      Object.keys(fixtures).map((fixtureId) => [
+        fixtureId,
+        createHash("sha256")
+          .update(readFileSync(path.join(source, `${fixtureId}.js`)))
+          .digest("hex"),
+      ]),
+    ),
+    candidates: parseCandidateSarif(JSON.parse(readFileSync(output, "utf8"))),
   };
 }
