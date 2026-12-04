@@ -1,6 +1,6 @@
 # Findings
 
-Measured on **2026-12-04** using Node.js **v24.12.0**. Use the commands in [README.md](README.md) to regenerate JSON and CSV data in [results/](results/). Every case in the saved runs met its predefined expectation.
+Measured on **2026-12-04** using Node.js **v24.12.0**. Use the commands in [README.md](README.md) to regenerate JSON and CSV data in [results/](results/). Every completed runtime case met its predefined expectation; skipped cases are identified separately.
 
 ## How to read the numbers
 
@@ -8,7 +8,101 @@ A **confirmed deletion** means a property owned by the monitored prototype befor
 
 The published [Lodash deletion advisory](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the cases. This project reproduces selected behavior and does not claim a new Lodash vulnerability.
 
-## 1. Controlled A/B/C experiment
+## Main evaluation: four comparisons
+
+The same controlled fixture files are used for both tools. The five CodeQL-guided Lodash paths are also present in the Silent Spring Lodash set. Silent Spring additionally covers five direct Lodash paths. CodeQL supplies a source candidate to our runtime detector; the runtime result separately establishes deletion and a matched decision effect. Silent Spring is evaluated at the tested operation using its documented assignment query. A **source-wide report** elsewhere in a file is not counted as an operation finding.
+
+| Experiment                                | Source/cases                                        | What is measured                                              |
+| ----------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
+| 1. Our CodeQL-guided detector, controlled | 10 fixtures                                         | Candidate at operation → runtime deletion → decision effect   |
+| 2. Our CodeQL-guided detector, Lodash     | 5 version/path cases                                | Candidate at `baseUnset` → runtime deletion → decision effect |
+| 3. Silent Spring, controlled              | Same 10 fixtures                                    | Assignment-query report at tested operation                   |
+| 4. Silent Spring, Lodash                  | 10 version/path cases, including the 5 guided cases | Assignment-query report at tested operation                   |
+
+### 1. CodeQL-guided detector on controlled functions
+
+`npm run evaluate:discovery` runs [our dynamic-delete candidate query](codeql/DeletionCandidate.ql) over all ten controlled source files, matches each candidate to the tested operation's file and line, then calls the runtime detector with the fixture's predefined path. A missing candidate skips the runtime detector and is recorded as **no operation candidate**. The assignment fixture is an intentional positive control for Silent Spring and is outside this deletion query's target. Candidate presence alone does not establish a vulnerability.
+
+| Fixture               | Test path                    | Line | Candidate | Status                      | Deletion | Effect | Expected decision | Observed decision |
+| --------------------- | ---------------------------- | ---- | --------- | --------------------------- | -------- | ------ | ----------------- | ----------------- |
+| `security-delete`     | `__proto__.canApprove`       | 5    | 1         | completed                   | 1        | 1      | allow → deny      | allow → deny      |
+| `no-impact-delete`    | `__proto__.auditLabel`       | 5    | 1         | completed                   | 1        | 0      | allow → allow     | allow → allow     |
+| `safe-delete`         | `__proto__.canApprove`       | 9    | 1         | completed                   | 0        | 0      | allow → allow     | allow → allow     |
+| `assignment-positive` | `__proto__.probe`            | 5    | 0         | assignment-positive-control | —        | —      | deny → allow      | —                 |
+| `denylist-delete`     | `__proto__.blocked`          | 5    | 1         | completed                   | 1        | 1      | deny → allow      | deny → allow      |
+| `reflect-delete`      | `__proto__.canExport`        | 5    | 0         | no-operation-candidate      | —        | —      | allow → deny      | —                 |
+| `array-only-delete`   | `["__proto__","canApprove"]` | 5    | 1         | completed                   | 1        | 1      | allow → deny      | allow → deny      |
+| `throw-after-delete`  | `__proto__.canExport`        | 5    | 1         | completed                   | 1        | 1      | allow → deny      | allow → deny      |
+| `restored-delete`     | `__proto__.canApprove`       | 8    | 1         | completed                   | 0        | 0      | allow → allow     | allow → allow     |
+| `copy-delete`         | `__proto__.canApprove`       | 6    | 1         | completed                   | 0        | 0      | allow → allow     | allow → allow     |
+
+**Measured:** **8/9** deletion fixtures had a CodeQL candidate; the tenth fixture is the assignment control. The detector ran on eight fixtures and confirmed **5/8** deletions and **4/8** decision effects, reaching **4/5** controlled fixtures known to change a decision after deletion. The query did not select `Reflect.deleteProperty` in `reflect-delete`, even though direct runtime testing confirms that deletion and its effect. The three candidate-positive negative controls (`safe-delete`, `restored-delete`, `copy-delete`) had no net prototype removal. No setup failures occurred. Exact candidate records and source hashes are in [discovery.json](results/discovery.json).
+
+### 2. CodeQL-guided detector on Lodash
+
+The same command scans three pinned Lodash sources. It found **three dynamic-delete sites per version**. A reviewed adapter maps `baseUnset` to public `_.unset`; the other two sites in each version remain unsupported. All five guided cases had a candidate at `baseUnset` and ran in matched fresh processes. These five cases are a subset of the ten direct Lodash paths below, so they are not independent bugs.
+
+| Version | Candidates | Supported `baseUnset` line | Unsupported sites |
+| ------- | ---------- | -------------------------- | ----------------- |
+| 4.17.21 | 3          | 4374                       | 2                 |
+| 4.17.23 | 3          | 4413                       | 2                 |
+| 4.18.1  | 3          | 4405                       | 2                 |
+
+| Case                         | Version | Path                           | Candidate | Expected deletion | Observed deletion | Effect | Expected decision | Observed decision |
+| ---------------------------- | ------- | ------------------------------ | --------- | ----------------- | ----------------- | ------ | ----------------- | ----------------- |
+| `lodash-41721-string`        | 4.17.21 | `__proto__.canApprove`         | 1         | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
+| `lodash-41721-plain-array`   | 4.17.21 | `["__proto__","canApprove"]`   | 1         | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
+| `lodash-41723-string`        | 4.17.23 | `__proto__.canApprove`         | 1         | 0                 | 0                 | 0      | allow → allow     | allow → allow     |
+| `lodash-41723-wrapped-array` | 4.17.23 | `[["__proto__"],"canApprove"]` | 1         | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
+| `lodash-4181-wrapped-array`  | 4.18.1  | `[["__proto__"],"canApprove"]` | 1         | 0                 | 0                 | 0      | allow → allow     | allow → allow     |
+
+**Measured:** **5/5** supported candidates, **3/5** confirmed deletions, and **3/5** matched decision effects. Two paths did not delete the monitored property. CodeQL CLI **2.9.2**, source hashes, candidate lines, and actual outputs are saved in [discovery.json](results/discovery.json).
+
+### 3. Silent Spring on controlled functions
+
+We ran Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40` with CodeQL CLI **2.9.2** and query `PrototypePollutingAnyFuncArgIsSource.ql`. Its assignment-positive fixture is a working positive control. “Runtime deletion/effect” below is the matched reference behavior of the same fixture, measured separately; Silent Spring itself does not execute the fixture or check the decision.
+
+| Fixture               | Query status | Source reports | Operation finding | Runtime deletion | Runtime effect | Expected decision | Observed decision |
+| --------------------- | ------------ | -------------- | ----------------- | ---------------- | -------------- | ----------------- | ----------------- |
+| `security-delete`     | completed    | 0              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `no-impact-delete`    | completed    | 0              | 0                 | 1                | 0              | allow → allow     | allow → allow     |
+| `safe-delete`         | completed    | 0              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `assignment-positive` | completed    | 1              | 1                 | 0                | 0              | deny → allow      | deny → allow      |
+| `denylist-delete`     | completed    | 0              | 0                 | 1                | 1              | deny → allow      | deny → allow      |
+| `reflect-delete`      | completed    | 0              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `array-only-delete`   | completed    | 0              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `throw-after-delete`  | completed    | 0              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `restored-delete`     | completed    | 1              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `copy-delete`         | completed    | 0              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+
+**Measured:** **1/10** tested operations had a query finding: the assignment control. The query had **0/6** findings at operations whose matched runtime run deleted a prototype property, including **0/5** whose decision changed. The `restored-delete.js:9` source-wide report points to a restoration write after the tested delete at line 8, so its operation-finding value is 0. All ten sources were analyzed successfully; no setup failures.
+
+### 4. Silent Spring on Lodash
+
+The query analyzed each of the three unique Lodash version sources once. Each source produced **three assignment reports elsewhere in the file**, none at the tested `baseUnset` deletion. Source-report counts repeat on every path using a version and must not be summed across rows. “Guided case” marks the five exact paths also used in experiment 2.
+
+| Case                         | Version | Guided case | Query status | Source reports | Operation finding | Runtime deletion | Runtime effect | Expected decision | Observed decision |
+| ---------------------------- | ------- | ----------- | ------------ | -------------- | ----------------- | ---------------- | -------------- | ----------------- | ----------------- |
+| `lodash-41721-string`        | 4.17.21 | 1           | completed    | 3              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `lodash-41723-string`        | 4.17.23 | 1           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `lodash-41723-wrapped-array` | 4.17.23 | 1           | completed    | 3              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `lodash-4181-wrapped-array`  | 4.18.1  | 1           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `lodash-41721-plain-array`   | 4.17.21 | 1           | completed    | 3              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `lodash-41723-plain-array`   | 4.17.23 | 0           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `lodash-4181-string`         | 4.18.1  | 0           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `lodash-4181-plain-array`    | 4.18.1  | 0           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+| `lodash-41721-omit-string`   | 4.17.21 | 0           | completed    | 3              | 0                 | 1                | 1              | allow → deny      | allow → deny      |
+| `lodash-4181-omit-string`    | 4.18.1  | 0           | completed    | 3              | 0                 | 0                | 0              | allow → allow     | allow → allow     |
+
+**Measured:** **0/10** operation findings, while matched runtime runs confirmed **4/10** deletions and **4/10** decision effects. On the five cases shared with the guided workflow, Silent Spring had **0/5** operation findings while our runtime detector confirmed **3/5** deletions and effects. All analyses completed with **0** setup failures. Full query output, source hashes, and case statuses are in [silent-spring-expanded.json](results/silent-spring-expanded.json). The earlier four-file raw query outputs remain in [silent-spring.csv](results/silent-spring.csv) and [deletion-candidates.csv](results/deletion-candidates.csv).
+
+**Interpretation:** The selected Silent Spring query models possible prototype assignments. Tested deletions are outside that assignment sink model. Our workflow supplies runtime deletion and matched decision evidence for the cases it reaches. This supports a claim about these sources and this query, not every Silent Spring mode or later version. Our candidate query also misses one real deletion case (`Reflect.deleteProperty`), so the CodeQL-guided pipeline has a measured coverage limit.
+
+## Supporting experiments
+
+The four comparisons above answer the main deletion question. A/B/C retains the proposal's controlled ablation, and direct Lodash runs cover five additional package paths outside the five CodeQL-guided cases.
+
+### A/B/C input and check ablation
 
 The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/proposal_presentation.pdf) agree on A/B/C. Instructor and TA feedback adds a matched security-decision outcome without changing the configurations. All three record deletion and decisions; their configured checks determine what counts as a finding.
 
@@ -26,7 +120,7 @@ The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/pr
 | B      | 40                | 0        | 0                   | 0                 | 0                      | 0                    |
 | C      | 40                | 11       | 11                  | 9                 | 6                      | 5                    |
 
-### Per-fixture totals
+#### Per-fixture totals
 
 Counts are out of **4 executions per configuration**. “First” means the input position of the first finding in that fixture. Decisions are for the first C input expected to delete, or input 1 for a negative fixture. The assignment control changes a decision through addition; that change does not count as a deletion effect.
 
@@ -43,7 +137,8 @@ Counts are out of **4 executions per configuration**. “First” means the inpu
 | `restored-delete`     | `canApprove: true`       | 0             | 0             | 0              | 0            | —       | —       | allow → allow     | allow → allow     |
 | `copy-delete`         | `canApprove: true`       | 0             | 0             | 0              | 0            | —       | —       | allow → allow     | allow → allow     |
 
-### Every controlled input
+<details>
+<summary>Every controlled input (120 paired executions)</summary>
 
 Each row is one input position on one fixture in A, B, and C, covering all **120 paired executions**. A/B share the listed path; C uses its own path. The decision columns are C's matched control → treated outcome. Full per-execution expectations, deletion status, and errors are in [evaluation.json](results/evaluation.json).
 
@@ -90,9 +185,11 @@ Each row is one input position on one fixture in A, B, and C, covering all **120
 | `copy-delete`         | 3   | `__proto__.other`        | `__proto__.absent`           | 0         | 0         | 0                   | 0                   | 0        | allow → allow       | allow → allow       |
 | `copy-delete`         | 4   | `["__proto__","unused"]` | `["__proto__","canApprove"]` | 0         | 0         | 0                   | 0                   | 0        | allow → allow       | allow → allow       |
 
+</details>
+
 **Measured totals:** C found **11/40** deletion executions across **6/10** fixtures; **9/40** executions across **5/10** fixtures changed a decision. A found four additions in the assignment control; B found zero deletions. The array-only fixture's first C finding was input 4. The throw-after-delete operation threw, but the runner still captured its post-operation state and all expectations matched.
 
-## 2. Direct Lodash validation
+### All ten direct Lodash paths
 
 Each row invokes an actual pinned npm Lodash package in fresh processes. The `omit` pair monitors a test-owned `__dppProbe` on `Object.prototype` inside isolated processes; other cases use test-owned prototypes. The proposal's Lodash 4.17.22 is not published on npm, so **4.17.21** is the vulnerable control. **4.18.1** is the patched package control for the array-path advisory. These are **10 version/path cases**, not ten distinct functions, and are separate from A/B/C.
 
@@ -111,66 +208,9 @@ Each row invokes an actual pinned npm Lodash package in fresh processes. The `om
 
 **Total:** **4/10** confirmed deletions and **4/10** decision effects. An automated local-property control verifies that ordinary `_.unset` behavior is not counted as prototype deletion. Full results: [lodash.json](results/lodash.json).
 
-## 3. CodeQL-guided Lodash validation
+## Automated tests and reproduction
 
-The broad [candidate query](codeql/DeletionCandidate.ql) found three dynamic `delete` sites in each staged Lodash source version. A reviewed adapter maps only `baseUnset` to public `_.unset`. The other two candidates per version are unsupported by this workflow. The five guided cases reuse direct Lodash cases, so their findings are not additional independent bugs. CodeQL identifies candidate locations; runtime checks establish deletion and decision effects.
-
-| Version | Dynamic delete candidates | Supported `baseUnset` line | Unsupported candidates | Source SHA-256                                                     |
-| ------- | ------------------------- | -------------------------- | ---------------------- | ------------------------------------------------------------------ |
-| 4.17.21 | 3                         | 4374                       | 2                      | `4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54` |
-| 4.17.23 | 3                         | 4413                       | 2                      | `71b4b7f5d2fc2d69399fd3edd7104fa10f9fd73fc600130825c3032ee8c50dad` |
-| 4.18.1  | 3                         | 4405                       | 2                      | `f5465f55566bf544aad0a31c6135889ca1ed81eea8f53ec61c6cbe86926f07cf` |
-
-| Guided case                  | Version | Path                           | Candidate found | Expected deletion | Observed deletion | Effect | Expected decision | Observed decision |
-| ---------------------------- | ------- | ------------------------------ | --------------- | ----------------- | ----------------- | ------ | ----------------- | ----------------- |
-| `lodash-41721-string`        | 4.17.21 | `__proto__.canApprove`         | 1               | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
-| `lodash-41721-plain-array`   | 4.17.21 | `["__proto__","canApprove"]`   | 1               | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
-| `lodash-41723-string`        | 4.17.23 | `__proto__.canApprove`         | 1               | 0                 | 0                 | 0      | allow → allow     | allow → allow     |
-| `lodash-41723-wrapped-array` | 4.17.23 | `[["__proto__"],"canApprove"]` | 1               | 1                 | 1                 | 1      | allow → deny      | allow → deny      |
-| `lodash-4181-wrapped-array`  | 4.18.1  | `[["__proto__"],"canApprove"]` | 1               | 0                 | 0                 | 0      | allow → allow     | allow → allow     |
-
-**Total:** **5/5** had a supported candidate; **3/5** confirmed deletion and **3/5** changed a decision. All five detector runs completed. CodeQL CLI **2.9.2** generated the candidate records. Exact lines, hashes, and statuses: [discovery.json](results/discovery.json). The query does not prove caller control, misses `Reflect.deleteProperty`, and uses a manual, version-specific public API mapping.
-
-## 4. Silent Spring comparison
-
-The [Silent Spring paper](https://www.usenix.org/system/files/usenixsecurity23-shcherbakov.pdf) describes prototype-pollution sink and gadget analysis. We ran its `PrototypePollutingAnyFuncArgIsSource.ql` query from revision `a48fcff103db2610555f31b5311e2bd74c5adb40` with CodeQL CLI **2.9.2**. This query reports possible prototype **assignments**. It does not model deletion or matched runtime decisions. The dataset is ten controlled source files and three unique Lodash source versions behind ten direct cases.
-
-| Set        | Cases | Operation findings | Runtime deletions | Runtime effects | Setup failures |
-| ---------- | ----- | ------------------ | ----------------- | --------------- | -------------- |
-| controlled | 10    | 1                  | 6                 | 5               | 0              |
-| lodash     | 10    | 0                  | 4                 | 4               | 0              |
-| Total      | 20    | 1                  | 10                | 9               | 0              |
-
-“Source reports” counts all query reports in a source file. The same three source-wide Lodash reports repeat on rows using the same package version and must **not** be added across rows. The controlled `restored-delete.js:9` report is a write restoring a property after the deletion at line 8, not a deletion finding. A completed run with no operation finding is distinct from a setup failure.
-
-| Set        | Case                         | Tested line                   | Status    | Source reports | Operation finding | Runtime deletion | Runtime effect |
-| ---------- | ---------------------------- | ----------------------------- | --------- | -------------- | ----------------- | ---------------- | -------------- |
-| controlled | `security-delete`            | `security-delete.js`:5        | completed | 0              | 0                 | 1                | 1              |
-| controlled | `no-impact-delete`           | `no-impact-delete.js`:5       | completed | 0              | 0                 | 1                | 0              |
-| controlled | `safe-delete`                | `safe-delete.js`:9            | completed | 0              | 0                 | 0                | 0              |
-| controlled | `assignment-positive`        | `assignment-positive.js`:5    | completed | 1              | 1                 | 0                | 0              |
-| controlled | `denylist-delete`            | `denylist-delete.js`:5        | completed | 0              | 0                 | 1                | 1              |
-| controlled | `reflect-delete`             | `reflect-delete.js`:5         | completed | 0              | 0                 | 1                | 1              |
-| controlled | `array-only-delete`          | `array-only-delete.js`:5      | completed | 0              | 0                 | 1                | 1              |
-| controlled | `throw-after-delete`         | `throw-after-delete.js`:5     | completed | 0              | 0                 | 1                | 1              |
-| controlled | `restored-delete`            | `restored-delete.js`:8        | completed | 1              | 0                 | 0                | 0              |
-| controlled | `copy-delete`                | `copy-delete.js`:6            | completed | 0              | 0                 | 0                | 0              |
-| lodash     | `lodash-41721-string`        | `lodash-41721/lodash.js`:4374 | completed | 3              | 0                 | 1                | 1              |
-| lodash     | `lodash-41723-string`        | `lodash-41723/lodash.js`:4413 | completed | 3              | 0                 | 0                | 0              |
-| lodash     | `lodash-41723-wrapped-array` | `lodash-41723/lodash.js`:4413 | completed | 3              | 0                 | 1                | 1              |
-| lodash     | `lodash-4181-wrapped-array`  | `lodash-4181/lodash.js`:4405  | completed | 3              | 0                 | 0                | 0              |
-| lodash     | `lodash-41721-plain-array`   | `lodash-41721/lodash.js`:4374 | completed | 3              | 0                 | 1                | 1              |
-| lodash     | `lodash-41723-plain-array`   | `lodash-41723/lodash.js`:4413 | completed | 3              | 0                 | 0                | 0              |
-| lodash     | `lodash-4181-string`         | `lodash-4181/lodash.js`:4405  | completed | 3              | 0                 | 0                | 0              |
-| lodash     | `lodash-4181-plain-array`    | `lodash-4181/lodash.js`:4405  | completed | 3              | 0                 | 0                | 0              |
-| lodash     | `lodash-41721-omit-string`   | `lodash-41721/lodash.js`:4374 | completed | 3              | 0                 | 1                | 1              |
-| lodash     | `lodash-4181-omit-string`    | `lodash-4181/lodash.js`:4405  | completed | 3              | 0                 | 0                | 0              |
-
-**Observed comparison:** Silent Spring's selected query found **1/20** tested operations, the assignment positive control. It reported **0/10** operations with confirmed runtime deletion, including **0/9** with a matched decision effect. All 20 case analyses completed; **0** setup failures. The result supports a narrow novelty claim: the paired runtime detector provides deletion and decision evidence for these cases beyond this assignment query. It does not establish what every Silent Spring mode or later version would report. Full statuses, outputs, and source hashes: [silent-spring-expanded.json](results/silent-spring-expanded.json). The earlier four-file raw outputs remain in [silent-spring.csv](results/silent-spring.csv) and [deletion-candidates.csv](results/deletion-candidates.csv); the expanded JSON is the current comparison.
-
-## 5. Automated tests and reproduction
-
-The local suite contains **21 tests**. Each test passed in the measured run; `npm test` checks the current checkout. ESLint and Prettier checks also passed.
+The local suite contains **23 tests**. Each passed in the measured run. ESLint and Prettier checks passed. The CodeQL and Silent Spring analyses also completed without setup failures.
 
 | Test file                               | Test                                                                         | Passed (1/0) |
 | --------------------------------------- | ---------------------------------------------------------------------------- | ------------ |
@@ -182,6 +222,8 @@ The local suite contains **21 tests**. Each test passed in the measured run; `np
 | `test/detection.test.js`                | observes Reflect deletion and deletion before a thrown error                 | 1            |
 | `test/detection.test.js`                | restoration and deletion from a copy leave no net prototype removal          | 1            |
 | `test/discovery-evaluation.test.js`     | five guided cases cover vulnerable, bypass, and patched paths                | 1            |
+| `test/discovery-evaluation.test.js`     | controlled discovery does not run without an operation candidate             | 1            |
+| `test/discovery-evaluation.test.js`     | controlled CodeQL candidate reaches runtime deletion and impact checks       | 1            |
 | `test/discovery-evaluation.test.js`     | does not run the detector without a supported CodeQL candidate               | 1            |
 | `test/discovery-evaluation.test.js`     | feeds a CodeQL baseUnset candidate to the real Lodash adapter                | 1            |
 | `test/evaluation.test.js`               | A and B use identical inputs; B and C use identical checks                   | 1            |
@@ -196,16 +238,16 @@ The local suite contains **21 tests**. Each test passed in the measured run; `np
 | `test/silent-spring-comparison.test.js` | reads assignment locations from Silent Spring SARIF                          | 1            |
 | `test/silent-spring-comparison.test.js` | locates the tested operation in controlled and Lodash source                 | 1            |
 
-| Command                                                                                     | Measured scope                              | Saved data                                                         |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
-| `npm test`                                                                                  | 21 automated tests                          | terminal output                                                    |
-| `npm run lint`                                                                              | ESLint source and tests                     | terminal output                                                    |
-| `npx prettier --check src test scripts eslint.config.js README.md findings.md package.json` | Formatting check                            | terminal output                                                    |
-| `npm run evaluate`                                                                          | A/B/C: 120 paired executions                | [evaluation.json](results/evaluation.json)                         |
-| `npm run evaluate:lodash`                                                                   | 10 direct package cases                     | [lodash.json](results/lodash.json)                                 |
-| `npm run evaluate:discovery`                                                                | 3 CodeQL analyses; 5 guided cases           | [discovery.json](results/discovery.json)                           |
-| `npm run evaluate:silent-spring`                                                            | 20 comparison cases; 13 unique source files | [silent-spring-expanded.json](results/silent-spring-expanded.json) |
+| Command                                                                                     | Measured scope                               | Saved data                                                         |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| `npm test`                                                                                  | 23 automated tests                           | terminal output                                                    |
+| `npm run lint`                                                                              | ESLint source and tests                      | terminal output                                                    |
+| `npx prettier --check src test scripts eslint.config.js README.md findings.md package.json` | Formatting check                             | terminal output                                                    |
+| `npm run evaluate:discovery`                                                                | 10 controlled + 5 Lodash CodeQL-guided cases | [discovery.json](results/discovery.json)                           |
+| `npm run evaluate:silent-spring`                                                            | 10 controlled + 10 Lodash cases              | [silent-spring-expanded.json](results/silent-spring-expanded.json) |
+| `npm run evaluate`                                                                          | A/B/C: 120 paired executions                 | [evaluation.json](results/evaluation.json)                         |
+| `npm run evaluate:lodash`                                                                   | 10 direct Lodash paths                       | [lodash.json](results/lodash.json)                                 |
 
 ## Limits and next work
 
-The fixture decisions demonstrate controlled effects, not full application exploits. The A/B/C order is fixed and the budget small. Lodash and CodeQL workflows use predefined paths rather than input search across arbitrary packages. Snapshots miss deletion followed by restoration before return, asynchronous effects after return, and unmonitored prototypes. Future work could add taint-aware candidate selection, more package adapters including `Reflect.deleteProperty`, randomized orders with recorded seeds, and application-level decision tests.
+The fixture decisions demonstrate controlled effects, not complete application exploits. The candidate query recognizes dynamic `delete` syntax but misses `Reflect.deleteProperty`, and the Lodash `baseUnset` adapter is reviewed manually for pinned versions. All paths are predefined; this does not measure automated input search over arbitrary packages. A/B/C has a small fixed-order budget. Runtime snapshots miss deletion followed by restoration before return, asynchronous effects after return, and unmonitored prototypes. Future work could add taint-aware candidate selection, broader deletion syntax, more package adapters, randomized input orders with recorded seeds, and application-level decisions.

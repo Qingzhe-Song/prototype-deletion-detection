@@ -2,9 +2,9 @@
 
 ## Research goal
 
-This project asks whether inputs aimed at **existing prototype properties** expose deletion bugs more often, or in fewer executions, than ordinary prototype-pollution inputs. It also asks whether a removed property changes a security-relevant decision. A missing property alone establishes a deletion; a matched control and treated run must make different decisions to demonstrate an effect.
+This project asks whether a CodeQL-guided runtime detector can confirm **prototype property deletion** and a resulting change to a security-relevant decision in controlled JavaScript functions and selected Lodash versions. It compares those cases with Silent Spring's assignment query. A missing property alone establishes a deletion; matched control and treated runs must make different decisions to demonstrate an effect. A/B/C remains a supporting experiment on input selection and detection checks.
 
-Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. The project measures controlled fixtures, selected Lodash versions and paths, a CodeQL-guided candidate workflow, and a comparison with Silent Spring's assignment query. [findings.md](findings.md) contains the experiment definitions, all case tables, measured results, and limitations.
+Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the four main comparisons, supporting experiments, measured results, and limitations.
 
 ## Setup and run
 
@@ -35,4 +35,4 @@ npm run evaluate:discovery
 npm run evaluate:silent-spring
 ```
 
-The scripts write `results/discovery.json` and `results/silent-spring-expanded.json`. Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere. The legacy four-fixture raw comparison is retained as `results/silent-spring.csv`; the expanded JSON is the current 20-case comparison.
+The scripts write `results/discovery.json` (ten controlled and five Lodash CodeQL-guided cases) and `results/silent-spring-expanded.json` (ten controlled and ten Lodash comparison cases). Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere.
