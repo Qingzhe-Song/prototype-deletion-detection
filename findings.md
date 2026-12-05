@@ -27,6 +27,10 @@ Silent Spring's tested `PrototypePollutingAnyFuncArgIsSource.ql` query models po
 
 The Lodash positive set has **three** cases on version **4.17.21** and **one** wrapped-array path on **4.17.23**. The published [Lodash deletion advisory](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate these selected paths. The results reproduce known behavior; they do not claim a new Lodash vulnerability.
 
+## Consequence demo
+
+The [local app](src/consequence-demo/) gives a document request an inherited `blocked: true` flag. With Lodash **4.17.21**, the path `__proto__.blocked` removes that flag: access changes from **deny** to **allow**, and our detector reports `blocked` removed. With Lodash **4.18.1**, the same path leaves the flag in place: access remains **deny**, and the detector reports no removal. Each run creates fresh test-owned objects. This shows a security consequence in the example rule, not an exploit against a real document service. The measured output is in [consequence-demo.json](results/consequence-demo.json).
+
 ## Separate false-positive tests
 
 These tests are **not** included in the deletion comparison above. They check that our detector does not report a lasting prototype removal when none remains after the call.
@@ -52,6 +56,6 @@ Each configuration used four paths per function, the same five-second timeout, a
 
 ## Reproduce and limits
 
-Run `npm ci`, `npm test`, `npm run evaluate:controlled`, `npm run evaluate:false-positives`, `npm run evaluate:lodash`, `npm run evaluate:lodash-controls`, and `npm run evaluate`. After the CodeQL and Silent Spring setup in [README.md](README.md), run `npm run evaluate:discovery` and `npm run evaluate:silent-spring`. The measured project passed **28/28 automated tests**, ESLint, and Prettier. All external analyses completed without setup failure.
+Run `npm ci`, `npm test`, `npm run evaluate:controlled`, `npm run evaluate:false-positives`, `npm run evaluate:lodash`, `npm run evaluate:lodash-controls`, `npm run evaluate:demo`, and `npm run evaluate`. After the CodeQL and Silent Spring setup in [README.md](README.md), run `npm run evaluate:discovery` and `npm run evaluate:silent-spring`. The measured project passed **30/30 automated tests**, ESLint, and Prettier. All external analyses completed without setup failure.
 
 These are predefined functions and paths, so the counts do not measure search across arbitrary packages. The candidate query is broad and does not prove caller control, the Lodash public-API mapping is manual, and runtime snapshots see only lasting changes to monitored prototypes. Future work could add caller-input tracing, automate API mapping, and test more packages and input paths.

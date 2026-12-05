@@ -4,6 +4,8 @@
 
 This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions with distinct deletion patterns and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. The supporting experiment compares injection-oriented inputs with an addition check (A), injection-oriented inputs with a deletion check (B), and four deletion-triggering paths per function with a deletion check (C).
 
+A local consequence demo shows why a removal can matter: vulnerable Lodash removes an inherited block flag, and the example document rule changes from **deny** to **allow**. The app uses fresh test-owned objects and compares the same path with a pinned patched Lodash version.
+
 Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the matched deletion comparison, separate false-positive results, supporting configuration experiment, and limitations.
 
 ## Setup and run
@@ -19,11 +21,16 @@ npm run evaluate:false-positives
 npm run evaluate
 npm run evaluate:lodash
 npm run evaluate:lodash-controls
+npm run evaluate:demo
 ```
 
-These commands write the matching JSON files in `results/`, including `controlled-deletions.json`, `false-positives.json`, `evaluation.json`, `lodash.json`, and `lodash-controls.json`. `npm run format` formats the source, tests, scripts, documentation, and package manifest. The pinned vulnerable Lodash versions are research dependencies and may be flagged by `npm audit`.
+These commands write the matching JSON files in `results/`, including `controlled-deletions.json`, `false-positives.json`, `evaluation.json`, `lodash.json`, `lodash-controls.json`, and `consequence-demo.json`. `npm run format` formats the source, tests, scripts, documentation, and package manifest. The pinned vulnerable Lodash versions are research dependencies and may be flagged by `npm audit`.
 
 Controlled JavaScript cases are organized under [intended-deletion](test/fixtures/intended-deletion/), [false-positive](test/fixtures/false-positive/), and [control](test/fixtures/control/). The last folder contains Silent Spring's assignment positive control.
+
+### Consequence demo
+
+Run `npm run demo`, then open **http://127.0.0.1:3000** and select **Run comparison**. The Node.js server binds only to localhost and uses no hosting library. Set `PORT` to another local port if needed. The page requests fresh results from `/api/comparison` each time; no real accounts or documents are involved. Core runtime checks are in [src/detector](src/detector/), and the web app is in [src/consequence-demo](src/consequence-demo/). Stop the server with Ctrl+C.
 
 ### CodeQL and Silent Spring setup
 

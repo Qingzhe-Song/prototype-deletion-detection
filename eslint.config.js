@@ -14,4 +14,8 @@ export default [
       semi: ["error", "always"],
     },
   },
+  {
+    files: ["src/consequence-demo/public/**/*.js"],
+    languageOptions: { globals: globals.browser },
+  },
 ];

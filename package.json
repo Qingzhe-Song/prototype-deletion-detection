@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write src test scripts eslint.config.js README.md findings.md package.json",
     "test": "node --test 'test/*.test.js'",
+    "demo": "node src/consequence-demo/server.js",
+    "evaluate:demo": "node scripts/evaluate-demo.js",
     "evaluate": "node scripts/evaluate.js",
     "evaluate:controlled": "node scripts/evaluate-controlled.js",
     "evaluate:false-positives": "node scripts/evaluate-false-positives.js",
