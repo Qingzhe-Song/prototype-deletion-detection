@@ -10,11 +10,11 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectChange } from "./detection.js";
+import { detectChange } from "./detector/detection.js";
 import { GUIDED_FIXTURE_IDS } from "./discovery-evaluation.js";
 import { runFixture } from "./fixture-runner.js";
 import { assignmentControl, fixtures } from "./fixtures.js";
-import { checkImpact } from "./impact.js";
+import { checkImpact } from "./detector/impact.js";
 import { operationLine } from "./operation-location.js";
 import { packageFixtures } from "./package-fixtures.js";
 

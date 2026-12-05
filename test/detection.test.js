@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { comparePrototype, detectChange } from "../src/detection.js";
+import { comparePrototype, detectChange } from "../src/detector/detection.js";
 import { runFixture } from "../src/fixture-runner.js";
 
 test("a property already absent before the operation is not a deletion", () => {

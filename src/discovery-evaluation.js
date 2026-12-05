@@ -1,10 +1,10 @@
-import { detectChange } from "./detection.js";
+import { detectChange } from "./detector/detection.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runFixture } from "./fixture-runner.js";
 import { fixtures } from "./fixtures.js";
-import { checkImpact } from "./impact.js";
+import { checkImpact } from "./detector/impact.js";
 import { operationLine } from "./operation-location.js";
 import { packageFixtures, VULNERABLE_LODASH_IDS } from "./package-fixtures.js";
 

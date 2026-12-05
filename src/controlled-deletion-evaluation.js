@@ -1,7 +1,7 @@
-import { detectChange } from "./detection.js";
+import { detectChange } from "./detector/detection.js";
 import { runFixture } from "./fixture-runner.js";
 import { fixtures } from "./fixtures.js";
-import { checkImpact } from "./impact.js";
+import { checkImpact } from "./detector/impact.js";
 
 export function evaluateControlledDeletions(runner = runFixture) {
   const cases = Object.entries(fixtures).map(([fixtureId, fixture]) => {

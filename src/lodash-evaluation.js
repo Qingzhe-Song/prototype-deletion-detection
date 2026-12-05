@@ -1,6 +1,6 @@
-import { detectChange } from "./detection.js";
+import { detectChange } from "./detector/detection.js";
 import { runFixture } from "./fixture-runner.js";
-import { checkImpact } from "./impact.js";
+import { checkImpact } from "./detector/impact.js";
 import { packageFixtures } from "./package-fixtures.js";
 
 export function evaluateLodashCases(fixtureIds, command, runner = runFixture) {

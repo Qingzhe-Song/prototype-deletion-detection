@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detectChange } from "../src/detection.js";
+import { detectChange } from "../src/detector/detection.js";
 import { runFixture } from "../src/fixture-runner.js";
-import { checkImpact } from "../src/impact.js";
+import { checkImpact } from "../src/detector/impact.js";
 
 function assess(fixtureId, path) {
   const run = runFixture(fixtureId, path);

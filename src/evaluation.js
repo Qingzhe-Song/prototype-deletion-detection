@@ -1,8 +1,8 @@
 import { performance } from "node:perf_hooks";
-import { detectChange } from "./detection.js";
+import { detectChange } from "./detector/detection.js";
 import { runFixture } from "./fixture-runner.js";
 import { fixtures, focusedDeletionPaths } from "./fixtures.js";
-import { checkImpact } from "./impact.js";
+import { checkImpact } from "./detector/impact.js";
 
 export const BUDGET_PER_FIXTURE = 4;
 export const CONFIGURATIONS = {
