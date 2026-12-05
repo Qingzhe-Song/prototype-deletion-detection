@@ -6,8 +6,8 @@ const lodash = require("lodash-41721");
 const ATTACK_PATH = "__proto__.blocked";
 
 export function createAccessGate() {
-  let prototype;
-  let request;
+  const prototype = { blocked: true };
+  const request = Object.create(prototype);
   let lastDeletion = null;
 
   function state() {
@@ -23,13 +23,6 @@ export function createAccessGate() {
     };
   }
 
-  function reset() {
-    prototype = { blocked: true };
-    request = Object.create(prototype);
-    lastDeletion = null;
-    return state();
-  }
-
   function deleteBlock() {
     const before = Object.getOwnPropertyNames(prototype);
     const operationResult = lodash.unset(request, ATTACK_PATH);
@@ -43,14 +36,12 @@ export function createAccessGate() {
     return state();
   }
 
-  reset();
-  return { state, deleteBlock, reset };
+  return { state, deleteBlock };
 }
 
 export function runDemoSequence() {
   const gate = createAccessGate();
   const before = gate.state();
   const afterDeletion = gate.deleteBlock();
-  const afterReset = gate.reset();
-  return { before, afterDeletion, afterReset };
+  return { before, afterDeletion };
 }

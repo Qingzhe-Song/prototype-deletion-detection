@@ -21,13 +21,5 @@
       ],
       "operationResult": true
     }
-  },
-  "afterReset": {
-    "lodashVersion": "4.17.21",
-    "attackPath": "__proto__.blocked",
-    "blockedPresent": true,
-    "access": "deny",
-    "pageStatus": 403,
-    "lastDeletion": null
   }
 }

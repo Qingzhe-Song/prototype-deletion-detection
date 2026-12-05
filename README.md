@@ -4,7 +4,7 @@
 
 This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions with distinct deletion patterns and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. The supporting experiment compares injection-oriented inputs with an addition check (A), injection-oriented inputs with a deletion check (B), and four deletion-triggering paths per function with a deletion check (C).
 
-A local consequence demo shows why a removal can matter: vulnerable Lodash removes an inherited block flag, changing the app's actual `/restricted` page from **HTTP 403** to **HTTP 200**. The server uses a test-owned prototype and restores the block flag when the demo is reset.
+A local consequence demo shows why a removal can matter: vulnerable Lodash removes an inherited block flag, changing the app's actual `/restricted` page from **HTTP 403** to **HTTP 200**. The server uses a test-owned prototype.
 
 Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the matched deletion comparison, separate false-positive results, supporting configuration experiment, and limitations.
 
@@ -32,7 +32,7 @@ The implementation is grouped under `src/`: [detector](src/detector/) contains r
 
 ### Consequence demo
 
-Run `npm run demo`, then open **http://127.0.0.1:3000**. Select **Open protected page** to see the server deny `/restricted` with HTTP 403. Back on the demo page, select **Delete prototype block flag**; the embedded page reloads and the same route now returns HTTP 200 with demo-only content. **Reset demo** restores the block and HTTP 403 response. The Node.js server binds only to localhost and uses no hosting library. Set `PORT` to another local port if needed. No real accounts or documents are involved. Stop the server with Ctrl+C.
+Run `npm run demo`, then open **http://127.0.0.1:3000**. Select **Open restricted page** to see HTTP 403. Return to the home page, select **Remove prototype property**, then select **Open restricted page** again to see HTTP 200 and demo-only content. Restart the server to restore the initial blocked state. The app uses basic HTML and Node's built-in HTTP server, binds only to localhost, and involves no real accounts or documents. Set `PORT` to another local port if needed; stop the server with Ctrl+C.
 
 ### CodeQL and Silent Spring setup
 

@@ -20,7 +20,7 @@ test("deleting a test-owned prototype block flag opens the gate", () => {
   assert.equal(afterDeletion.lastDeletion.finding, true);
   assert.deepEqual(afterDeletion.lastDeletion.removedProperties, ["blocked"]);
 
-  assert.equal(gate.reset().pageStatus, 403);
+  assert.equal(createAccessGate().state().pageStatus, 403);
   assert.deepEqual(
     Object.getOwnPropertyNames(Object.prototype),
     globalPrototypeBefore,
@@ -36,39 +36,28 @@ test("the protected route changes from 403 to 200 only after deletion", async ()
     const base = `http://127.0.0.1:${server.address().port}`;
     const page = await fetch(base);
     assert.equal(page.status, 200);
-    assert.match(
-      await page.text(),
-      /A deleted prototype flag opens a blocked page/,
-    );
+    const homepage = await page.text();
+    assert.match(homepage, /Prototype deletion demo/);
+    assert.equal((homepage.match(/<button\b/g) ?? []).length, 2);
+    assert.doesNotMatch(homepage, /<script|stylesheet/);
 
     const denied = await fetch(`${base}/restricted`);
     assert.equal(denied.status, 403);
     const deniedPage = await denied.text();
     assert.match(deniedPage, /Access denied/);
-    assert.doesNotMatch(deniedPage, /Demo-only document/);
-    assert.equal(
-      (await (await fetch(`${base}/api/state`)).json()).pageStatus,
-      403,
-    );
-
-    const deletion = await fetch(`${base}/api/delete-block`, {
+    assert.doesNotMatch(deniedPage, /Demo-only restricted content/);
+    const deletion = await fetch(`${base}/delete-prototype`, {
       method: "POST",
+      redirect: "manual",
     });
-    assert.equal(deletion.status, 200);
-    const afterDeletion = await deletion.json();
-    assert.equal(afterDeletion.pageStatus, 200);
-    assert.deepEqual(afterDeletion.lastDeletion.removedProperties, ["blocked"]);
+    assert.equal(deletion.status, 303);
+    assert.equal(deletion.headers.get("location"), "/");
 
     const allowed = await fetch(`${base}/restricted`);
     assert.equal(allowed.status, 200);
     const allowedPage = await allowed.text();
-    assert.match(allowedPage, /Internal document unlocked/);
-    assert.match(allowedPage, /Demo-only document/);
-
-    const reset = await fetch(`${base}/api/reset`, { method: "POST" });
-    assert.equal(reset.status, 200);
-    assert.equal((await reset.json()).pageStatus, 403);
-    assert.equal((await fetch(`${base}/restricted`)).status, 403);
+    assert.match(allowedPage, /Restricted page/);
+    assert.match(allowedPage, /Demo-only restricted content/);
 
     const unsupported = await fetch(`${base}/restricted`, { method: "POST" });
     assert.equal(unsupported.status, 405);

@@ -8,5 +8,5 @@ await writeFile(
   `${JSON.stringify({ command: "npm run evaluate:demo", ...results }, null, 2)}\n`,
 );
 process.stdout.write(
-  `Protected page: HTTP ${results.before.pageStatus} before deletion → HTTP ${results.afterDeletion.pageStatus} after deletion → HTTP ${results.afterReset.pageStatus} after reset; detector removed ${results.afterDeletion.lastDeletion.removedProperties.join(", ")}\n`,
+  `Protected page: HTTP ${results.before.pageStatus} before deletion → HTTP ${results.afterDeletion.pageStatus} after deletion; detector removed ${results.afterDeletion.lastDeletion.removedProperties.join(", ")}\n`,
 );
