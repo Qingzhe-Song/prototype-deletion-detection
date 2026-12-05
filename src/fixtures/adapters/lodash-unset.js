@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { packageFixtures } from "../package-fixtures.js";
+import { packageFixtures } from "../lodash-catalog.js";
 
 const require = createRequire(import.meta.url);
 

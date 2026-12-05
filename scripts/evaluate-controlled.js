@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { evaluateControlledDeletions } from "../src/controlled-deletion-evaluation.js";
+import { evaluateControlledDeletions } from "../src/evaluation/controlled.js";
 
 const results = evaluateControlledDeletions();
 await mkdir("results", { recursive: true });

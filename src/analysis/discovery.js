@@ -1,12 +1,15 @@
-import { detectChange } from "./detector/detection.js";
+import { detectChange } from "../detector/detection.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { runFixture } from "./fixture-runner.js";
-import { fixtures } from "./fixtures.js";
-import { checkImpact } from "./detector/impact.js";
+import { runFixture } from "../fixtures/runner.js";
+import { fixtures } from "../fixtures/catalog.js";
+import { checkImpact } from "../detector/impact.js";
 import { operationLine } from "./operation-location.js";
-import { packageFixtures, VULNERABLE_LODASH_IDS } from "./package-fixtures.js";
+import {
+  packageFixtures,
+  VULNERABLE_LODASH_IDS,
+} from "../fixtures/lodash-catalog.js";
 
 export const GUIDED_FIXTURE_IDS = VULNERABLE_LODASH_IDS;
 

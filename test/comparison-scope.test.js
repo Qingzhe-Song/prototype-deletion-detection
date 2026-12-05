@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import test from "node:test";
-import { GUIDED_FIXTURE_IDS } from "../src/discovery-evaluation.js";
+import { GUIDED_FIXTURE_IDS } from "../src/analysis/discovery.js";
 import {
   assignmentControl,
   falsePositiveFixtures,
   fixtures,
-} from "../src/fixtures.js";
-import { packageFixtures } from "../src/package-fixtures.js";
+} from "../src/fixtures/catalog.js";
+import { packageFixtures } from "../src/fixtures/lodash-catalog.js";
 
 test("comparison sets contain only intended deletions and stay separate", () => {
   assert.equal(Object.keys(fixtures).length, 10);

@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { evaluateLodashCases } from "../src/lodash-evaluation.js";
-import { LODASH_CONTROL_IDS } from "../src/package-fixtures.js";
+import { evaluateLodashCases } from "../src/evaluation/lodash.js";
+import { LODASH_CONTROL_IDS } from "../src/fixtures/lodash-catalog.js";
 
 const results = evaluateLodashCases(
   LODASH_CONTROL_IDS,

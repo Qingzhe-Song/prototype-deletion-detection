@@ -1,7 +1,7 @@
-import { detectChange } from "./detector/detection.js";
-import { runFixture } from "./fixture-runner.js";
-import { checkImpact } from "./detector/impact.js";
-import { packageFixtures } from "./package-fixtures.js";
+import { detectChange } from "../detector/detection.js";
+import { runFixture } from "../fixtures/runner.js";
+import { checkImpact } from "../detector/impact.js";
+import { packageFixtures } from "../fixtures/lodash-catalog.js";
 
 export function evaluateLodashCases(fixtureIds, command, runner = runFixture) {
   const cases = fixtureIds.map((fixtureId) => {

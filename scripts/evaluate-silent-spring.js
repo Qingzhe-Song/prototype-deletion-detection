@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { compareWithSilentSpring } from "../src/silent-spring-comparison.js";
+import { compareWithSilentSpring } from "../src/analysis/silent-spring.js";
 
 const results = compareWithSilentSpring();
 await mkdir("results", { recursive: true });

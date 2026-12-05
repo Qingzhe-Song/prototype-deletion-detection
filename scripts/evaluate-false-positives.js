@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { evaluateFalsePositives } from "../src/false-positive-evaluation.js";
+import { evaluateFalsePositives } from "../src/evaluation/false-positives.js";
 
 const results = evaluateFalsePositives();
 await mkdir("results", { recursive: true });

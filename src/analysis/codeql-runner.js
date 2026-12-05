@@ -10,11 +10,11 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { packageFixtures } from "./package-fixtures.js";
-import { fixtures } from "./fixtures.js";
+import { packageFixtures } from "../fixtures/lodash-catalog.js";
+import { fixtures } from "../fixtures/catalog.js";
 
 const require = createRequire(import.meta.url);
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../", import.meta.url));
 
 function execute(binary, args) {
   const result = spawnSync(binary, args, {

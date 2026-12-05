@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluateControlledDeletions } from "../src/controlled-deletion-evaluation.js";
-import { fixtures } from "../src/fixtures.js";
+import { evaluateControlledDeletions } from "../src/evaluation/controlled.js";
+import { fixtures } from "../src/fixtures/catalog.js";
 
 test("all ten controlled deletion functions remove the monitored prototype property", () => {
   assert.equal(Object.keys(fixtures).length, 10);

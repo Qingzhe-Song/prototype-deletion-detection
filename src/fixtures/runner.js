@@ -4,10 +4,10 @@ import {
   assignmentControl,
   falsePositiveFixtures,
   fixtures,
-} from "./fixtures.js";
-import { packageFixtures } from "./package-fixtures.js";
+} from "./catalog.js";
+import { packageFixtures } from "./lodash-catalog.js";
 
-const worker = fileURLToPath(new URL("./fixture-worker.js", import.meta.url));
+const worker = fileURLToPath(new URL("./worker.js", import.meta.url));
 
 function execute(fixtureId, path, apply) {
   if (

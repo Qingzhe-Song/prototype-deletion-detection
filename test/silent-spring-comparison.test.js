@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   parseSilentSpringSarif,
   operationLine,
-} from "../src/silent-spring-comparison.js";
+} from "../src/analysis/silent-spring.js";
 
 test("reads assignment locations from Silent Spring SARIF", () => {
   const reports = parseSilentSpringSarif({

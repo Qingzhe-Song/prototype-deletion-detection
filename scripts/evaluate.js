@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { evaluate } from "../src/evaluation.js";
+import { evaluate } from "../src/evaluation/abc.js";
 
 const results = evaluate();
 await mkdir("results", { recursive: true });

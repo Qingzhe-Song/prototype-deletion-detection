@@ -2,14 +2,14 @@ import { mkdir, writeFile } from "node:fs/promises";
 import {
   findControlledCandidates,
   findLodashCandidates,
-} from "../src/codeql-runner.js";
+} from "../src/analysis/codeql-runner.js";
 import {
   evaluateDiscoveredControlled,
   evaluateDiscoveredLodash,
   GUIDED_FIXTURE_IDS,
-} from "../src/discovery-evaluation.js";
-import { fixtures } from "../src/fixtures.js";
-import { packageFixtures } from "../src/package-fixtures.js";
+} from "../src/analysis/discovery.js";
+import { fixtures } from "../src/fixtures/catalog.js";
+import { packageFixtures } from "../src/fixtures/lodash-catalog.js";
 
 const analyses = Object.fromEntries(
   [

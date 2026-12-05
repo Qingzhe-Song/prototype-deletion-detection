@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   parseCandidateSarif,
   findLodashCandidates,
-} from "../src/codeql-runner.js";
+} from "../src/analysis/codeql-runner.js";
 
 test("parses function and source location from CodeQL SARIF", () => {
   const results = parseCandidateSarif({

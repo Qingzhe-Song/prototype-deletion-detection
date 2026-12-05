@@ -10,18 +10,18 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectChange } from "./detector/detection.js";
-import { GUIDED_FIXTURE_IDS } from "./discovery-evaluation.js";
-import { runFixture } from "./fixture-runner.js";
-import { assignmentControl, fixtures } from "./fixtures.js";
-import { checkImpact } from "./detector/impact.js";
+import { detectChange } from "../detector/detection.js";
+import { GUIDED_FIXTURE_IDS } from "./discovery.js";
+import { runFixture } from "../fixtures/runner.js";
+import { assignmentControl, fixtures } from "../fixtures/catalog.js";
+import { checkImpact } from "../detector/impact.js";
 import { operationLine } from "./operation-location.js";
-import { packageFixtures } from "./package-fixtures.js";
+import { packageFixtures } from "../fixtures/lodash-catalog.js";
 
 export { operationLine } from "./operation-location.js";
 
 const require = createRequire(import.meta.url);
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../", import.meta.url));
 
 function execute(binary, args, cwd = root) {
   const result = spawnSync(binary, args, {

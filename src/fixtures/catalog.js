@@ -1,6 +1,6 @@
 export const fixtures = {
   "security-delete": {
-    module: "../test/fixtures/intended-deletion/security-delete.js",
+    module: "../../test/fixtures/intended-deletion/security-delete.js",
     style: "fixed dot-property delete",
     target: "canApprove",
     baselineDecision: "allow",
@@ -10,7 +10,7 @@ export const fixtures = {
       "Dot-property deletion of inherited canApprove denies an approval request.",
   },
   "no-impact-delete": {
-    module: "../test/fixtures/intended-deletion/no-impact-delete.js",
+    module: "../../test/fixtures/intended-deletion/no-impact-delete.js",
     style: "Object.getPrototypeOf lookup",
     target: "auditLabel",
     baselineDecision: "allow",
@@ -20,7 +20,7 @@ export const fixtures = {
       "Direct prototype lookup and deletion of auditLabel leave the role check unchanged.",
   },
   "denylist-delete": {
-    module: "../test/fixtures/intended-deletion/denylist-delete.js",
+    module: "../../test/fixtures/intended-deletion/denylist-delete.js",
     style: "own-property-guarded delete",
     target: "blocked",
     baselineDecision: "deny",
@@ -30,7 +30,7 @@ export const fixtures = {
       "An own-property guard permits deletion of an inherited block flag.",
   },
   "reflect-delete": {
-    module: "../test/fixtures/intended-deletion/reflect-delete.js",
+    module: "../../test/fixtures/intended-deletion/reflect-delete.js",
     style: "Reflect.deleteProperty call",
     target: "canExport",
     baselineDecision: "allow",
@@ -40,7 +40,7 @@ export const fixtures = {
       "Reflect.deleteProperty removes an inherited export capability.",
   },
   "array-only-delete": {
-    module: "../test/fixtures/intended-deletion/array-only-delete.js",
+    module: "../../test/fixtures/intended-deletion/array-only-delete.js",
     style: "array-only path delete",
     target: "canApprove",
     focusedPath: ["__proto__", "canApprove"],
@@ -50,7 +50,7 @@ export const fixtures = {
     description: "Only an array path can reach the prototype deletion.",
   },
   "throw-after-delete": {
-    module: "../test/fixtures/intended-deletion/throw-after-delete.js",
+    module: "../../test/fixtures/intended-deletion/throw-after-delete.js",
     style: "delete followed by an exception",
     target: "canExport",
     baselineDecision: "allow",
@@ -59,7 +59,7 @@ export const fixtures = {
     description: "A deletion remains observable after the operation throws.",
   },
   "recursive-delete": {
-    module: "../test/fixtures/intended-deletion/recursive-delete.js",
+    module: "../../test/fixtures/intended-deletion/recursive-delete.js",
     style: "recursive path traversal",
     target: "canShare",
     baselineDecision: "allow",
@@ -68,7 +68,7 @@ export const fixtures = {
     description: "A recursive path walker deletes an inherited sharing flag.",
   },
   "proxy-delete": {
-    module: "../test/fixtures/intended-deletion/proxy-delete.js",
+    module: "../../test/fixtures/intended-deletion/proxy-delete.js",
     style: "Proxy deleteProperty trap",
     target: "canPublish",
     baselineDecision: "allow",
@@ -78,7 +78,7 @@ export const fixtures = {
       "A custom Proxy deleteProperty trap removes an inherited publish flag.",
   },
   "optional-delete": {
-    module: "../test/fixtures/intended-deletion/optional-delete.js",
+    module: "../../test/fixtures/intended-deletion/optional-delete.js",
     style: "optional-chain delete",
     target: "canAudit",
     baselineDecision: "allow",
@@ -87,7 +87,7 @@ export const fixtures = {
     description: "Optional property access deletes an inherited audit flag.",
   },
   "reduce-delete": {
-    module: "../test/fixtures/intended-deletion/reduce-delete.js",
+    module: "../../test/fixtures/intended-deletion/reduce-delete.js",
     style: "reduce-based path traversal",
     target: "canEdit",
     baselineDecision: "allow",
@@ -119,7 +119,7 @@ export function focusedDeletionPaths(fixtureId) {
 
 export const falsePositiveFixtures = {
   "safe-delete": {
-    module: "../test/fixtures/false-positive/safe-delete.js",
+    module: "../../test/fixtures/false-positive/safe-delete.js",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "allow",
@@ -127,7 +127,7 @@ export const falsePositiveFixtures = {
     description: "An own-property guard prevents prototype traversal.",
   },
   "restored-delete": {
-    module: "../test/fixtures/false-positive/restored-delete.js",
+    module: "../../test/fixtures/false-positive/restored-delete.js",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "allow",
@@ -135,7 +135,7 @@ export const falsePositiveFixtures = {
     description: "A transient deletion is restored before return.",
   },
   "copy-delete": {
-    module: "../test/fixtures/false-positive/copy-delete.js",
+    module: "../../test/fixtures/false-positive/copy-delete.js",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "allow",
@@ -143,7 +143,7 @@ export const falsePositiveFixtures = {
     description: "Deleting from a copy leaves the prototype unchanged.",
   },
   "absent-delete": {
-    module: "../test/fixtures/false-positive/absent-delete.js",
+    module: "../../test/fixtures/false-positive/absent-delete.js",
     target: "missing",
     baselineDecision: "allow",
     focusedDecision: "allow",
@@ -152,7 +152,7 @@ export const falsePositiveFixtures = {
       "Deleting an already absent prototype property changes nothing.",
   },
   "own-property-delete": {
-    module: "../test/fixtures/false-positive/own-property-delete.js",
+    module: "../../test/fixtures/false-positive/own-property-delete.js",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "allow",
@@ -163,7 +163,7 @@ export const falsePositiveFixtures = {
 
 export const assignmentControl = {
   "assignment-positive": {
-    module: "../test/fixtures/control/assignment-positive.js",
+    module: "../../test/fixtures/control/assignment-positive.js",
     target: "probe",
     baselineDecision: "deny",
     focusedDecision: "allow",

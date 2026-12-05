@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { detectChange } from "../src/detector/detection.js";
-import { runFixture } from "../src/fixture-runner.js";
+import { runFixture } from "../src/fixtures/runner.js";
 import { checkImpact } from "../src/detector/impact.js";
 import {
   LODASH_CONTROL_IDS,
   packageFixtures,
   VULNERABLE_LODASH_IDS,
-} from "../src/package-fixtures.js";
+} from "../src/fixtures/lodash-catalog.js";
 
 test("Lodash versions reproduce the original deletion, bypass, and patched control", () => {
   assert.equal(Object.keys(packageFixtures).length, 10);

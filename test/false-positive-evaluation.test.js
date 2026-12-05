@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluateFalsePositives } from "../src/false-positive-evaluation.js";
-import { falsePositiveFixtures } from "../src/fixtures.js";
+import { evaluateFalsePositives } from "../src/evaluation/false-positives.js";
+import { falsePositiveFixtures } from "../src/fixtures/catalog.js";
 
 test("five non-removal functions do not trigger prototype deletion findings", () => {
   assert.equal(Object.keys(falsePositiveFixtures).length, 5);

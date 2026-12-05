@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CONFIGURATIONS, evaluate, generateInputs } from "../src/evaluation.js";
-import { fixtures } from "../src/fixtures.js";
+import {
+  CONFIGURATIONS,
+  evaluate,
+  generateInputs,
+} from "../src/evaluation/abc.js";
+import { fixtures } from "../src/fixtures/catalog.js";
 
 test("A and B use identical inputs; B and C use identical checks", () => {
   assert.equal(Object.keys(fixtures).length, 10);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { runFixture } from "../src/fixture-runner.js";
+import { runFixture } from "../src/fixtures/runner.js";
 
 test("runs treated and control cases with equivalent fresh fixtures", () => {
   const result = runFixture("security-delete", "__proto__.canApprove");

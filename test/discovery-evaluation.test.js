@@ -5,8 +5,8 @@ import {
   evaluateDiscoveredControlled,
   evaluateDiscoveredLodash,
   GUIDED_FIXTURE_IDS,
-} from "../src/discovery-evaluation.js";
-import { operationLine } from "../src/operation-location.js";
+} from "../src/analysis/discovery.js";
+import { operationLine } from "../src/analysis/operation-location.js";
 
 const unrelated = { functionName: "hashDelete", file: "lodash.js", line: 1980 };
 const supported = { functionName: "baseUnset", file: "lodash.js", line: 4374 };

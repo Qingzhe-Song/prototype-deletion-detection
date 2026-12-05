@@ -28,9 +28,11 @@ These commands write the matching JSON files in `results/`, including `controlle
 
 Controlled JavaScript cases are organized under [intended-deletion](test/fixtures/intended-deletion/), [false-positive](test/fixtures/false-positive/), and [control](test/fixtures/control/). The last folder contains Silent Spring's assignment positive control.
 
+The implementation is grouped under `src/`: [detector](src/detector/) contains runtime checks, [fixtures](src/fixtures/) contains case catalogs and isolated execution, [evaluation](src/evaluation/) contains A/B/C and runtime result workflows, [analysis](src/analysis/) contains CodeQL and Silent Spring integration, and [consequence-demo](src/consequence-demo/) contains the local web app.
+
 ### Consequence demo
 
-Run `npm run demo`, then open **http://127.0.0.1:3000** and select **Run comparison**. The Node.js server binds only to localhost and uses no hosting library. Set `PORT` to another local port if needed. The page requests fresh results from `/api/comparison` each time; no real accounts or documents are involved. Core runtime checks are in [src/detector](src/detector/), and the web app is in [src/consequence-demo](src/consequence-demo/). Stop the server with Ctrl+C.
+Run `npm run demo`, then open **http://127.0.0.1:3000** and select **Run comparison**. The Node.js server binds only to localhost and uses no hosting library. Set `PORT` to another local port if needed. The page requests fresh results from `/api/comparison` each time; no real accounts or documents are involved. Stop the server with Ctrl+C.
 
 ### CodeQL and Silent Spring setup
 

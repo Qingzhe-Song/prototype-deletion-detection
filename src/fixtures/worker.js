@@ -2,8 +2,8 @@ import {
   assignmentControl,
   falsePositiveFixtures,
   fixtures,
-} from "./fixtures.js";
-import { packageFixtures } from "./package-fixtures.js";
+} from "./catalog.js";
+import { packageFixtures } from "./lodash-catalog.js";
 
 const [fixtureId, pathJson, applyFlag] = process.argv.slice(2);
 const specification =

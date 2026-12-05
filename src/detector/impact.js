@@ -3,8 +3,8 @@ import {
   falsePositiveFixtures,
   fixtures,
   focusedDeletionPaths,
-} from "../fixtures.js";
-import { packageFixtures } from "../package-fixtures.js";
+} from "../fixtures/catalog.js";
+import { packageFixtures } from "../fixtures/lodash-catalog.js";
 
 export function checkImpact(run, detection) {
   const specification =
