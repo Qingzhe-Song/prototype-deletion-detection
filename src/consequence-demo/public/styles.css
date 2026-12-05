@@ -8,14 +8,13 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  background: #f4f1e9;
-  color: #142b35;
+  background: #f3f0e8;
+  color: #142c35;
 }
 
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
 }
@@ -25,29 +24,27 @@ body {
   margin: 0 auto;
   padding: 48px 28px 72px;
 }
-
 .hero {
-  max-width: 860px;
+  max-width: 850px;
 }
-
 .eyebrow {
-  color: #287c77;
+  margin: 0;
+  color: #18766e;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-
 h1 {
-  max-width: 760px;
+  max-width: 780px;
   margin: 12px 0 18px;
-  font-size: clamp(2.8rem, 6vw, 5.3rem);
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
   line-height: 1.02;
   letter-spacing: -0.055em;
 }
 h2 {
-  margin: 4px 0 12px;
-  font-size: 1.65rem;
+  margin: 8px 0 12px;
+  font-size: 1.55rem;
   letter-spacing: -0.025em;
 }
 p {
@@ -55,143 +52,207 @@ p {
 }
 .intro {
   max-width: 780px;
-  color: #475b62;
-  font-size: 1.1rem;
+  color: #435c64;
+  font-size: 1.08rem;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.intro code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #e4eae6;
+  color: #214a50;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.button,
 button {
-  margin-top: 18px;
-  padding: 14px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   background: #176d68;
   color: white;
   cursor: pointer;
   font: inherit;
   font-weight: 750;
-  box-shadow: 0 6px 16px #176d6828;
+  text-decoration: none;
 }
+.button:hover,
 button:hover {
   background: #105a56;
 }
+.button:focus-visible,
 button:focus-visible {
   outline: 3px solid #e4ae55;
   outline-offset: 3px;
 }
+.button:disabled,
 button:disabled {
   cursor: wait;
   opacity: 0.65;
 }
+.button.secondary {
+  background: #143943;
+}
+.button.secondary:hover {
+  background: #0c2d35;
+}
+.button.quiet {
+  background: #e2e9e4;
+  color: #26474b;
+}
+.button.quiet:hover {
+  background: #d2ded6;
+}
 .status {
   min-height: 1.6em;
-  color: #536970;
-  font-size: 0.9rem;
+  color: #4d6269;
+  font-size: 0.92rem;
 }
 
-.rule-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  margin: 38px 0 24px;
-  padding: 24px 30px;
-  border: 1px solid #cadbd6;
-  border-radius: 16px;
-  background: #e9f2ed;
-}
-.rule-panel p {
-  max-width: 620px;
-  margin-bottom: 0;
-}
-pre {
-  margin: 0;
-  padding: 18px 22px;
-  overflow-x: auto;
-  border-radius: 9px;
-  background: #143139;
-  color: #f2f4e9;
-  font-size: 1rem;
-}
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.comparison {
+.live-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.facts {
+  display: grid;
   gap: 20px;
 }
-.case-card {
+.fact,
+.preview {
   min-width: 0;
-  padding: 27px;
-  border: 1px solid #d4dbd6;
+  padding: 26px;
+  border: 1px solid #d3ddd7;
   border-radius: 16px;
   background: #fffefa;
   box-shadow: 0 12px 28px #1a34300d;
 }
-.case-card[data-result="removal"] {
-  border-color: #eab5a2;
-  background: #fff8f3;
-}
-.case-card[data-result="preserved"] {
-  border-color: #a6cfc0;
-  background: #f7fdf8;
-}
-.card-top .eyebrow {
-  margin: 0;
-}
-.path-line {
-  margin: 0 0 20px;
+.fact p:last-child {
+  margin-bottom: 0;
   color: #536970;
-  font-size: 0.91rem;
 }
-.path-line code {
-  padding: 3px 5px;
-  border-radius: 4px;
-  background: #e9eeeb;
-  color: #193c43;
+pre {
+  margin: 18px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #15343b;
+  color: #f2f5eb;
+  font-size: 0.96rem;
 }
-.steps {
-  border-top: 1px solid #dfe7e2;
+.detector-result {
+  display: grid;
+  gap: 5px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #edf3ef;
 }
-.step {
+.detector-result span {
+  color: #49636b;
+}
+.preview-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid #dfe7e2;
 }
-.step span {
-  color: #65777a;
+.preview-heading h2 {
+  margin-bottom: 18px;
 }
-.step strong {
-  text-align: right;
-  font-size: 0.96rem;
+.http-badge {
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: #fce5dc;
+  color: #9b342a;
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
-.interpretation {
-  min-height: 3.2em;
-  margin: 20px 0 0;
-  font-weight: 650;
+body[data-access="allow"] .http-badge {
+  background: #d9f0df;
+  color: #246e3d;
+}
+body[data-access="allow"] .preview {
+  border-color: #97cfaa;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: 290px;
+  border: 1px solid #d4dfd9;
+  border-radius: 9px;
+  background: #f8f9f5;
+}
+.preview > p {
+  margin-bottom: 0;
+  color: #62777a;
+  font-size: 0.86rem;
 }
 .footnote {
-  max-width: 880px;
-  margin: 24px 0 0;
+  max-width: 850px;
+  margin-top: 26px;
   color: #64777a;
   font-size: 0.88rem;
+}
+
+.document-page {
+  min-height: 100vh;
+  padding: 28px;
+  background: #f4f1e9;
+}
+.document-card {
+  max-width: 670px;
+  margin: 24px auto;
+  padding: 28px;
+  border: 1px solid #d3ddd7;
+  border-radius: 14px;
+  background: #fffefa;
+}
+.document-card h1 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: -0.035em;
+}
+.document-card a {
+  color: #176d68;
+  font-weight: 700;
+}
+.document-open {
+  border-color: #97cfaa;
+}
+.document-locked {
+  border-color: #e9b4a2;
+}
+.document-content {
+  margin: 22px 0;
+  padding: 18px;
+  border-radius: 8px;
+  background: #e8f4eb;
+}
+.document-content p {
+  margin-bottom: 0;
 }
 
 @media (max-width: 760px) {
   .page {
     padding: 32px 18px 48px;
   }
-  .comparison {
+  .live-grid {
     grid-template-columns: 1fr;
   }
-  .rule-panel {
-    display: block;
-  }
-  pre {
-    margin-top: 20px;
+  .document-page {
+    padding: 16px;
   }
 }

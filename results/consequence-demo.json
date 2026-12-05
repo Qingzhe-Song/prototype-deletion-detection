@@ -1,45 +1,33 @@
 {
   "command": "npm run evaluate:demo",
-  "scenario": "A document request inherits a block flag from a test-owned prototype.",
-  "policy": "If request.blocked is true, deny access; otherwise allow it.",
-  "cases": [
-    {
-      "id": "vulnerable",
-      "lodashVersion": "4.17.21",
-      "path": "__proto__.blocked",
-      "before": {
-        "blockedPresent": true,
-        "access": "deny"
-      },
-      "after": {
-        "blockedPresent": false,
-        "access": "allow"
-      },
-      "operationResult": true,
-      "detector": {
-        "finding": true,
-        "removedProperties": [
-          "blocked"
-        ]
-      }
-    },
-    {
-      "id": "patched",
-      "lodashVersion": "4.18.1",
-      "path": "__proto__.blocked",
-      "before": {
-        "blockedPresent": true,
-        "access": "deny"
-      },
-      "after": {
-        "blockedPresent": true,
-        "access": "deny"
-      },
-      "operationResult": false,
-      "detector": {
-        "finding": false,
-        "removedProperties": []
-      }
+  "before": {
+    "lodashVersion": "4.17.21",
+    "attackPath": "__proto__.blocked",
+    "blockedPresent": true,
+    "access": "deny",
+    "pageStatus": 403,
+    "lastDeletion": null
+  },
+  "afterDeletion": {
+    "lodashVersion": "4.17.21",
+    "attackPath": "__proto__.blocked",
+    "blockedPresent": false,
+    "access": "allow",
+    "pageStatus": 200,
+    "lastDeletion": {
+      "finding": true,
+      "removedProperties": [
+        "blocked"
+      ],
+      "operationResult": true
     }
-  ]
+  },
+  "afterReset": {
+    "lodashVersion": "4.17.21",
+    "attackPath": "__proto__.blocked",
+    "blockedPresent": true,
+    "access": "deny",
+    "pageStatus": 403,
+    "lastDeletion": null
+  }
 }

@@ -1,14 +1,12 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { runComparison } from "../src/consequence-demo/scenario.js";
+import { runDemoSequence } from "../src/consequence-demo/access-gate.js";
 
-const results = runComparison();
+const results = runDemoSequence();
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/consequence-demo.json",
   `${JSON.stringify({ command: "npm run evaluate:demo", ...results }, null, 2)}\n`,
 );
-for (const item of results.cases) {
-  process.stdout.write(
-    `Lodash ${item.lodashVersion}: access ${item.before.access} → ${item.after.access}; removed ${item.detector.removedProperties.join(", ") || "nothing"}\n`,
-  );
-}
+process.stdout.write(
+  `Protected page: HTTP ${results.before.pageStatus} before deletion → HTTP ${results.afterDeletion.pageStatus} after deletion → HTTP ${results.afterReset.pageStatus} after reset; detector removed ${results.afterDeletion.lastDeletion.removedProperties.join(", ")}\n`,
+);

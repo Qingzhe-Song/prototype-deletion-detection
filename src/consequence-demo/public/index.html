@@ -3,90 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prototype deletion consequence demo</title>
+    <title>Blocked document demo</title>
     <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
     <main class="page">
       <header class="hero">
         <p class="eyebrow">Prototype deletion consequence demo</p>
-        <h1>One deleted flag can change who gets access.</h1>
+        <h1>A deleted prototype flag opens a blocked page.</h1>
         <p class="intro">
-          This local demo uses a test-owned prototype and a simple document
-          access rule. It compares vulnerable Lodash 4.17.21 with the pinned
-          patched version, using a fresh policy for every run.
-        </p>
-        <button id="run-button" type="button">Run comparison</button>
-        <p id="status" class="status" role="status" aria-live="polite">
-          Ready to compare the two versions.
+          This small app has a real protected route. A document request inherits
+          <code>blocked: true</code>, so the server denies the page. Vulnerable
+          Lodash 4.17.21 can delete that flag through
+          <code>__proto__.blocked</code>.
         </p>
       </header>
 
-      <section class="rule-panel" aria-labelledby="rule-heading">
-        <div>
-          <p class="eyebrow">The app's rule</p>
-          <h2 id="rule-heading">Blocked means denied.</h2>
+      <section class="controls" aria-label="Demo actions">
+        <a
+          class="button secondary"
+          href="/restricted"
+          target="_blank"
+          rel="noopener"
+        >
+          Open protected page
+        </a>
+        <button id="delete-button" type="button">
+          Delete prototype block flag
+        </button>
+        <button id="reset-button" class="button quiet" type="button">
+          Reset demo
+        </button>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite">
+        Loading the access gate…
+      </p>
+
+      <section class="live-grid" aria-label="Live access result">
+        <div class="facts">
+          <article class="fact">
+            <p class="eyebrow">The app's rule</p>
+            <h2>Check the inherited flag</h2>
+            <pre><code>request.blocked ? "deny" : "allow"</code></pre>
+            <p>
+              A missing block flag is treated as permission to view the page.
+            </p>
+          </article>
+          <article class="fact">
+            <p class="eyebrow">Current state</p>
+            <h2 id="route-status">Checking…</h2>
+            <p id="prototype-status">Checking the prototype…</p>
+            <div class="detector-result">
+              <strong>Our detector</strong>
+              <span id="detector-status">No deletion attempted yet.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="preview">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">Actual server route</p>
+              <h2>/restricted</h2>
+            </div>
+            <span id="http-status" class="http-badge">HTTP 403</span>
+          </div>
+          <iframe
+            id="protected-page"
+            title="Live protected page"
+            src="/restricted"
+          ></iframe>
           <p>
-            Each document request inherits <code>blocked: true</code> from its
-            prototype. The app allows access when that flag is missing, so
-            deleting it can turn a denial into an approval.
+            Try opening this route in a new tab before and after the deletion.
           </p>
         </div>
-        <pre><code>request.blocked ? "deny" : "allow"</code></pre>
-      </section>
-
-      <section class="comparison" aria-label="Lodash version comparison">
-        <article class="case-card" data-case="vulnerable">
-          <div class="card-top">
-            <p class="eyebrow">Vulnerable package</p>
-            <h2>Lodash <span data-field="version">4.17.21</span></h2>
-          </div>
-          <p class="path-line">Deletion path: <code>__proto__.blocked</code></p>
-          <div class="steps">
-            <div class="step">
-              <span>Before</span><strong data-field="before">—</strong>
-            </div>
-            <div class="step">
-              <span>After</span><strong data-field="after">—</strong>
-            </div>
-            <div class="step">
-              <span>Detector</span><strong data-field="detector">—</strong>
-            </div>
-          </div>
-          <p class="interpretation" data-field="explanation">
-            Run the comparison to see the result.
-          </p>
-        </article>
-
-        <article class="case-card" data-case="patched">
-          <div class="card-top">
-            <p class="eyebrow">Patched package</p>
-            <h2>Lodash <span data-field="version">4.18.1</span></h2>
-          </div>
-          <p class="path-line">Same path: <code>__proto__.blocked</code></p>
-          <div class="steps">
-            <div class="step">
-              <span>Before</span><strong data-field="before">—</strong>
-            </div>
-            <div class="step">
-              <span>After</span><strong data-field="after">—</strong>
-            </div>
-            <div class="step">
-              <span>Detector</span><strong data-field="detector">—</strong>
-            </div>
-          </div>
-          <p class="interpretation" data-field="explanation">
-            Run the comparison to see the result.
-          </p>
-        </article>
       </section>
 
       <p class="footnote">
-        This is a controlled example, not a real account or document service.
-        The detector reports whether the prototype property was actually
-        removed; the before and after access result shows why that removal
-        matters here.
+        This is a local, simulated document service with a test-owned prototype.
+        The route's HTTP status and content really change on the server; no real
+        account or document is used.
       </p>
     </main>
   </body>

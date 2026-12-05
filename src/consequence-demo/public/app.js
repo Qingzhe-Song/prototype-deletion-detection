@@ -1,38 +1,68 @@
-const button = document.querySelector("#run-button");
+const deleteButton = document.querySelector("#delete-button");
+const resetButton = document.querySelector("#reset-button");
 const status = document.querySelector("#status");
+const frame = document.querySelector("#protected-page");
+let refreshCount = 0;
+let lastState = null;
 
-function updateCase(result) {
-  const card = document.querySelector(`[data-case="${result.id}"]`);
-  const field = (name) => card.querySelector(`[data-field="${name}"]`);
-  const before = result.before.access.toUpperCase();
-  const after = result.after.access.toUpperCase();
-
-  field("version").textContent = result.lodashVersion;
-  field("before").textContent = `${before} · blocked exists`;
-  field("after").textContent =
-    `${after} · blocked ${result.after.blockedPresent ? "exists" : "removed"}`;
-  field("detector").textContent = result.detector.finding
-    ? `Found removal: ${result.detector.removedProperties.join(", ")}`
-    : "No prototype property removed";
-  field("explanation").textContent = result.detector.finding
-    ? "The inherited block flag disappeared, and the same access rule now allows the request."
-    : "The block flag remained, so the same access rule still denies the request.";
-  card.dataset.result = result.detector.finding ? "removal" : "preserved";
+function showState(state) {
+  lastState = state;
+  document.body.dataset.access = state.access;
+  document.querySelector("#route-status").textContent =
+    state.access === "allow" ? "The page is accessible" : "The page is blocked";
+  document.querySelector("#http-status").textContent =
+    `HTTP ${state.pageStatus}`;
+  document.querySelector("#prototype-status").textContent = state.blockedPresent
+    ? "The prototype still owns blocked: true."
+    : "The blocked property was removed from the prototype.";
+  document.querySelector("#detector-status").textContent = state.lastDeletion
+    ? state.lastDeletion.finding
+      ? `Found removal: ${state.lastDeletion.removedProperties.join(", ")}`
+      : "No prototype property was removed."
+    : "No deletion attempted yet.";
+  deleteButton.disabled = !state.blockedPresent;
+  frame.src = `/restricted?refresh=${++refreshCount}`;
 }
 
-button.addEventListener("click", async () => {
-  button.disabled = true;
-  status.textContent = "Running both versions on fresh policy objects…";
+async function requestState(path, method = "GET") {
+  const response = await fetch(path, { method, cache: "no-store" });
+  if (!response.ok) throw new Error(`Server returned ${response.status}`);
+  return response.json();
+}
+
+async function act(path, message) {
+  deleteButton.disabled = true;
+  resetButton.disabled = true;
+  status.textContent = "Updating the access gate…";
   try {
-    const response = await fetch("/api/comparison", { cache: "no-store" });
-    if (!response.ok) throw new Error(`Server returned ${response.status}`);
-    const comparison = await response.json();
-    for (const result of comparison.cases) updateCase(result);
-    status.textContent =
-      "Comparison complete. Each result used a fresh, test-owned prototype.";
+    showState(await requestState(path, "POST"));
+    status.textContent = message;
   } catch (error) {
-    status.textContent = `Could not run comparison: ${error.message}`;
+    status.textContent = `Could not update the app: ${error.message}`;
   } finally {
-    button.disabled = false;
+    deleteButton.disabled = !lastState?.blockedPresent;
+    resetButton.disabled = false;
   }
+}
+
+deleteButton.addEventListener("click", () => {
+  act(
+    "/api/delete-block",
+    "The prototype block flag was deleted. The protected page is now accessible.",
+  );
 });
+
+resetButton.addEventListener("click", () => {
+  act(
+    "/api/reset",
+    "The block flag is restored. The protected page is denied again.",
+  );
+});
+
+try {
+  showState(await requestState("/api/state"));
+  status.textContent =
+    "First, open the protected page. Then delete the block flag.";
+} catch (error) {
+  status.textContent = `Could not load the app: ${error.message}`;
+}
