@@ -36,12 +36,19 @@ export function createAccessGate() {
     return state();
   }
 
-  return { state, deleteBlock };
+  function reset() {
+    prototype.blocked = true;
+    lastDeletion = null;
+    return state();
+  }
+
+  return { state, deleteBlock, reset };
 }
 
 export function runDemoSequence() {
   const gate = createAccessGate();
   const before = gate.state();
   const afterDeletion = gate.deleteBlock();
-  return { before, afterDeletion };
+  const afterReset = gate.reset();
+  return { before, afterDeletion, afterReset };
 }

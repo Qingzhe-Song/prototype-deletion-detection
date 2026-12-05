@@ -20,6 +20,9 @@ test("deleting a test-owned prototype block flag opens the gate", () => {
   assert.equal(afterDeletion.lastDeletion.finding, true);
   assert.deepEqual(afterDeletion.lastDeletion.removedProperties, ["blocked"]);
 
+  assert.equal(gate.reset().pageStatus, 403);
+  assert.equal(gate.state().blockedPresent, true);
+  assert.equal(gate.deleteBlock().pageStatus, 200);
   assert.equal(createAccessGate().state().pageStatus, 403);
   assert.deepEqual(
     Object.getOwnPropertyNames(Object.prototype),
@@ -38,7 +41,7 @@ test("the protected route changes from 403 to 200 only after deletion", async ()
     assert.equal(page.status, 200);
     const homepage = await page.text();
     assert.match(homepage, /Prototype deletion demo/);
-    assert.equal((homepage.match(/<button\b/g) ?? []).length, 2);
+    assert.equal((homepage.match(/<button\b/g) ?? []).length, 3);
     assert.doesNotMatch(homepage, /<script|stylesheet/);
 
     const denied = await fetch(`${base}/restricted`);
@@ -58,6 +61,20 @@ test("the protected route changes from 403 to 200 only after deletion", async ()
     const allowedPage = await allowed.text();
     assert.match(allowedPage, /Restricted page/);
     assert.match(allowedPage, /Demo-only restricted content/);
+
+    const reset = await fetch(`${base}/reset-prototype`, {
+      method: "POST",
+      redirect: "manual",
+    });
+    assert.equal(reset.status, 303);
+    assert.equal((await fetch(`${base}/restricted`)).status, 403);
+
+    const repeatedDeletion = await fetch(`${base}/delete-prototype`, {
+      method: "POST",
+      redirect: "manual",
+    });
+    assert.equal(repeatedDeletion.status, 303);
+    assert.equal((await fetch(`${base}/restricted`)).status, 200);
 
     const unsupported = await fetch(`${base}/restricted`, { method: "POST" });
     assert.equal(unsupported.status, 405);

@@ -32,7 +32,7 @@ The implementation is grouped under `src/`: [detector](src/detector/) contains r
 
 ### Consequence demo
 
-Run `npm run demo`, then open **http://127.0.0.1:3000**. Select **Open restricted page** to see HTTP 403. Return to the home page, select **Remove prototype property**, then select **Open restricted page** again to see HTTP 200 and demo-only content. Restart the server to restore the initial blocked state. The app uses basic HTML and Node's built-in HTTP server, binds only to localhost, and involves no real accounts or documents. Set `PORT` to another local port if needed; stop the server with Ctrl+C.
+Run `npm run demo`, then open **http://127.0.0.1:3000**. Select **Open restricted page** to see HTTP 403. Return to the home page, select **Remove prototype property**, then select **Open restricted page** again to see HTTP 200 and demo-only content. Select **Reset prototype** to restore the block and repeat the sequence without restarting the server. The app uses basic HTML and Node's built-in HTTP server, binds only to localhost, and involves no real accounts or documents. Set `PORT` to another local port if needed; stop the server with Ctrl+C.
 
 ### CodeQL and Silent Spring setup
 

@@ -29,7 +29,7 @@ The Lodash positive set has **three** cases on version **4.17.21** and **one** w
 
 ## Consequence demo
 
-The [local app](src/consequence-demo/) protects a real `/restricted` route with an inherited `blocked: true` flag. Before deletion, a request receives **HTTP 403** and no document content. The app then calls vulnerable Lodash **4.17.21** with `__proto__.blocked`; the flag disappears, our detector reports `blocked` removed, and the route returns **HTTP 200** with demo-only content. Restarting the server creates a fresh blocked prototype. This shows a consequence in a simulated access rule, not an exploit against a real document service. The measured state sequence is in [consequence-demo.json](results/consequence-demo.json).
+The [local app](src/consequence-demo/) protects a real `/restricted` route with an inherited `blocked: true` flag. Before deletion, a request receives **HTTP 403** and no document content. The app then calls vulnerable Lodash **4.17.21** with `__proto__.blocked`; the flag disappears, our detector reports `blocked` removed, and the route returns **HTTP 200** with demo-only content. The reset button restores `blocked` on the test-owned prototype, returning the route to **HTTP 403** so the sequence can be repeated. This shows a consequence in a simulated access rule, not an exploit against a real document service. The measured state sequence is in [consequence-demo.json](results/consequence-demo.json).
 
 ## Separate false-positive tests
 

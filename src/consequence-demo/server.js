@@ -53,18 +53,26 @@ export function createDemoServer() {
       return;
     }
 
-    if (pathname === "/delete-prototype" && request.method === "POST") {
+    if (
+      (pathname === "/delete-prototype" || pathname === "/reset-prototype") &&
+      request.method === "POST"
+    ) {
       try {
-        gate.deleteBlock();
+        if (pathname === "/delete-prototype") gate.deleteBlock();
+        else gate.reset();
         response.writeHead(303, { location: "/", "cache-control": "no-store" });
         response.end();
       } catch (error) {
-        respond(response, 500, `Prototype deletion failed: ${error.message}`);
+        respond(response, 500, `Demo action failed: ${error.message}`);
       }
       return;
     }
 
-    if (["/", "/restricted", "/delete-prototype"].includes(pathname)) {
+    if (
+      ["/", "/restricted", "/delete-prototype", "/reset-prototype"].includes(
+        pathname,
+      )
+    ) {
       respond(response, 405, "Method not allowed.");
       return;
     }
