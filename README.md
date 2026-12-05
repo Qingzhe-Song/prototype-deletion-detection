@@ -2,9 +2,9 @@
 
 ## Research goal
 
-This project asks whether a CodeQL-guided runtime detector can confirm **prototype property deletion** and a resulting change to a security-relevant decision in controlled JavaScript functions and selected Lodash versions. It compares those cases with Silent Spring's assignment query. A missing property alone establishes a deletion; matched control and treated runs must make different decisions to demonstrate an effect. A/B/C remains a supporting experiment on input selection and detection checks.
+This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. A/B/C remains a supporting experiment on input selection and detection checks.
 
-Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the four main comparisons, supporting experiments, measured results, and limitations.
+Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the matched deletion comparison, separate false-positive results, supporting A/B/C experiment, and limitations.
 
 ## Setup and run
 
@@ -14,11 +14,14 @@ Use Node.js **24.x** and npm. From a fresh checkout:
 npm ci
 npm test
 npm run lint
+npm run evaluate:controlled
+npm run evaluate:false-positives
 npm run evaluate
 npm run evaluate:lodash
+npm run evaluate:lodash-controls
 ```
 
-The last two commands write `results/evaluation.json` and `results/lodash.json`. `npm run format` formats the source, tests, scripts, documentation, and package manifest. The pinned vulnerable Lodash versions are research dependencies and may be flagged by `npm audit`.
+These commands write the matching JSON files in `results/`, including `controlled-deletions.json`, `false-positives.json`, `evaluation.json`, `lodash.json`, and `lodash-controls.json`. `npm run format` formats the source, tests, scripts, documentation, and package manifest. The pinned vulnerable Lodash versions are research dependencies and may be flagged by `npm audit`.
 
 ### CodeQL and Silent Spring setup
 
@@ -35,4 +38,4 @@ npm run evaluate:discovery
 npm run evaluate:silent-spring
 ```
 
-The scripts write `results/discovery.json` (ten controlled and five Lodash CodeQL-guided cases) and `results/silent-spring-expanded.json` (ten controlled and ten Lodash comparison cases). Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere.
+The scripts write `results/discovery.json` (ten controlled and four vulnerable Lodash CodeQL-guided cases) and `results/silent-spring-expanded.json` (the same ten controlled and four Lodash cases, plus a separate assignment positive control). Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere.

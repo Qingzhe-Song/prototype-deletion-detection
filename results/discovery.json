@@ -118,75 +118,6 @@
     },
     {
       "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
-      "packageAlias": "lodash-41721",
-      "packageVersion": "4.17.21",
-      "sourceSha256": "4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54",
-      "candidates": [
-        {
-          "functionName": "hashDelete",
-          "file": "lodash.js",
-          "line": 1980
-        },
-        {
-          "functionName": "baseUnset",
-          "file": "lodash.js",
-          "line": 4374
-        },
-        {
-          "functionName": "getRawTag",
-          "file": "lodash.js",
-          "line": 6062
-        }
-      ],
-      "query": "codeql/DeletionCandidate.ql",
-      "supportedAdapter": {
-        "sourceFile": "lodash.js",
-        "internalFunction": "baseUnset",
-        "publicFunction": "lodash.unset",
-        "fixtureId": "lodash-41721-plain-array"
-      },
-      "unsupportedCandidates": [
-        {
-          "functionName": "hashDelete",
-          "file": "lodash.js",
-          "line": 1980
-        },
-        {
-          "functionName": "getRawTag",
-          "file": "lodash.js",
-          "line": 6062
-        }
-      ],
-      "status": "completed",
-      "detectorExecuted": true,
-      "selectedCandidate": {
-        "functionName": "baseUnset",
-        "file": "lodash.js",
-        "line": 4374
-      },
-      "detector": {
-        "fixtureId": "lodash-41721-plain-array",
-        "path": [
-          "__proto__",
-          "canApprove"
-        ],
-        "finding": true,
-        "removedProperties": [
-          "canApprove"
-        ],
-        "expectedDeletion": true,
-        "observedDeletion": true,
-        "expectedBaselineDecision": "allow",
-        "observedBaselineDecision": "allow",
-        "expectedDecision": "deny",
-        "observedDecision": "deny",
-        "securityEffect": true,
-        "expectationsMet": true,
-        "operationError": null
-      }
-    },
-    {
-      "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
       "packageAlias": "lodash-41723",
       "packageVersion": "4.17.23",
       "sourceSha256": "71b4b7f5d2fc2d69399fd3edd7104fa10f9fd73fc600130825c3032ee8c50dad",
@@ -239,6 +170,75 @@
           [
             "__proto__"
           ],
+          "canApprove"
+        ],
+        "finding": true,
+        "removedProperties": [
+          "canApprove"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": null
+      }
+    },
+    {
+      "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
+      "packageAlias": "lodash-41721",
+      "packageVersion": "4.17.21",
+      "sourceSha256": "4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54",
+      "candidates": [
+        {
+          "functionName": "hashDelete",
+          "file": "lodash.js",
+          "line": 1980
+        },
+        {
+          "functionName": "baseUnset",
+          "file": "lodash.js",
+          "line": 4374
+        },
+        {
+          "functionName": "getRawTag",
+          "file": "lodash.js",
+          "line": 6062
+        }
+      ],
+      "query": "codeql/DeletionCandidate.ql",
+      "supportedAdapter": {
+        "sourceFile": "lodash.js",
+        "internalFunction": "baseUnset",
+        "publicFunction": "lodash.unset",
+        "fixtureId": "lodash-41721-plain-array"
+      },
+      "unsupportedCandidates": [
+        {
+          "functionName": "hashDelete",
+          "file": "lodash.js",
+          "line": 1980
+        },
+        {
+          "functionName": "getRawTag",
+          "file": "lodash.js",
+          "line": 6062
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "baseUnset",
+        "file": "lodash.js",
+        "line": 4374
+      },
+      "detector": {
+        "fixtureId": "lodash-41721-plain-array",
+        "path": [
+          "__proto__",
           "canApprove"
         ],
         "finding": true,

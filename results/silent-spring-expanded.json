@@ -363,11 +363,11 @@
     },
     {
       "category": "lodash",
-      "fixtureId": "lodash-41721-plain-array",
-      "packageVersion": "4.17.21",
+      "fixtureId": "lodash-41723-wrapped-array",
+      "packageVersion": "4.17.23",
       "publicFunction": "unset",
-      "source": "lodash-41721/lodash.js",
-      "operationLine": 4374,
+      "source": "lodash-41723/lodash.js",
+      "operationLine": 4413,
       "silentSpring": {
         "status": "completed",
         "fileReports": 3,
@@ -389,11 +389,11 @@
     },
     {
       "category": "lodash",
-      "fixtureId": "lodash-41723-wrapped-array",
-      "packageVersion": "4.17.23",
+      "fixtureId": "lodash-41721-plain-array",
+      "packageVersion": "4.17.21",
       "publicFunction": "unset",
-      "source": "lodash-41723/lodash.js",
-      "operationLine": 4413,
+      "source": "lodash-41721/lodash.js",
+      "operationLine": 4374,
       "silentSpring": {
         "status": "completed",
         "fileReports": 3,
