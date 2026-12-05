@@ -138,7 +138,6 @@ export function findControlledCandidates(options = {}) {
     options.searchPath ??
     process.env.CODEQL_SEARCH_PATH ??
     path.join(root, ".work/silent-spring/codeql/ql");
-  const fixtureRoot = path.join(root, "test/fixtures");
   const workDir =
     options.workDir ?? path.join(root, ".work/discovery/controlled");
   const source = path.join(workDir, "source");
@@ -150,9 +149,9 @@ export function findControlledCandidates(options = {}) {
     );
   rmSync(source, { recursive: true, force: true });
   mkdirSync(source, { recursive: true });
-  for (const fixtureId of Object.keys(fixtures)) {
+  for (const [fixtureId, fixture] of Object.entries(fixtures)) {
     copyFileSync(
-      path.join(fixtureRoot, `${fixtureId}.js`),
+      fileURLToPath(new URL(fixture.module, import.meta.url)),
       path.join(source, `${fixtureId}.js`),
     );
   }
@@ -187,7 +186,13 @@ export function findControlledCandidates(options = {}) {
       Object.keys(fixtures).map((fixtureId) => [
         fixtureId,
         createHash("sha256")
-          .update(readFileSync(path.join(fixtureRoot, `${fixtureId}.js`)))
+          .update(
+            readFileSync(
+              fileURLToPath(
+                new URL(fixtures[fixtureId].module, import.meta.url),
+              ),
+            ),
+          )
           .digest("hex"),
       ]),
     ),

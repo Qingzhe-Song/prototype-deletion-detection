@@ -13,13 +13,13 @@ The **same ten controlled deletion functions** and **same four vulnerable Lodash
 | Test set                | Tool or workflow                        | Deletion cases tested | Deletions reported |
 | ----------------------- | --------------------------------------- | --------------------: | -----------------: |
 | Controlled functions    | Our runtime detector, called directly   |                **10** |             **10** |
-| Controlled functions    | CodeQL candidate → our runtime detector |                **10** |              **9** |
+| Controlled functions    | CodeQL candidate → our runtime detector |                **10** |             **10** |
 | Controlled functions    | Silent Spring query                     |                **10** |              **0** |
 | Vulnerable Lodash paths | Our runtime detector, called directly   |                 **4** |              **4** |
 | Vulnerable Lodash paths | CodeQL candidate → our runtime detector |                 **4** |              **4** |
 | Vulnerable Lodash paths | Silent Spring query                     |                 **4** |              **0** |
 
-The difference between **10/10 direct** and **9/10 CodeQL-guided** controlled results occurs _before_ our detector runs: the broad [candidate query](codeql/DeletionCandidate.ql) did not report the `Reflect.deleteProperty` fixture. CodeQL reported candidates for the other nine functions, and the runtime detector confirmed deletion in all nine. This is a candidate-discovery gap, not a missed deletion by the runtime check. All four selected Lodash cases reached the detector and deleted the monitored property. [controlled-deletions.json](results/controlled-deletions.json), [discovery.json](results/discovery.json), and [lodash.json](results/lodash.json) contain their individual outputs.
+Our [candidate query](codeql/DeletionCandidate.ql) now reports both `delete object[key]` expressions and `Reflect.deleteProperty` calls. It supplied a candidate for **all ten** controlled functions, and the runtime detector confirmed deletion in each one. All four selected Lodash cases also reached the detector and deleted the monitored property. The candidate query identifies places to test; it does not prove that caller input can reach them. [controlled-deletions.json](results/controlled-deletions.json), [discovery.json](results/discovery.json), and [lodash.json](results/lodash.json) contain the individual outputs.
 
 Silent Spring's tested `PrototypePollutingAnyFuncArgIsSource.ql` query models possible prototype **assignments**. It reported **0/10** controlled deletion operations and **0/4** Lodash deletion operations. The separate assignment positive control produced **1/1** operation finding, showing the query ran successfully. These results are about this query and these cases; they do not establish what every Silent Spring mode would find. The full static reports, source hashes, and operation locations are in [silent-spring-expanded.json](results/silent-spring-expanded.json).
 
@@ -50,6 +50,6 @@ Each configuration used four paths per function, the same five-second timeout, a
 
 ## Reproduce and limits
 
-Run `npm ci`, `npm test`, `npm run evaluate:controlled`, `npm run evaluate:false-positives`, `npm run evaluate:lodash`, `npm run evaluate:lodash-controls`, and `npm run evaluate`. After the CodeQL and Silent Spring setup in [README.md](README.md), run `npm run evaluate:discovery` and `npm run evaluate:silent-spring`. The measured project passed **27/27 automated tests**, ESLint, and Prettier. All external analyses completed without setup failure.
+Run `npm ci`, `npm test`, `npm run evaluate:controlled`, `npm run evaluate:false-positives`, `npm run evaluate:lodash`, `npm run evaluate:lodash-controls`, and `npm run evaluate`. After the CodeQL and Silent Spring setup in [README.md](README.md), run `npm run evaluate:discovery` and `npm run evaluate:silent-spring`. The measured project passed **28/28 automated tests**, ESLint, and Prettier. All external analyses completed without setup failure.
 
-These are predefined functions and paths, so the counts do not measure search across arbitrary packages. The candidate query misses `Reflect.deleteProperty`, the Lodash public-API mapping is manual, and runtime snapshots see only lasting changes to monitored prototypes. Future work could broaden candidate syntax, automate API mapping, and test more packages and input paths.
+These are predefined functions and paths, so the counts do not measure search across arbitrary packages. The candidate query is broad and does not prove caller control, the Lodash public-API mapping is manual, and runtime snapshots see only lasting changes to monitored prototypes. Future work could add caller-input tracing, automate API mapping, and test more packages and input paths.

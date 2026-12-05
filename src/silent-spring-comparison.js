@@ -124,16 +124,15 @@ export function compareWithSilentSpring(options = {}) {
   }
   const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
   const silentSpringRevision = execute("git", ["rev-parse", "HEAD"], springDir);
-  const fixtureRoot = path.join(root, "test/fixtures");
   const controlledRoot = path.join(workDir, "controlled/source");
   rmSync(controlledRoot, { recursive: true, force: true });
   mkdirSync(controlledRoot, { recursive: true });
-  for (const fixtureId of [
-    ...Object.keys(fixtures),
-    ...Object.keys(assignmentControl),
-  ]) {
+  for (const [fixtureId, fixture] of Object.entries({
+    ...fixtures,
+    ...assignmentControl,
+  })) {
     copyFileSync(
-      path.join(fixtureRoot, `${fixtureId}.js`),
+      fileURLToPath(new URL(fixture.module, import.meta.url)),
       path.join(controlledRoot, `${fixtureId}.js`),
     );
   }

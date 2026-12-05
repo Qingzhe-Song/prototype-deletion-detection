@@ -37,7 +37,7 @@ test("reads assignment locations from Silent Spring SARIF", () => {
 
 test("locates the tested operation in controlled and Lodash source", () => {
   const assignment = readFileSync(
-    new URL("./fixtures/assignment-positive.js", import.meta.url),
+    new URL("./fixtures/control/assignment-positive.js", import.meta.url),
     "utf8",
   );
   const lodash = readFileSync(

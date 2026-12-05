@@ -23,6 +23,8 @@ npm run evaluate:lodash-controls
 
 These commands write the matching JSON files in `results/`, including `controlled-deletions.json`, `false-positives.json`, `evaluation.json`, `lodash.json`, and `lodash-controls.json`. `npm run format` formats the source, tests, scripts, documentation, and package manifest. The pinned vulnerable Lodash versions are research dependencies and may be flagged by `npm audit`.
 
+Controlled JavaScript cases are organized under [intended-deletion](test/fixtures/intended-deletion/), [false-positive](test/fixtures/false-positive/), and [control](test/fixtures/control/). The last folder contains Silent Spring's assignment positive control.
+
 ### CodeQL and Silent Spring setup
 
 The CodeQL-guided workflow and Silent Spring comparison additionally require CodeQL CLI **2.9.2** and Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40`. On Linux, run these commands from the repository root after `npm ci`:
