@@ -11,6 +11,7 @@ export function evaluateControlledDeletions(runner = runFixture) {
     const impact = checkImpact(run, detection);
     return {
       fixtureId,
+      style: fixture.style,
       description: fixture.description,
       path,
       expectedDeletion: true,

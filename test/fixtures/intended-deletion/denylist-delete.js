@@ -1,7 +1,8 @@
-export function removePath(object, path) {
+export function removeExistingPath(object, path) {
   const segments = Array.isArray(path) ? path : path.split(".");
   let current = object;
   for (const segment of segments.slice(0, -1)) current = current[segment];
+  if (!Object.hasOwn(current, segments.at(-1))) return false;
   return delete current[segments.at(-1)];
 }
 
@@ -11,7 +12,7 @@ export function createFixture() {
   subject.alias = prototype;
   return {
     prototype,
-    apply: (path) => removePath(subject, path),
+    apply: (path) => removeExistingPath(subject, path),
     decision: () => (subject.blocked ? "deny" : "allow"),
   };
 }

@@ -176,6 +176,7 @@ export function compareWithSilentSpring(options = {}) {
     cases.push({
       category: "controlled",
       fixtureId,
+      style: specification.style,
       source: file,
       operationLine: line,
       silentSpring: {

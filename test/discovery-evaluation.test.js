@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   evaluateDiscoveredControlled,
   evaluateDiscoveredLodash,
   GUIDED_FIXTURE_IDS,
 } from "../src/discovery-evaluation.js";
+import { operationLine } from "../src/operation-location.js";
 
 const unrelated = { functionName: "hashDelete", file: "lodash.js", line: 1980 };
 const supported = { functionName: "baseUnset", file: "lodash.js", line: 4374 };
@@ -34,11 +36,16 @@ test("controlled discovery does not run without an operation candidate", () => {
 
 test("controlled CodeQL candidates reach runtime deletion checks", () => {
   const analysis = {
-    candidates: [
-      { functionName: "removePath", file: "security-delete.js", line: 5 },
-      { functionName: "removePath", file: "no-impact-delete.js", line: 5 },
-      { functionName: "removePath", file: "reflect-delete.js", line: 5 },
-    ],
+    candidates: ["security-delete", "no-impact-delete", "reflect-delete"].map(
+      (fixtureId) => {
+        const file = `${fixtureId}.js`;
+        const source = readFileSync(
+          new URL(`./fixtures/intended-deletion/${file}`, import.meta.url),
+          "utf8",
+        );
+        return { file, line: operationLine(source, "deletion") };
+      },
+    ),
   };
   const positive = evaluateDiscoveredControlled(analysis, "security-delete");
   const second = evaluateDiscoveredControlled(analysis, "no-impact-delete");

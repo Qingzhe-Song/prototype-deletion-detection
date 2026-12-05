@@ -32,6 +32,7 @@ export function evaluateDiscoveredControlled(
   const candidate = fileCandidates.find((item) => item.line === line);
   const base = {
     fixtureId,
+    style: specification.style,
     source: sourceFile,
     operationLine: line,
     expectedDeletion: specification.focusedDeletion,

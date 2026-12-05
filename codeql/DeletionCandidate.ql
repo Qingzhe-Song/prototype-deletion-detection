@@ -1,5 +1,5 @@
 /**
- * @name Dynamic property deletion candidate
+ * @name Property deletion candidate
  * @description Finds delete expressions and Reflect.deleteProperty calls for manual adapter review.
  * @kind problem
  * @problem.severity warning
@@ -27,4 +27,4 @@ predicate deletionCandidate(Expr operation, Expr key) {
 
 from Expr operation, Expr key
 where deletionCandidate(operation, key)
-select operation, "Dynamic property deletion in function '" + operation.getEnclosingFunction().getName() + "' with key $@; review whether caller input can reach its key or object path.", key, "here"
+select operation, "Property deletion in function '" + operation.getEnclosingFunction().getName() + "' with key $@; review whether caller input can reach its key or object path.", key, "here"

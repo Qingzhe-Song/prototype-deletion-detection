@@ -1,31 +1,37 @@
 export const fixtures = {
   "security-delete": {
     module: "../test/fixtures/intended-deletion/security-delete.js",
+    style: "fixed dot-property delete",
     target: "canApprove",
     baselineDecision: "allow",
     focusedDecision: "deny",
     focusedDeletion: true,
-    description: "Deleting inherited canApprove denies an approval request.",
+    description:
+      "Dot-property deletion of inherited canApprove denies an approval request.",
   },
   "no-impact-delete": {
     module: "../test/fixtures/intended-deletion/no-impact-delete.js",
+    style: "Object.getPrototypeOf lookup",
     target: "auditLabel",
     baselineDecision: "allow",
     focusedDecision: "allow",
     focusedDeletion: true,
     description:
-      "Deleting inherited auditLabel leaves the role check unchanged.",
+      "Direct prototype lookup and deletion of auditLabel leave the role check unchanged.",
   },
   "denylist-delete": {
     module: "../test/fixtures/intended-deletion/denylist-delete.js",
+    style: "own-property-guarded delete",
     target: "blocked",
     baselineDecision: "deny",
     focusedDecision: "allow",
     focusedDeletion: true,
-    description: "Deleting an inherited block flag bypasses a deny decision.",
+    description:
+      "An own-property guard permits deletion of an inherited block flag.",
   },
   "reflect-delete": {
     module: "../test/fixtures/intended-deletion/reflect-delete.js",
+    style: "Reflect.deleteProperty call",
     target: "canExport",
     baselineDecision: "allow",
     focusedDecision: "deny",
@@ -35,6 +41,7 @@ export const fixtures = {
   },
   "array-only-delete": {
     module: "../test/fixtures/intended-deletion/array-only-delete.js",
+    style: "array-only path delete",
     target: "canApprove",
     focusedPath: ["__proto__", "canApprove"],
     baselineDecision: "allow",
@@ -44,6 +51,7 @@ export const fixtures = {
   },
   "throw-after-delete": {
     module: "../test/fixtures/intended-deletion/throw-after-delete.js",
+    style: "delete followed by an exception",
     target: "canExport",
     baselineDecision: "allow",
     focusedDecision: "deny",
@@ -52,6 +60,7 @@ export const fixtures = {
   },
   "recursive-delete": {
     module: "../test/fixtures/intended-deletion/recursive-delete.js",
+    style: "recursive path traversal",
     target: "canShare",
     baselineDecision: "allow",
     focusedDecision: "deny",
@@ -60,14 +69,17 @@ export const fixtures = {
   },
   "proxy-delete": {
     module: "../test/fixtures/intended-deletion/proxy-delete.js",
+    style: "Proxy deleteProperty trap",
     target: "canPublish",
     baselineDecision: "allow",
     focusedDecision: "deny",
     focusedDeletion: true,
-    description: "Deleting through a proxy removes an inherited publish flag.",
+    description:
+      "A custom Proxy deleteProperty trap removes an inherited publish flag.",
   },
   "optional-delete": {
     module: "../test/fixtures/intended-deletion/optional-delete.js",
+    style: "optional-chain delete",
     target: "canAudit",
     baselineDecision: "allow",
     focusedDecision: "deny",
@@ -76,6 +88,7 @@ export const fixtures = {
   },
   "reduce-delete": {
     module: "../test/fixtures/intended-deletion/reduce-delete.js",
+    style: "reduce-based path traversal",
     target: "canEdit",
     baselineDecision: "allow",
     focusedDecision: "deny",

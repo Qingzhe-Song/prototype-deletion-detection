@@ -4,7 +4,8 @@
   "cases": [
     {
       "fixtureId": "security-delete",
-      "description": "Deleting inherited canApprove denies an approval request.",
+      "style": "fixed dot-property delete",
+      "description": "Dot-property deletion of inherited canApprove denies an approval request.",
       "path": "__proto__.canApprove",
       "expectedDeletion": true,
       "observedDeletion": true,
@@ -17,7 +18,8 @@
     },
     {
       "fixtureId": "no-impact-delete",
-      "description": "Deleting inherited auditLabel leaves the role check unchanged.",
+      "style": "Object.getPrototypeOf lookup",
+      "description": "Direct prototype lookup and deletion of auditLabel leave the role check unchanged.",
       "path": "__proto__.auditLabel",
       "expectedDeletion": true,
       "observedDeletion": true,
@@ -30,7 +32,8 @@
     },
     {
       "fixtureId": "denylist-delete",
-      "description": "Deleting an inherited block flag bypasses a deny decision.",
+      "style": "own-property-guarded delete",
+      "description": "An own-property guard permits deletion of an inherited block flag.",
       "path": "__proto__.blocked",
       "expectedDeletion": true,
       "observedDeletion": true,
@@ -43,6 +46,7 @@
     },
     {
       "fixtureId": "reflect-delete",
+      "style": "Reflect.deleteProperty call",
       "description": "Reflect.deleteProperty removes an inherited export capability.",
       "path": "__proto__.canExport",
       "expectedDeletion": true,
@@ -56,6 +60,7 @@
     },
     {
       "fixtureId": "array-only-delete",
+      "style": "array-only path delete",
       "description": "Only an array path can reach the prototype deletion.",
       "path": [
         "__proto__",
@@ -72,6 +77,7 @@
     },
     {
       "fixtureId": "throw-after-delete",
+      "style": "delete followed by an exception",
       "description": "A deletion remains observable after the operation throws.",
       "path": "__proto__.canExport",
       "expectedDeletion": true,
@@ -85,6 +91,7 @@
     },
     {
       "fixtureId": "recursive-delete",
+      "style": "recursive path traversal",
       "description": "A recursive path walker deletes an inherited sharing flag.",
       "path": "__proto__.canShare",
       "expectedDeletion": true,
@@ -98,7 +105,8 @@
     },
     {
       "fixtureId": "proxy-delete",
-      "description": "Deleting through a proxy removes an inherited publish flag.",
+      "style": "Proxy deleteProperty trap",
+      "description": "A custom Proxy deleteProperty trap removes an inherited publish flag.",
       "path": "__proto__.canPublish",
       "expectedDeletion": true,
       "observedDeletion": true,
@@ -111,6 +119,7 @@
     },
     {
       "fixtureId": "optional-delete",
+      "style": "optional-chain delete",
       "description": "Optional property access deletes an inherited audit flag.",
       "path": "__proto__.canAudit",
       "expectedDeletion": true,
@@ -124,6 +133,7 @@
     },
     {
       "fixtureId": "reduce-delete",
+      "style": "reduce-based path traversal",
       "description": "A reduce-based path walker deletes an inherited edit flag.",
       "path": "__proto__.canEdit",
       "expectedDeletion": true,

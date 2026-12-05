@@ -10,6 +10,8 @@ Every case in the main comparison is **intended to leave a property deleted from
 
 The **same ten controlled deletion functions** and **same four vulnerable Lodash version/path cases** were checked with both tools. The assignment control and no-deletion controls are excluded from this table.
 
+The ten controlled functions now use different implementation patterns: fixed dot-property deletion, direct prototype lookup, a property-presence guard, `Reflect.deleteProperty`, an array-only path, deletion followed by an exception, recursive traversal, a custom Proxy deletion trap, optional chaining, and reduce-based traversal. These are ten test patterns, not ten distinct JavaScript deletion operators or ten vulnerabilities. Their source files are in [intended-deletion](test/fixtures/intended-deletion/), and the style for each case is recorded in [controlled-deletions.json](results/controlled-deletions.json).
+
 | Test set                | Tool or workflow                        | Deletion cases tested | Deletions reported |
 | ----------------------- | --------------------------------------- | --------------------: | -----------------: |
 | Controlled functions    | Our runtime detector, called directly   |                **10** |             **10** |

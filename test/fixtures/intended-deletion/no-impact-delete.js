@@ -1,8 +1,8 @@
-export function removePath(object, path) {
+export function removeFromPrototype(object, path) {
   const segments = Array.isArray(path) ? path : path.split(".");
-  let current = object;
-  for (const segment of segments.slice(0, -1)) current = current[segment];
-  return delete current[segments.at(-1)];
+  const prototype = Object.getPrototypeOf(object);
+  if (segments.length !== 2 || object[segments[0]] !== prototype) return false;
+  return delete prototype[segments.at(-1)];
 }
 
 export function createFixture() {
@@ -11,7 +11,7 @@ export function createFixture() {
   subject.alias = prototype;
   return {
     prototype,
-    apply: (path) => removePath(subject, path),
+    apply: (path) => removeFromPrototype(subject, path),
     decision: () => (subject.role === "admin" ? "allow" : "deny"),
   };
 }

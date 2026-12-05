@@ -4,14 +4,14 @@
   "randomSeed": null,
   "ordering": "Fixed input order; no randomization.",
   "fixtureDescriptions": {
-    "security-delete": "Deleting inherited canApprove denies an approval request.",
-    "no-impact-delete": "Deleting inherited auditLabel leaves the role check unchanged.",
-    "denylist-delete": "Deleting an inherited block flag bypasses a deny decision.",
+    "security-delete": "Dot-property deletion of inherited canApprove denies an approval request.",
+    "no-impact-delete": "Direct prototype lookup and deletion of auditLabel leave the role check unchanged.",
+    "denylist-delete": "An own-property guard permits deletion of an inherited block flag.",
     "reflect-delete": "Reflect.deleteProperty removes an inherited export capability.",
     "array-only-delete": "Only an array path can reach the prototype deletion.",
     "throw-after-delete": "A deletion remains observable after the operation throws.",
     "recursive-delete": "A recursive path walker deletes an inherited sharing flag.",
-    "proxy-delete": "Deleting through a proxy removes an inherited publish flag.",
+    "proxy-delete": "A custom Proxy deleteProperty trap removes an inherited publish flag.",
     "optional-delete": "Optional property access deletes an inherited audit flag.",
     "reduce-delete": "A reduce-based path walker deletes an inherited edit flag."
   },
@@ -28,7 +28,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1359,
+      "durationMs": 1514,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -916,7 +916,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1324,
+      "durationMs": 1372,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -1804,7 +1804,7 @@
       "findings": 40,
       "fixturesWithConfirmedDeletion": 10,
       "fixturesWithSecurityEffect": 9,
-      "durationMs": 1374,
+      "durationMs": 1340,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 4,

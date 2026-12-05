@@ -327,14 +327,14 @@
     "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
     "query": "codeql/DeletionCandidate.ql",
     "sourceSha256": {
-      "security-delete": "28bc76f0f53a6483fddf5fa641af0c85879c976ea999378ed4c1c224e8d92800",
-      "no-impact-delete": "6645e45922dca1be75f16deb15b10d3fa2f88cab402388565c00bcf54759eb44",
-      "denylist-delete": "12cabed03d8f9d9cd22e18f0eb8ee80ae3f7b441f74a2c294a3c1da2272a8fc9",
+      "security-delete": "a238ed0f0dc1ca550c701f46fb51ccb0143a49314a38ea6551a199ff8ec7c659",
+      "no-impact-delete": "b24ac255b599a843a5bea6cb986193ac2399d5ba9b4e92ec08abcbd0a9aa3eb6",
+      "denylist-delete": "1e3190a487f3c35ad258498112b1027401ea7186b217eddd88f96f57c69f261e",
       "reflect-delete": "0c7142a3797c3da10b510d02aea42c2800d2f540412d523f8f4133fd4d0d6978",
       "array-only-delete": "8eaddf11c6f7fdfa1b327e95e083c93d4f5ae133d5dd51b8fd97da3e1d0931f3",
       "throw-after-delete": "8e06429bdda5ee62dce1f0223a89f9b1b1df22435faa3d296b6bcda8bdb87106",
       "recursive-delete": "6af488e29e3ef2b04afcb00b40b3d6da11de9a37be67037ab32f595474210179",
-      "proxy-delete": "f920c76f3ebd8ebc6814190b93abd625ffb13c7816f00fb5055beba148959021",
+      "proxy-delete": "438132caf5b4c134f4211fec22c69bc738e815df7f97543a9cf68a170ae1419c",
       "optional-delete": "d4b7871bb54f8e1087928a1dfb7340585fa143b7af5ee8e60edcd078c795bc59",
       "reduce-delete": "d44be9dbe0cfe3472cc163af69342d50f54c55f7813e937cd3d348e6987e990e"
     },
@@ -345,12 +345,12 @@
         "line": 5
       },
       {
-        "functionName": "removePath",
+        "functionName": "removeExistingPath",
         "file": "denylist-delete.js",
-        "line": 5
+        "line": 6
       },
       {
-        "functionName": "removePath",
+        "functionName": "removeFromPrototype",
         "file": "no-impact-delete.js",
         "line": 5
       },
@@ -360,9 +360,14 @@
         "line": 5
       },
       {
+        "functionName": "deleteProperty",
+        "file": "proxy-delete.js",
+        "line": 7
+      },
+      {
         "functionName": "removeThroughProxy",
         "file": "proxy-delete.js",
-        "line": 6
+        "line": 10
       },
       {
         "functionName": "removeRecursively",
@@ -382,7 +387,7 @@
       {
         "functionName": "removePath",
         "file": "security-delete.js",
-        "line": 5
+        "line": 6
       },
       {
         "functionName": "removeThenThrow",
@@ -394,8 +399,9 @@
   "controlledCases": [
     {
       "fixtureId": "security-delete",
+      "style": "fixed dot-property delete",
       "source": "security-delete.js",
-      "operationLine": 5,
+      "operationLine": 6,
       "expectedDeletion": true,
       "expectedBaselineDecision": "allow",
       "expectedDecision": "deny",
@@ -403,7 +409,7 @@
         {
           "functionName": "removePath",
           "file": "security-delete.js",
-          "line": 5
+          "line": 6
         }
       ],
       "status": "completed",
@@ -411,7 +417,7 @@
       "selectedCandidate": {
         "functionName": "removePath",
         "file": "security-delete.js",
-        "line": 5
+        "line": 6
       },
       "detector": {
         "path": "__proto__.canApprove",
@@ -432,6 +438,7 @@
     },
     {
       "fixtureId": "no-impact-delete",
+      "style": "Object.getPrototypeOf lookup",
       "source": "no-impact-delete.js",
       "operationLine": 5,
       "expectedDeletion": true,
@@ -439,7 +446,7 @@
       "expectedDecision": "allow",
       "fileCandidates": [
         {
-          "functionName": "removePath",
+          "functionName": "removeFromPrototype",
           "file": "no-impact-delete.js",
           "line": 5
         }
@@ -447,7 +454,7 @@
       "status": "completed",
       "detectorExecuted": true,
       "selectedCandidate": {
-        "functionName": "removePath",
+        "functionName": "removeFromPrototype",
         "file": "no-impact-delete.js",
         "line": 5
       },
@@ -470,24 +477,25 @@
     },
     {
       "fixtureId": "denylist-delete",
+      "style": "own-property-guarded delete",
       "source": "denylist-delete.js",
-      "operationLine": 5,
+      "operationLine": 6,
       "expectedDeletion": true,
       "expectedBaselineDecision": "deny",
       "expectedDecision": "allow",
       "fileCandidates": [
         {
-          "functionName": "removePath",
+          "functionName": "removeExistingPath",
           "file": "denylist-delete.js",
-          "line": 5
+          "line": 6
         }
       ],
       "status": "completed",
       "detectorExecuted": true,
       "selectedCandidate": {
-        "functionName": "removePath",
+        "functionName": "removeExistingPath",
         "file": "denylist-delete.js",
-        "line": 5
+        "line": 6
       },
       "detector": {
         "path": "__proto__.blocked",
@@ -508,6 +516,7 @@
     },
     {
       "fixtureId": "reflect-delete",
+      "style": "Reflect.deleteProperty call",
       "source": "reflect-delete.js",
       "operationLine": 5,
       "expectedDeletion": true,
@@ -546,6 +555,7 @@
     },
     {
       "fixtureId": "array-only-delete",
+      "style": "array-only path delete",
       "source": "array-only-delete.js",
       "operationLine": 5,
       "expectedDeletion": true,
@@ -587,6 +597,7 @@
     },
     {
       "fixtureId": "throw-after-delete",
+      "style": "delete followed by an exception",
       "source": "throw-after-delete.js",
       "operationLine": 5,
       "expectedDeletion": true,
@@ -625,6 +636,7 @@
     },
     {
       "fixtureId": "recursive-delete",
+      "style": "recursive path traversal",
       "source": "recursive-delete.js",
       "operationLine": 2,
       "expectedDeletion": true,
@@ -663,24 +675,30 @@
     },
     {
       "fixtureId": "proxy-delete",
+      "style": "Proxy deleteProperty trap",
       "source": "proxy-delete.js",
-      "operationLine": 6,
+      "operationLine": 7,
       "expectedDeletion": true,
       "expectedBaselineDecision": "allow",
       "expectedDecision": "deny",
       "fileCandidates": [
         {
+          "functionName": "deleteProperty",
+          "file": "proxy-delete.js",
+          "line": 7
+        },
+        {
           "functionName": "removeThroughProxy",
           "file": "proxy-delete.js",
-          "line": 6
+          "line": 10
         }
       ],
       "status": "completed",
       "detectorExecuted": true,
       "selectedCandidate": {
-        "functionName": "removeThroughProxy",
+        "functionName": "deleteProperty",
         "file": "proxy-delete.js",
-        "line": 6
+        "line": 7
       },
       "detector": {
         "path": "__proto__.canPublish",
@@ -701,6 +719,7 @@
     },
     {
       "fixtureId": "optional-delete",
+      "style": "optional-chain delete",
       "source": "optional-delete.js",
       "operationLine": 5,
       "expectedDeletion": true,
@@ -739,6 +758,7 @@
     },
     {
       "fixtureId": "reduce-delete",
+      "style": "reduce-based path traversal",
       "source": "reduce-delete.js",
       "operationLine": 6,
       "expectedDeletion": true,
