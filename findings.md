@@ -36,17 +36,17 @@ These tests are **not** included in the deletion comparison above. They check th
 
 The five controlled functions cover an own-property guard, deletion from a copy, an already absent property, deletion of an object's own property, and deletion followed by restoration. The restoration case shows the detector's definition: it compares prototype state before and after the call and does not report a transient deletion that is undone before return. Results: [false-positives.json](results/false-positives.json) and [lodash-controls.json](results/lodash-controls.json).
 
-## Supporting A/B/C experiment
+## Supporting configuration experiment
 
-The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/proposal_presentation.pdf) define **A** as injection-oriented inputs with an addition check, **B** as the same inputs with a deletion check, and **C** as deletion-focused inputs with the same deletion check as B. A versus B changes the check; B versus C changes the inputs. This supporting experiment uses the ten controlled deletion functions above.
+The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/proposal_presentation.pdf) define **Injection-oriented inputs, addition check (A)**, **Injection-oriented inputs, deletion check (B)**, and **Deletion-focused inputs, deletion check (C)**. Comparing A with B measures the effect of changing the check; comparing B with C measures the effect of changing the inputs. This supporting experiment uses the ten controlled deletion functions above.
 
-| Configuration | Test executions | Deletion findings |
-| ------------- | --------------: | ----------------: |
-| A             |              40 |                 0 |
-| B             |              40 |                 0 |
-| C             |              40 |                19 |
+| Configuration                                 | Test executions | Deletion findings |
+| --------------------------------------------- | --------------: | ----------------: |
+| Injection-oriented inputs, addition check (A) |              40 |                 0 |
+| Injection-oriented inputs, deletion check (B) |              40 |                 0 |
+| Deletion-focused inputs, deletion check (C)   |              40 |                19 |
 
-Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **C's 19 findings are executions across ten functions, not 19 distinct bugs.** A's addition check found no additions in this deletion-only set; the assignment positive control is evaluated separately. Per-input observations, including the instructor and TA's requested security-decision checks, remain in [evaluation.json](results/evaluation.json).
+Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **The 19 findings for C are executions across ten functions, not 19 distinct bugs.** The addition check in A found no additions in this deletion-only set; the assignment positive control is evaluated separately. Per-input observations, including the instructor and TA's requested security-decision checks, remain in [evaluation.json](results/evaluation.json).
 
 ## Reproduce and limits
 

@@ -17,6 +17,7 @@
   },
   "configurations": {
     "A": {
+      "name": "Injection-oriented inputs, addition check (A)",
       "inputs": "injection-oriented",
       "check": "addition",
       "budgetPerFixture": 4,
@@ -27,7 +28,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 2181,
+      "durationMs": 1776,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -904,6 +905,7 @@
       ]
     },
     "B": {
+      "name": "Injection-oriented inputs, deletion check (B)",
       "inputs": "injection-oriented",
       "check": "deletion",
       "budgetPerFixture": 4,
@@ -914,7 +916,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 2156,
+      "durationMs": 1341,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -1791,6 +1793,7 @@
       ]
     },
     "C": {
+      "name": "Deletion-focused inputs, deletion check (C)",
       "inputs": "deletion-focused",
       "check": "deletion",
       "budgetPerFixture": 4,
@@ -1801,7 +1804,7 @@
       "findings": 19,
       "fixturesWithConfirmedDeletion": 10,
       "fixturesWithSecurityEffect": 9,
-      "durationMs": 2058,
+      "durationMs": 1352,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 2,

@@ -2,9 +2,9 @@
 
 ## Research goal
 
-This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. A/B/C remains a supporting experiment on input selection and detection checks.
+This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. The supporting experiment compares injection-oriented inputs with an addition check (A), injection-oriented inputs with a deletion check (B), and deletion-focused inputs with a deletion check (C).
 
-Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the matched deletion comparison, separate false-positive results, supporting A/B/C experiment, and limitations.
+Published [Lodash `_.unset`/`_.omit` advisories](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) and the [array-path bypass advisory](https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh) motivate the test cases. [findings.md](findings.md) contains the matched deletion comparison, separate false-positive results, supporting configuration experiment, and limitations.
 
 ## Setup and run
 

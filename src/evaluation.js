@@ -6,9 +6,21 @@ import { checkImpact } from "./impact.js";
 
 export const BUDGET_PER_FIXTURE = 4;
 export const CONFIGURATIONS = {
-  A: { inputs: "injection-oriented", check: "addition" },
-  B: { inputs: "injection-oriented", check: "deletion" },
-  C: { inputs: "deletion-focused", check: "deletion" },
+  A: {
+    name: "Injection-oriented inputs, addition check (A)",
+    inputs: "injection-oriented",
+    check: "addition",
+  },
+  B: {
+    name: "Injection-oriented inputs, deletion check (B)",
+    inputs: "injection-oriented",
+    check: "deletion",
+  },
+  C: {
+    name: "Deletion-focused inputs, deletion check (C)",
+    inputs: "deletion-focused",
+    check: "deletion",
+  },
 };
 
 export function generateInputs(fixtureId, kind) {
