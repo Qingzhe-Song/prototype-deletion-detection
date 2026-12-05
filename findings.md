@@ -44,9 +44,9 @@ The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/pr
 | --------------------------------------------- | --------------: | ----------------: |
 | Injection-oriented inputs, addition check (A) |              40 |                 0 |
 | Injection-oriented inputs, deletion check (B) |              40 |                 0 |
-| Deletion-focused inputs, deletion check (C)   |              40 |                19 |
+| Deletion-focused inputs, deletion check (C)   |              40 |                40 |
 
-Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **The 19 findings for C are executions across ten functions, not 19 distinct bugs.** The addition check in A found no additions in this deletion-only set; the assignment positive control is evaluated separately. Per-input observations, including the instructor and TA's requested security-decision checks, remain in [evaluation.json](results/evaluation.json).
+Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **All 40 C paths target an existing prototype property and produced a deletion finding.** The four paths for each function are distinct routes to the same target property, including four array paths for the array-only function; the 40 findings are executions, not 40 distinct bugs. The addition check in A found no additions in this deletion-only set; the assignment positive control is evaluated separately. Per-input observations, including the instructor and TA's requested security-decision checks, remain in [evaluation.json](results/evaluation.json).
 
 ## Reproduce and limits
 

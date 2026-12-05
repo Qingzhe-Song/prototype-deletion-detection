@@ -8,6 +8,7 @@ export function removePath(object, path) {
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);
+  subject.alias = prototype;
   return {
     prototype,
     apply: (path) => removePath(subject, path),

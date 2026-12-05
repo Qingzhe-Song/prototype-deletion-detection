@@ -2,6 +2,7 @@ import {
   assignmentControl,
   falsePositiveFixtures,
   fixtures,
+  focusedDeletionPaths,
 } from "./fixtures.js";
 import { packageFixtures } from "./package-fixtures.js";
 
@@ -13,8 +14,11 @@ export function checkImpact(run, detection) {
     packageFixtures[run.fixtureId];
   if (!specification) throw new Error(`Unknown fixture: ${run.fixtureId}`);
   const segments = Array.isArray(run.path) ? run.path : run.path.split(".");
-  const focused =
-    specification.focusedPath !== undefined
+  const focused = fixtures[run.fixtureId]
+    ? focusedDeletionPaths(run.fixtureId).some(
+        (path) => JSON.stringify(path) === JSON.stringify(run.path),
+      )
+    : specification.focusedPath !== undefined
       ? JSON.stringify(run.path) === JSON.stringify(specification.focusedPath)
       : segments.length === 2 &&
         segments[0] === "__proto__" &&

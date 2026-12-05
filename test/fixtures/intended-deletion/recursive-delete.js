@@ -6,6 +6,7 @@ export function removeRecursively(object, segments) {
 export function createFixture() {
   const prototype = { canShare: true };
   const subject = Object.create(prototype);
+  subject.alias = prototype;
   return {
     prototype,
     apply: (path) =>

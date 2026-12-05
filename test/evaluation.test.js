@@ -10,6 +10,12 @@ test("A and B use identical inputs; B and C use identical checks", () => {
       generateInputs(id, CONFIGURATIONS.A.inputs),
       generateInputs(id, CONFIGURATIONS.B.inputs),
     );
+    const deletionPaths = generateInputs(id, CONFIGURATIONS.C.inputs);
+    assert.equal(deletionPaths.length, 4);
+    assert.equal(
+      new Set(deletionPaths.map((path) => JSON.stringify(path))).size,
+      4,
+    );
   }
   assert.equal(CONFIGURATIONS.B.check, CONFIGURATIONS.C.check);
 });
@@ -22,7 +28,7 @@ test("evaluation keeps budgets equal and reports per-case expectations", () => {
   }
   assert.equal(
     result.configurations.C.perFixture["security-delete"].securityEffects,
-    2,
+    4,
   );
   assert.equal(
     result.configurations.C.perFixture["no-impact-delete"].securityEffects,
@@ -30,17 +36,23 @@ test("evaluation keeps budgets equal and reports per-case expectations", () => {
   );
   assert.ok(
     Object.values(result.configurations.C.perFixture).every(
-      (item) => item.confirmedDeletions > 0,
+      (item) => item.confirmedDeletions === 4,
     ),
   );
   assert.equal(
     result.configurations.C.perFixture["array-only-delete"]
       .firstFindingExecution,
-    4,
+    1,
   );
   assert.equal(
     result.configurations.C.perFixture["denylist-delete"].securityEffects,
-    2,
+    4,
   );
-  assert.equal(result.configurations.C.confirmedDeletions, 19);
+  assert.equal(result.configurations.C.confirmedDeletions, 40);
+  assert.equal(result.configurations.C.findings, 40);
+  assert.ok(
+    result.configurations.C.cases.every(
+      (item) => item.expectedDeletion && item.observedDeletion && item.finding,
+    ),
+  );
 });

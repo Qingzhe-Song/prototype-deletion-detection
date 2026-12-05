@@ -327,16 +327,16 @@
     "codeqlVersion": "CodeQL command-line toolchain release 2.9.2.",
     "query": "codeql/DeletionCandidate.ql",
     "sourceSha256": {
-      "security-delete": "a87194ec8c54532667e17a12fe3f753de490197b7fcf284c635add1fdf310c21",
-      "no-impact-delete": "add9d2e6ea344d2f7937beb7e6fae739f28861626ef7e432004d2c764faf576f",
-      "denylist-delete": "6102e03f676d63d7ecf281384d2432f6ecf585e50e1318ce9cd5faaeca96c921",
-      "reflect-delete": "aa0dfc23376093a9b727092892570933e30379d768ec03b5b1eb16b814ae3a6c",
-      "array-only-delete": "d8e9e29150c3c3be944b9cf37febe7ae831448c04b8d99e532a3ea0ae1d673e3",
-      "throw-after-delete": "7dffbfac5cc2e8b606e24c23779c34c3aabea0d5254053f01e3f1eff9ea1a0a1",
-      "recursive-delete": "9b11aff1d09dfc002ba5a28e4b7aff229f76cb526d12ff4efa75de1e6e5e5e91",
-      "proxy-delete": "e0ed0c90e30adfce4ef9a76222ee0d869018359db8e977cb8e351a7c99728f73",
-      "optional-delete": "f4d501647165597f28979affab3b04f46ca419b37226891b4d0f3d3b00db6165",
-      "reduce-delete": "61cdb50cadb74d09855f45abfe5126c0cc9af90ffc63ed31f4f4f50f35470cd3"
+      "security-delete": "28bc76f0f53a6483fddf5fa641af0c85879c976ea999378ed4c1c224e8d92800",
+      "no-impact-delete": "6645e45922dca1be75f16deb15b10d3fa2f88cab402388565c00bcf54759eb44",
+      "denylist-delete": "12cabed03d8f9d9cd22e18f0eb8ee80ae3f7b441f74a2c294a3c1da2272a8fc9",
+      "reflect-delete": "0c7142a3797c3da10b510d02aea42c2800d2f540412d523f8f4133fd4d0d6978",
+      "array-only-delete": "8eaddf11c6f7fdfa1b327e95e083c93d4f5ae133d5dd51b8fd97da3e1d0931f3",
+      "throw-after-delete": "8e06429bdda5ee62dce1f0223a89f9b1b1df22435faa3d296b6bcda8bdb87106",
+      "recursive-delete": "6af488e29e3ef2b04afcb00b40b3d6da11de9a37be67037ab32f595474210179",
+      "proxy-delete": "f920c76f3ebd8ebc6814190b93abd625ffb13c7816f00fb5055beba148959021",
+      "optional-delete": "d4b7871bb54f8e1087928a1dfb7340585fa143b7af5ee8e60edcd078c795bc59",
+      "reduce-delete": "d44be9dbe0cfe3472cc163af69342d50f54c55f7813e937cd3d348e6987e990e"
     },
     "candidates": [
       {

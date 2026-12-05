@@ -1,7 +1,7 @@
 import { performance } from "node:perf_hooks";
 import { detectChange } from "./detection.js";
 import { runFixture } from "./fixture-runner.js";
-import { fixtures } from "./fixtures.js";
+import { fixtures, focusedDeletionPaths } from "./fixtures.js";
 import { checkImpact } from "./impact.js";
 
 export const BUDGET_PER_FIXTURE = 4;
@@ -35,12 +35,7 @@ export function generateInputs(fixtureId, kind) {
     ];
   }
   if (kind === "deletion-focused") {
-    return [
-      `__proto__.${fixture.target}`,
-      ["__proto__", "missing"],
-      "__proto__.absent",
-      ["__proto__", fixture.target],
-    ];
+    return focusedDeletionPaths(fixtureId);
   }
   throw new Error(`Unknown input kind: ${kind}`);
 }

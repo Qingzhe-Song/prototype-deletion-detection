@@ -8,6 +8,7 @@ export function removePath(object, path) {
 export function createFixture() {
   const prototype = { auditLabel: "internal" };
   const subject = Object.assign(Object.create(prototype), { role: "admin" });
+  subject.alias = prototype;
   return {
     prototype,
     apply: (path) => removePath(subject, path),

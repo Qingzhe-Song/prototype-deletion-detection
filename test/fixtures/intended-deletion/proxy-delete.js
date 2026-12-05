@@ -9,6 +9,7 @@ export function removeThroughProxy(object, path) {
 export function createFixture() {
   const prototype = { canPublish: true };
   const subject = Object.create(prototype);
+  subject.alias = prototype;
   return {
     prototype,
     apply: (path) => removeThroughProxy(subject, path),

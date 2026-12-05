@@ -8,6 +8,8 @@ export function removeArrayPath(object, path) {
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);
+  subject.alias = prototype;
+  subject.nested = { prototype, alias: prototype };
   return {
     prototype,
     apply: (path) => removeArrayPath(subject, path),

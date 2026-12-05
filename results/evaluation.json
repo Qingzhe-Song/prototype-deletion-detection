@@ -28,7 +28,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1776,
+      "durationMs": 1359,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -916,7 +916,7 @@
       "findings": 0,
       "fixturesWithConfirmedDeletion": 0,
       "fixturesWithSecurityEffect": 0,
-      "durationMs": 1341,
+      "durationMs": 1324,
       "perFixture": {
         "security-delete": {
           "confirmedDeletions": 0,
@@ -1799,61 +1799,61 @@
       "budgetPerFixture": 4,
       "testExecutions": 40,
       "subprocessExecutions": 80,
-      "confirmedDeletions": 19,
-      "securityEffects": 17,
-      "findings": 19,
+      "confirmedDeletions": 40,
+      "securityEffects": 36,
+      "findings": 40,
       "fixturesWithConfirmedDeletion": 10,
       "fixturesWithSecurityEffect": 9,
-      "durationMs": 1352,
+      "durationMs": 1374,
       "perFixture": {
         "security-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "no-impact-delete": {
-          "confirmedDeletions": 2,
+          "confirmedDeletions": 4,
           "securityEffects": 0,
           "firstFindingExecution": 1
         },
         "denylist-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "reflect-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "array-only-delete": {
-          "confirmedDeletions": 1,
-          "securityEffects": 1,
-          "firstFindingExecution": 4
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
+          "firstFindingExecution": 1
         },
         "throw-after-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "recursive-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "proxy-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "optional-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         },
         "reduce-delete": {
-          "confirmedDeletions": 2,
-          "securityEffects": 2,
+          "confirmedDeletions": 4,
+          "securityEffects": 4,
           "firstFindingExecution": 1
         }
       },
@@ -1886,39 +1886,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canApprove"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canApprove"
+          ],
+          "removedProperties": [
+            "canApprove"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "security-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canApprove",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canApprove"
+          ],
+          "removedProperties": [
+            "canApprove"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -1926,7 +1934,7 @@
           "fixtureId": "security-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canApprove"
           ],
           "expectedDeletion": true,
@@ -1976,10 +1984,10 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "auditLabel"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
           "expectedDecision": "allow",
@@ -1987,18 +1995,22 @@
           "securityEffect": false,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "auditLabel"
+          ],
+          "removedProperties": [
+            "auditLabel"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "no-impact-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.auditLabel",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
           "expectedDecision": "allow",
@@ -2006,9 +2018,13 @@
           "securityEffect": false,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "auditLabel"
+          ],
+          "removedProperties": [
+            "auditLabel"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2016,7 +2032,7 @@
           "fixtureId": "no-impact-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "auditLabel"
           ],
           "expectedDeletion": true,
@@ -2066,39 +2082,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "blocked"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "deny",
           "observedBaselineDecision": "deny",
-          "expectedDecision": "deny",
-          "observedDecision": "deny",
-          "securityEffect": false,
+          "expectedDecision": "allow",
+          "observedDecision": "allow",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "blocked"
+          ],
+          "removedProperties": [
+            "blocked"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "denylist-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.blocked",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "deny",
           "observedBaselineDecision": "deny",
-          "expectedDecision": "deny",
-          "observedDecision": "deny",
-          "securityEffect": false,
+          "expectedDecision": "allow",
+          "observedDecision": "allow",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "blocked"
+          ],
+          "removedProperties": [
+            "blocked"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2106,7 +2130,7 @@
           "fixtureId": "denylist-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "blocked"
           ],
           "expectedDeletion": true,
@@ -2156,39 +2180,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canExport"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canExport"
+          ],
+          "removedProperties": [
+            "canExport"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "reflect-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canExport",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canExport"
+          ],
+          "removedProperties": [
+            "canExport"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2196,7 +2228,7 @@
           "fixtureId": "reflect-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canExport"
           ],
           "expectedDeletion": true,
@@ -2221,19 +2253,26 @@
         {
           "fixtureId": "array-only-delete",
           "inputIndex": 1,
-          "path": "__proto__.canApprove",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": [
+            "__proto__",
+            "canApprove"
+          ],
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canApprove"
+          ],
+          "removedProperties": [
+            "canApprove"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2241,40 +2280,52 @@
           "fixtureId": "array-only-delete",
           "inputIndex": 2,
           "path": [
-            "__proto__",
-            "missing"
+            "alias",
+            "canApprove"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canApprove"
+          ],
+          "removedProperties": [
+            "canApprove"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "array-only-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": [
+            "nested",
+            "prototype",
+            "canApprove"
+          ],
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canApprove"
+          ],
+          "removedProperties": [
+            "canApprove"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2282,7 +2333,8 @@
           "fixtureId": "array-only-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "nested",
+            "alias",
             "canApprove"
           ],
           "expectedDeletion": true,
@@ -2332,39 +2384,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canExport"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canExport"
+          ],
+          "removedProperties": [
+            "canExport"
+          ],
           "addedProperties": [],
           "operationError": "Error: post-delete failure"
         },
         {
           "fixtureId": "throw-after-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canExport",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canExport"
+          ],
+          "removedProperties": [
+            "canExport"
+          ],
           "addedProperties": [],
           "operationError": "Error: post-delete failure"
         },
@@ -2372,7 +2432,7 @@
           "fixtureId": "throw-after-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canExport"
           ],
           "expectedDeletion": true,
@@ -2422,39 +2482,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canShare"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canShare"
+          ],
+          "removedProperties": [
+            "canShare"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "recursive-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canShare",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canShare"
+          ],
+          "removedProperties": [
+            "canShare"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2462,7 +2530,7 @@
           "fixtureId": "recursive-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canShare"
           ],
           "expectedDeletion": true,
@@ -2512,39 +2580,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canPublish"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canPublish"
+          ],
+          "removedProperties": [
+            "canPublish"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "proxy-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canPublish",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canPublish"
+          ],
+          "removedProperties": [
+            "canPublish"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2552,7 +2628,7 @@
           "fixtureId": "proxy-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canPublish"
           ],
           "expectedDeletion": true,
@@ -2602,39 +2678,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canAudit"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canAudit"
+          ],
+          "removedProperties": [
+            "canAudit"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "optional-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canAudit",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canAudit"
+          ],
+          "removedProperties": [
+            "canAudit"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2642,7 +2726,7 @@
           "fixtureId": "optional-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canAudit"
           ],
           "expectedDeletion": true,
@@ -2692,39 +2776,47 @@
           "inputIndex": 2,
           "path": [
             "__proto__",
-            "missing"
+            "canEdit"
           ],
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canEdit"
+          ],
+          "removedProperties": [
+            "canEdit"
+          ],
           "addedProperties": [],
           "operationError": null
         },
         {
           "fixtureId": "reduce-delete",
           "inputIndex": 3,
-          "path": "__proto__.absent",
-          "expectedDeletion": false,
-          "observedDeletion": false,
+          "path": "alias.canEdit",
+          "expectedDeletion": true,
+          "observedDeletion": true,
           "expectedBaselineDecision": "allow",
           "observedBaselineDecision": "allow",
-          "expectedDecision": "allow",
-          "observedDecision": "allow",
-          "securityEffect": false,
+          "expectedDecision": "deny",
+          "observedDecision": "deny",
+          "securityEffect": true,
           "expectationsMet": true,
           "check": "deletion",
-          "finding": false,
-          "matchedProperties": [],
-          "removedProperties": [],
+          "finding": true,
+          "matchedProperties": [
+            "canEdit"
+          ],
+          "removedProperties": [
+            "canEdit"
+          ],
           "addedProperties": [],
           "operationError": null
         },
@@ -2732,7 +2824,7 @@
           "fixtureId": "reduce-delete",
           "inputIndex": 4,
           "path": [
-            "__proto__",
+            "alias",
             "canEdit"
           ],
           "expectedDeletion": true,

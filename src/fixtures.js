@@ -84,6 +84,26 @@ export const fixtures = {
   },
 };
 
+export function focusedDeletionPaths(fixtureId) {
+  const fixture = fixtures[fixtureId];
+  if (!fixture) throw new Error(`Unknown controlled fixture: ${fixtureId}`);
+  const { target } = fixture;
+  if (fixtureId === "array-only-delete") {
+    return [
+      ["__proto__", target],
+      ["alias", target],
+      ["nested", "prototype", target],
+      ["nested", "alias", target],
+    ];
+  }
+  return [
+    `__proto__.${target}`,
+    ["__proto__", target],
+    `alias.${target}`,
+    ["alias", target],
+  ];
+}
+
 export const falsePositiveFixtures = {
   "safe-delete": {
     module: "../test/fixtures/false-positive/safe-delete.js",

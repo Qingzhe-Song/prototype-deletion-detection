@@ -9,6 +9,7 @@ export function removeReducedPath(object, path) {
 export function createFixture() {
   const prototype = { canEdit: true };
   const subject = Object.create(prototype);
+  subject.alias = prototype;
   return {
     prototype,
     apply: (path) => removeReducedPath(subject, path),
