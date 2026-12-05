@@ -23,7 +23,7 @@ test("controlled discovery does not run without an operation candidate", () => {
   };
   const missing = evaluateDiscoveredControlled(
     { candidates: [] },
-    "reflect-delete",
+    "security-delete",
     runner,
   );
   assert.equal(missing.status, "no-operation-candidate");
@@ -37,10 +37,12 @@ test("controlled CodeQL candidates reach runtime deletion checks", () => {
     candidates: [
       { functionName: "removePath", file: "security-delete.js", line: 5 },
       { functionName: "removePath", file: "no-impact-delete.js", line: 5 },
+      { functionName: "removePath", file: "reflect-delete.js", line: 5 },
     ],
   };
   const positive = evaluateDiscoveredControlled(analysis, "security-delete");
   const second = evaluateDiscoveredControlled(analysis, "no-impact-delete");
+  const reflected = evaluateDiscoveredControlled(analysis, "reflect-delete");
   assert.equal(positive.status, "completed");
   assert.equal(positive.detector.observedDeletion, true);
   assert.equal(positive.detector.securityEffect, true);
@@ -48,6 +50,8 @@ test("controlled CodeQL candidates reach runtime deletion checks", () => {
   assert.equal(second.status, "completed");
   assert.equal(second.detector.observedDeletion, true);
   assert.equal(second.detector.securityEffect, false);
+  assert.equal(reflected.status, "completed");
+  assert.deepEqual(reflected.detector.removedProperties, ["canExport"]);
 });
 
 test("does not run the detector without a supported CodeQL candidate", () => {

@@ -376,6 +376,11 @@
       },
       {
         "functionName": "removePath",
+        "file": "reflect-delete.js",
+        "line": 5
+      },
+      {
+        "functionName": "removePath",
         "file": "security-delete.js",
         "line": 5
       },
@@ -508,9 +513,36 @@
       "expectedDeletion": true,
       "expectedBaselineDecision": "allow",
       "expectedDecision": "deny",
-      "fileCandidates": [],
-      "status": "no-operation-candidate",
-      "detectorExecuted": false
+      "fileCandidates": [
+        {
+          "functionName": "removePath",
+          "file": "reflect-delete.js",
+          "line": 5
+        }
+      ],
+      "status": "completed",
+      "detectorExecuted": true,
+      "selectedCandidate": {
+        "functionName": "removePath",
+        "file": "reflect-delete.js",
+        "line": 5
+      },
+      "detector": {
+        "path": "__proto__.canExport",
+        "finding": true,
+        "removedProperties": [
+          "canExport"
+        ],
+        "expectedDeletion": true,
+        "observedDeletion": true,
+        "expectedBaselineDecision": "allow",
+        "observedBaselineDecision": "allow",
+        "expectedDecision": "deny",
+        "observedDecision": "deny",
+        "securityEffect": true,
+        "expectationsMet": true,
+        "operationError": null
+      }
     },
     {
       "fixtureId": "array-only-delete",
