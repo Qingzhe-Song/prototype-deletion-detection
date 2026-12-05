@@ -1,6 +1,6 @@
 # Findings
 
-Measured on **2026-12-04** with Node.js **v24.12.0**, CodeQL CLI **2.9.2**, and Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40`. [README.md](README.md) has setup commands. The generated case-level results are in [results/](results/).
+Measured with Node.js **v24.12.0**, CodeQL CLI **2.9.2**, and Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40`. [README.md](README.md) has setup commands. The generated case-level results are in [results/](results/).
 
 ## What is counted
 
