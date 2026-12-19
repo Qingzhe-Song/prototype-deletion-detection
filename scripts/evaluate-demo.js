@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { runDemoSequence } from "../src/consequence-demo/access-gate.js";
 
 const results = runDemoSequence();
+// Record the demo’s observed states in the same format as other evaluations.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/consequence-demo.json",

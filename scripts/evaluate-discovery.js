@@ -11,6 +11,7 @@ import {
 import { fixtures } from "../src/fixtures/catalog.js";
 import { packageFixtures } from "../src/fixtures/lodash-catalog.js";
 
+// Analyze each installed package alias once, even when multiple cases use it.
 const analyses = Object.fromEntries(
   [
     ...new Set(
@@ -23,12 +24,14 @@ const analyses = Object.fromEntries(
     findLodashCandidates({ packageAlias }),
   ]),
 );
+// Pair each case with the analysis for its package version.
 const cases = GUIDED_FIXTURE_IDS.map((fixtureId) =>
   evaluateDiscoveredLodash(
     analyses[packageFixtures[fixtureId].packageAlias],
     fixtureId,
   ),
 );
+// Analyze the synthetic fixtures as a separate set.
 const controlledAnalysis = findControlledCandidates();
 const controlledCases = Object.keys(fixtures).map((fixtureId) =>
   evaluateDiscoveredControlled(controlledAnalysis, fixtureId),
@@ -41,6 +44,7 @@ const results = {
   controlledAnalysis,
   controlledCases,
 };
+// Save the candidate lists and case outcomes together for later review.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/discovery.json",

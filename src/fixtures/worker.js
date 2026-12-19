@@ -6,6 +6,7 @@ import {
 import { packageFixtures } from "./lodash-catalog.js";
 
 const [fixtureId, pathJson, applyFlag] = process.argv.slice(2);
+// Resolve the fixture from the same catalogs used by the parent process.
 const specification =
   fixtures[fixtureId] ??
   falsePositiveFixtures[fixtureId] ??
@@ -17,6 +18,7 @@ if (!specification) {
 } else {
   const fixtureModule = await import(specification.module);
   const fixture = fixtureModule.createFixture(fixtureId);
+  // Snapshot own names, including non-enumerable properties.
   const before = Object.getOwnPropertyNames(fixture.prototype);
   let operationError = null;
   if (applyFlag === "apply") {
@@ -26,7 +28,9 @@ if (!specification) {
       operationError = `${error.name}: ${error.message}`;
     }
   }
+  // Collect the second snapshot even when the operation throws.
   const after = Object.getOwnPropertyNames(fixture.prototype);
+  // Record policy errors as observations so the worker can still return the snapshots.
   let decision;
   try {
     decision = fixture.decision();

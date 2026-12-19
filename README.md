@@ -4,7 +4,7 @@
 
 This project asks whether a runtime detector can confirm **prototype property deletion** in ten controlled JavaScript functions with distinct deletion patterns and selected vulnerable Lodash paths, and how a CodeQL-guided workflow compares with Silent Spring's assignment query on the same cases. Five separate controlled functions test for false-positive deletion reports. Matched control and treated runs also record whether deletion changes a security-relevant decision. The supporting experiment compares injection-oriented inputs with an addition check (A), injection-oriented inputs with a deletion check (B), and four deletion-triggering paths per function with a deletion check (C).
 
-The detector records the monitored prototype's own property names before and after a workload. It reports a lasting removal when a previously present name is absent afterward. The application benchmarks exercise ordinary routes or pages in Hackathon Starter, Hexo, and Rocket.Chat. Matched runs preserve or deliberately remove markers from test-owned prototypes. Both the direct and CodeQL-guided runs confirmed **60/60 seeded deletions**.
+The detector records the monitored prototype's own property names before and after a workload. It reports a lasting removal when a previously present name is absent afterward. The application benchmarks exercise ordinary routes or pages in Hackathon Starter, Hexo, and Rocket.Chat. Matched runs preserve or deliberately remove markers from test-owned prototypes. A test policy shows the effect on route status or generated page content. Both the direct and CodeQL-guided runs confirmed **60/60 seeded deletions** and **12/12 changed outputs**.
 
 A local consequence demo shows why a removal can matter: vulnerable Lodash removes an inherited block flag, changing the app's actual `/restricted` page from **HTTP 403** to **HTTP 200**. The server uses a test-owned prototype.
 
@@ -51,7 +51,7 @@ After completing the [CodeQL and Silent Spring setup](#codeql-and-silent-spring-
 node scripts/evaluate-real-apps.js --codeql-guided
 ```
 
-Each application has four routes or pages and five checkpoints per route or page. The direct run measures the test-owned deletions at those checkpoints. The guided run first scans copies of the pinned source trees with CodeQL, matches reports to the seeded statements, and executes those statements at the associated checkpoints. The two commands write [real-apps.json](results/real-apps.json) and [real-apps-codeql.json](results/real-apps-codeql.json), respectively. [Application findings](findings.md#runtime-evaluation-on-three-silent-spring-applications)
+Each application has four routes or pages and five checkpoints per route or page. The direct run measures the test-owned deletions at those checkpoints and a test policy that reads the first property for each route or page. When the property is present, the HTTP routes return 403 with an access denied message and Hexo writes an access denied page. After deletion, the HTTP routes return 200 with their normal responses and Hexo writes the normal page. The guided run first scans copies of the pinned source trees with CodeQL, matches reports to the seeded statements, and executes those statements at the associated checkpoints. The two commands write [real-apps.json](results/real-apps.json) and [real-apps-codeql.json](results/real-apps-codeql.json), respectively. [Application findings](findings.md#runtime-evaluation-on-three-silent-spring-applications)
 
 ### Consequence demo
 

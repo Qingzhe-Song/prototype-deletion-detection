@@ -6,6 +6,7 @@ const results = evaluateLodashCases(
   LODASH_CONTROL_IDS,
   "npm run evaluate:lodash-controls",
 );
+// Write the control results to their own report for side-by-side comparison.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/lodash-controls.json",

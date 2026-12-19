@@ -4,6 +4,7 @@ import { packageFixtures } from "../lodash-catalog.js";
 const require = createRequire(import.meta.url);
 
 export function createFixture(fixtureId) {
+  // Select the fixture’s pinned dependency within the isolated worker.
   const specification = packageFixtures[fixtureId];
   if (!specification) throw new Error(`Unknown Lodash fixture: ${fixtureId}`);
   const lodash = require(specification.packageAlias);
@@ -21,6 +22,7 @@ export function createFixture(fixtureId) {
       decision: () => (subject[specification.target] ? "allow" : "deny"),
     };
   }
+  // Give each ordinary fixture a fresh object and a test-owned prototype.
   const prototype = { canApprove: true };
   const subject = Object.assign(Object.create(prototype), { local: true });
   return {

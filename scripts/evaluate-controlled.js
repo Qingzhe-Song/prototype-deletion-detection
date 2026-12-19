@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { evaluateControlledDeletions } from "../src/evaluation/controlled.js";
 
 const results = evaluateControlledDeletions();
+// Persist case evidence before signaling any failed expectations.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/controlled-deletions.json",

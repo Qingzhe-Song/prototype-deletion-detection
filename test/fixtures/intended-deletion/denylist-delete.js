@@ -5,7 +5,7 @@ export function removeExistingPath(object, path) {
   if (!Object.hasOwn(current, segments.at(-1))) return false;
   return delete current[segments.at(-1)];
 }
-
+// Start with a blocked decision in the control process.
 export function createFixture() {
   const prototype = { blocked: true };
   const subject = Object.create(prototype);

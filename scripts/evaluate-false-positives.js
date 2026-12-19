@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { evaluateFalsePositives } from "../src/evaluation/false-positives.js";
 
 const results = evaluateFalsePositives();
+// Keep the report available even when a control produces a finding.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/false-positives.json",

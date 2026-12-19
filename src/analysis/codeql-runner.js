@@ -17,6 +17,7 @@ const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
 function execute(binary, args, timeout = 120_000) {
+  // Capture bounded CLI output so failures can include the command’s diagnostic.
   const result = spawnSync(binary, args, {
     cwd: root,
     encoding: "utf8",
@@ -35,10 +36,12 @@ function execute(binary, args, timeout = 120_000) {
 export function parseCandidateSarif(sarif) {
   if (!Array.isArray(sarif?.runs))
     throw new Error("CodeQL returned invalid SARIF: missing runs");
+  // Collect all runs while treating a run with no results as empty.
   return sarif.runs.flatMap((run) =>
     (run.results ?? []).map((result) => {
       const match = /function '([^']+)'/.exec(result.message?.text ?? "");
       const location = result.locations?.[0]?.physicalLocation;
+      // Reject results that cannot be matched to a source location.
       if (
         !match ||
         !location?.artifactLocation?.uri ||
@@ -68,10 +71,12 @@ export function analyzeDeletionSource(source, workDir) {
       "CodeQL CLI or JavaScript libraries are missing; see README setup",
     );
   }
+  // Keep the database and SARIF alongside the staged source.
   mkdirSync(workDir, { recursive: true });
   const database = path.join(workDir, "database");
   const output = path.join(workDir, "candidates.sarif");
   const query = path.join(root, "codeql/DeletionCandidate.ql");
+  // Create a fresh database for this source tree.
   execute(
     codeqlBin,
     [
@@ -86,6 +91,7 @@ export function analyzeDeletionSource(source, workDir) {
     ],
     300_000,
   );
+  // Write analysis output to a file for structured parsing.
   execute(
     codeqlBin,
     [
@@ -109,12 +115,14 @@ export function analyzeDeletionSource(source, workDir) {
 }
 
 export function findLodashCandidates(options = {}) {
+  // Only accept aliases registered in the pinned package catalog.
   const packageAlias = options.packageAlias ?? "lodash-41721";
   const knownFixture = Object.values(packageFixtures).find(
     (fixture) => fixture.packageAlias === packageAlias,
   );
   if (!knownFixture)
     throw new Error(`Unsupported Lodash package alias: ${packageAlias}`);
+  // Explicit options take precedence over the environment and local defaults.
   const codeqlBin =
     options.codeqlBin ??
     process.env.CODEQL_BIN ??
@@ -132,6 +140,7 @@ export function findLodashCandidates(options = {}) {
       `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
     );
 
+  // Verify the installed version before reporting results against it.
   const version = require(`${packageAlias}/package.json`).version;
   if (version !== knownFixture.packageVersion)
     throw new Error(
@@ -144,6 +153,7 @@ export function findLodashCandidates(options = {}) {
   const query = path.join(root, "codeql/DeletionCandidate.ql");
   mkdirSync(source, { recursive: true });
   copyFileSync(packageSource, path.join(source, "lodash.js"));
+  // Fingerprint the original source bytes for reproducibility.
   const sourceSha256 = createHash("sha256")
     .update(readFileSync(packageSource))
     .digest("hex");
@@ -198,8 +208,10 @@ export function findControlledCandidates(options = {}) {
     throw new Error(
       `CodeQL JavaScript libraries not found at ${searchPath}; see README setup`,
     );
+  // Rebuild the source set so removed fixtures cannot linger from an earlier run.
   rmSync(source, { recursive: true, force: true });
   mkdirSync(source, { recursive: true });
+  // Stage each case under its fixture ID for matching SARIF locations.
   for (const [fixtureId, fixture] of Object.entries(fixtures)) {
     copyFileSync(
       fileURLToPath(new URL(fixture.module, import.meta.url)),
@@ -233,6 +245,7 @@ export function findControlledCandidates(options = {}) {
   return {
     codeqlVersion,
     query: "codeql/DeletionCandidate.ql",
+    // Record the exact source inputs that produced the reported locations.
     sourceSha256: Object.fromEntries(
       Object.keys(fixtures).map((fixtureId) => [
         fixtureId,

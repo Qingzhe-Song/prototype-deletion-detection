@@ -4,7 +4,7 @@ export function removePath(object, path) {
   for (const segment of segments.slice(0, -1)) current = current[segment];
   return Reflect.deleteProperty(current, segments.at(-1));
 }
-
+// Use the same baseline export decision for both sides of the matched run.
 export function createFixture() {
   const prototype = { canExport: true };
   const subject = Object.create(prototype);

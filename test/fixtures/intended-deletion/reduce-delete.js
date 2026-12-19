@@ -5,7 +5,7 @@ export function removeReducedPath(object, path) {
     .reduce((value, segment) => value[segment], object);
   return delete current[segments.at(-1)];
 }
-
+// Measure the fresh prototype and report the subject’s editing decision.
 export function createFixture() {
   const prototype = { canEdit: true };
   const subject = Object.create(prototype);

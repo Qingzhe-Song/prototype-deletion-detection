@@ -9,6 +9,7 @@ test("all ten controlled deletion functions remove the monitored prototype prope
   assert.equal(results.summary.testsRun, 10);
   assert.equal(results.summary.detectedDeletions, 10);
   assert.equal(results.summary.expectationsMet, true);
+  // Check the recorded cases as well as the aggregate totals.
   assert.ok(results.cases.every((item) => item.observedDeletion));
   assert.ok(results.cases.every((item) => item.removedProperties.length > 0));
 });

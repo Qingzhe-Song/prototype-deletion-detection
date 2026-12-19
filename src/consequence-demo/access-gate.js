@@ -6,12 +6,14 @@ const lodash = require("lodash-41721");
 const ATTACK_PATH = "__proto__.blocked";
 
 export function createAccessGate() {
+  // Each gate owns its prototype so demo instances have independent state.
   const prototype = { blocked: true };
   const request = Object.create(prototype);
   let lastDeletion = null;
 
   function state() {
     const blockedPresent = Object.hasOwn(prototype, "blocked");
+    // Record the policy decision alongside the presence of the test flag.
     const access = request.blocked ? "deny" : "allow";
     return {
       lodashVersion: lodash.VERSION,
@@ -27,6 +29,7 @@ export function createAccessGate() {
     const before = Object.getOwnPropertyNames(prototype);
     const operationResult = lodash.unset(request, ATTACK_PATH);
     const after = Object.getOwnPropertyNames(prototype);
+    // Derive the finding from the snapshot comparison.
     const changes = comparePrototype(before, after);
     lastDeletion = {
       finding: changes.removed.includes("blocked"),
@@ -37,6 +40,7 @@ export function createAccessGate() {
   }
 
   function reset() {
+    // Restore the initial state for another visit to the demo page.
     prototype.blocked = true;
     lastDeletion = null;
     return state();
@@ -46,6 +50,7 @@ export function createAccessGate() {
 }
 
 export function runDemoSequence() {
+  // The command-line report records the same three states exposed by the demo.
   const gate = createAccessGate();
   const before = gate.state();
   const afterDeletion = gate.deleteBlock();

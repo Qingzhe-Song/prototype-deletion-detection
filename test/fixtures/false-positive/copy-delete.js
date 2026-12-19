@@ -5,7 +5,7 @@ export function removeFromCopy(object, path) {
   const copy = { ...current };
   return delete copy[segments.at(-1)];
 }
-
+// Observe the original prototype after the operation works on a copy.
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);

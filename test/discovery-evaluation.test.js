@@ -20,6 +20,7 @@ test("four guided Lodash cases all have expected prototype deletion", () => {
 
 test("controlled discovery does not run without an operation candidate", () => {
   let calls = 0;
+  // Count runner calls to verify the static check can skip execution.
   const runner = () => {
     calls += 1;
   };
@@ -35,6 +36,7 @@ test("controlled discovery does not run without an operation candidate", () => {
 });
 
 test("controlled CodeQL candidates reach runtime deletion checks", () => {
+  // Represent the selected locations using an in-memory candidate list.
   const analysis = {
     candidates: ["security-delete", "no-impact-delete", "reflect-delete"].map(
       (fixtureId) => {
@@ -62,6 +64,7 @@ test("controlled CodeQL candidates reach runtime deletion checks", () => {
 });
 
 test("does not run the detector without a supported CodeQL candidate", () => {
+  // Track calls independently of the reported execution flag.
   let calls = 0;
   const result = evaluateDiscoveredLodash(
     { packageVersion: "4.17.21", candidates: [unrelated] },
@@ -89,6 +92,7 @@ test("feeds a CodeQL baseUnset candidate to the real Lodash adapter", () => {
   assert.equal(result.detector.observedBaselineDecision, "allow");
   assert.equal(result.detector.observedDecision, "deny");
   assert.equal(result.detector.securityEffect, true);
+  // Keep unrelated static findings available for review.
   assert.equal(result.unsupportedCandidates.length, 1);
 });
 

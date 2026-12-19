@@ -6,6 +6,7 @@ const results = evaluateLodashCases(
   VULNERABLE_LODASH_IDS,
   "npm run evaluate:lodash",
 );
+// Write the per-case results before checking the overall expectation status.
 await mkdir("results", { recursive: true });
 await writeFile("results/lodash.json", `${JSON.stringify(results, null, 2)}\n`);
 process.stdout.write(

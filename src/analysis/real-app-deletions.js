@@ -13,6 +13,7 @@ const operations = [
 const fixtureFile = "benchmark/seeded-deletions.js";
 
 export function guideRealAppDeletions(checkout, revision, layout, workDir) {
+  // Stage the pinned revision and synthetic benchmark code in the scratch directory.
   const source = join(workDir, "source");
   const archive = join(workDir, "source.tar");
   mkdirSync(source, { recursive: true });
@@ -23,11 +24,13 @@ export function guideRealAppDeletions(checkout, revision, layout, workDir) {
   mkdirSync(join(source, "benchmark"));
 
   const lines = ['"use strict";', ""];
+  // Use the same subject and checkpoint ordering as the runtime probe.
   const sites = layout.flatMap((subject) =>
     operations.map((operation, index) => ({ subject, index, operation })),
   );
   const expected = sites.map(({ subject, index, operation }, site) => {
     const functionName = `deleteMarker${site + 1}`;
+    // The generated operation is one line below the function declaration.
     const line = lines.length + 2;
     lines.push(
       `function ${functionName}(prototype, property) {`,
@@ -37,6 +40,7 @@ export function guideRealAppDeletions(checkout, revision, layout, workDir) {
     );
     return { subject, index, functionName, line };
   });
+  // Expose the generated fixture functions for the runtime probe.
   lines.push(
     `module.exports = { ${expected.map(({ functionName }) => functionName).join(", ")} };`,
     "",
@@ -45,6 +49,7 @@ export function guideRealAppDeletions(checkout, revision, layout, workDir) {
   writeFileSync(modulePath, lines.join("\n"));
 
   const { codeqlVersion, sarif } = analyzeDeletionSource(source, workDir);
+  // Keep generated fixture findings separate from reports in application source.
   const results = sarif.runs.flatMap((run) => run.results ?? []);
   const selected = results.filter((result) => {
     const uri = result.locations?.[0]?.physicalLocation?.artifactLocation?.uri;
@@ -54,6 +59,7 @@ export function guideRealAppDeletions(checkout, revision, layout, workDir) {
   const matching = new Map(
     candidates.map((candidate) => [candidate.functionName, candidate.line]),
   );
+  // Require the function and operation line to agree before marking a fixture as flagged.
   const locations = expected.map(({ subject, index, functionName, line }) => ({
     subject,
     checkpointIndex: index,

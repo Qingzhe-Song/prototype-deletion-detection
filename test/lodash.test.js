@@ -13,6 +13,7 @@ test("Lodash versions reproduce the original deletion, bypass, and patched contr
   assert.equal(Object.keys(packageFixtures).length, 10);
   assert.equal(VULNERABLE_LODASH_IDS.length, 4);
   assert.equal(LODASH_CONTROL_IDS.length, 6);
+  // Check each run against its recorded catalog expectations.
   for (const [fixtureId, specification] of Object.entries(packageFixtures)) {
     const run = runFixture(fixtureId, specification.focusedPath);
     const detection = detectChange(run, "deletion");
@@ -35,6 +36,7 @@ test("Lodash local deletion does not remove a prototype property", () => {
   const run = runFixture("lodash-41721-string", "local");
   const detection = detectChange(run, "deletion");
   const impact = checkImpact(run, detection);
+  // The monitored prototype should retain its keys when the subject changes.
   assert.equal(detection.finding, false);
   assert.equal(impact.securityEffect, false);
   assert.equal(impact.expectationsMet, true);

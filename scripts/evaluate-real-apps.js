@@ -18,16 +18,19 @@ import { guideRealAppDeletions } from "../src/analysis/real-app-deletions.js";
 import { comparePrototype, detectChange } from "../src/detector/detection.js";
 
 const exec = promisify(execFile);
+// Use the workspace populated by the application setup script.
 const workspace = fileURLToPath(
   new URL("../.work/real-apps/", import.meta.url),
 );
 const probe = fileURLToPath(new URL("./real-app-probe.cjs", import.meta.url));
 const node14 = join(workspace, "node14/bin/node");
+// Reuse the MongoDB binaries shipped with the pinned Meteor toolchain.
 const mongoBin = join(
   workspace,
   "meteor273/packages/meteor-tool/2.7.3/mt-os.linux.x86_64/dev_bundle/mongodb/bin",
 );
 
+// Phase order assigns the same synthetic fixture types to both workloads.
 const httpPhases = [
   "before-request-dispatch",
   "after-request-dispatch",
@@ -42,12 +45,14 @@ const hexoPhases = [
   "after-page-render",
   "output-route-updated",
 ];
+// Keep the expected page text with each path for response validation.
 const hackathonPages = [
   ["/", "<h1>Hackathon Starter</h1>"],
   ["/login", "<h3>Sign in</h3>"],
   ["/signup", "<h3>Sign up</h3>"],
   ["/contact", "<h3>Contact Form</h3>"],
 ];
+// Pair public endpoints with the response field this workload verifies.
 const rocketEndpoints = [
   ["/api/info", "version"],
   ["/api/v1/settings.public", "settings"],
@@ -57,6 +62,7 @@ const rocketEndpoints = [
 const hexoPages = ["index.html", "about.html", "guide.html", "contact.html"];
 
 async function freePort() {
+  // Ask the OS for an available local port, then release it for the child process.
   const server = createServer().listen(0, "127.0.0.1");
   await once(server, "listening");
   const { port } = server.address();
@@ -67,12 +73,14 @@ async function freePort() {
 
 async function retryConnection(action, isRetryable, signal) {
   for (;;) {
+    // Share the caller’s startup deadline across every attempted connection.
     signal.throwIfAborted();
     try {
       return await action();
     } catch (error) {
       if (!isRetryable(error)) throw error;
     }
+    // Pause between probes while the service opens its listener.
     await delay(200, undefined, { signal });
   }
 }
@@ -82,6 +90,7 @@ function launch(command, args, options) {
     stdio: ["ignore", "pipe", "pipe"],
     ...options,
   });
+  // Read both streams while the process runs to capture diagnostics.
   let stdout = "";
   let stderr = "";
   child.stdout.on("data", (chunk) => {
@@ -90,6 +99,7 @@ function launch(command, args, options) {
   child.stderr.on("data", (chunk) => {
     stderr += chunk;
   });
+  // The close event follows the end of the child’s output streams.
   const done = once(child, "close").then(([code]) => ({
     code,
     stdout,
@@ -98,12 +108,14 @@ function launch(command, args, options) {
   return { child, done };
 }
 
+// Keep the tail of each stream for diagnosing early shutdown.
 function prematureExit(result) {
   throw new Error(
     `Unexpected process exit (${result.code})\n${result.stdout.slice(-6000)}\n${result.stderr.slice(-6000)}`,
   );
 }
 
+// Compare each monitored built-in against its own startup snapshot.
 function removedProperties(before, after) {
   return Object.fromEntries(
     Object.keys(before).map((name) => [
@@ -115,6 +127,7 @@ function removedProperties(before, after) {
 
 function readMeasurement(result) {
   if (result.code !== 0) prematureExit(result);
+  // Find the probe’s structured report among application diagnostics.
   const match = result.stderr.match(/^PROTOTYPE_RESULT (.+)$/m);
   assert.ok(match, "Process did not return prototype snapshots");
   const { node, before, afterWorkload, checkpoints } = JSON.parse(match[1]);
@@ -127,7 +140,38 @@ function readMeasurement(result) {
 
 function compareRuns(project, baseline, seeded, guidance) {
   assert.equal(baseline.node, seeded.node);
-  assert.deepEqual(baseline.evidence, seeded.evidence);
+  // Compare the same route or generated page in both runs.
+  const expectedSubjects =
+    project === "hexo"
+      ? hexoPages
+      : project === "hackathon-starter"
+        ? hackathonPages.map(([path]) => path)
+        : rocketEndpoints.map(([path]) => path);
+  const behaviorChecks = expectedSubjects.map((subject, index) => {
+    const control =
+      project === "hexo"
+        ? baseline.evidence.generated[index]
+        : baseline.evidence[index];
+    const test =
+      project === "hexo"
+        ? seeded.evidence.generated[index]
+        : seeded.evidence[index];
+    assert.equal(
+      control.path,
+      project === "hexo" ? `public/${subject}` : subject,
+    );
+    assert.equal(test.path, control.path);
+    // Compare generated page bodies for Hexo and HTTP statuses for server workloads.
+    if (project === "hexo") {
+      assert.equal(control.output, "<p>Access denied by test policy.</p>");
+      assert.equal(test.output, `<p>Benchmark page ${subject}.</p>`);
+    } else {
+      assert.equal(control.status, 403);
+      assert.equal(test.status, 200);
+    }
+    return { subject, baseline: control, seeded: test, changed: true };
+  });
+  // Each project has four subjects with five checkpoints apiece.
   assert.equal(baseline.checkpoints.length, 20);
   assert.equal(seeded.checkpoints.length, baseline.checkpoints.length);
   const deletionCases = seeded.checkpoints.map((test, index) => {
@@ -135,14 +179,17 @@ function compareRuns(project, baseline, seeded, guidance) {
     const { subject, phase, style, property } = test;
     const location = guidance?.locations[index];
     const fixtureId = `${project}:${subject}:${phase}`;
+    // Verify checkpoint identities before comparing their snapshots.
     assert.deepEqual(
       [subject, phase, style, property],
       [control.subject, control.phase, control.style, control.property],
     );
+    // The baseline checkpoint must retain its marker and record no operation.
     assert.ok(
       !control.remainsAbsent && !control.operationExecuted,
       `${fixtureId} changed during baseline`,
     );
+    // For guided runs, check execution against both the static flag and checkpoint reachability.
     if (location) {
       assert.equal(location.subject, subject);
       assert.equal(
@@ -160,6 +207,7 @@ function compareRuns(project, baseline, seeded, guidance) {
         `${fixtureId} did not produce the expected ground truth`,
       );
     }
+    // Only count detector findings for checkpoints that ran their synthetic operation.
     const reportedRemovals = test.operationExecuted
       ? detectChange({ fixtureId, control, test }, "deletion").properties
       : [];
@@ -188,6 +236,7 @@ function compareRuns(project, baseline, seeded, guidance) {
     };
   });
   const detected = deletionCases.filter((test) => test.detected).length;
+  // Include CodeQL coverage metrics when this run has guidance.
   const discovery = guidance && {
     codeqlVersion: guidance.codeqlVersion,
     otherSourceCandidates: guidance.appCandidateCount,
@@ -204,12 +253,15 @@ function compareRuns(project, baseline, seeded, guidance) {
   return {
     node: seeded.node,
     evidence: seeded.evidence,
+    behaviorChecks,
     workloadRemovals: baseline.workloadRemovals,
+    // These workload-wide snapshots track built-ins alongside the synthetic cases.
     seededRunBuiltinRemovals: seeded.workloadRemovals,
     summary: {
       tested: deletionCases.length,
       detected,
       missed: deletionCases.length - detected,
+      changedBehavior: behaviorChecks.length,
     },
     ...(discovery && { discovery }),
     deletionCases,
@@ -231,6 +283,7 @@ function probeEnvironment(kind, subjects, phases, seedDeletions, guidance) {
 async function setupMongo(scratch, port) {
   const db = join(scratch, "db");
   await mkdir(db);
+  // Start a local replica set backed by this run’s scratch directory.
   const server = launch(join(mongoBin, "mongod"), [
     "--bind_ip",
     "127.0.0.1",
@@ -243,6 +296,7 @@ async function setupMongo(scratch, port) {
     "--logpath",
     join(scratch, "mongo.log"),
   ]);
+  // Apply a single deadline to MongoDB startup and election.
   const signal = AbortSignal.timeout(45_000);
   const mongo = (expression) =>
     exec(
@@ -266,12 +320,14 @@ async function setupMongo(scratch, port) {
           () => true,
           signal,
         );
+        // Initialize the set after the server starts accepting connections.
         await mongo(
           `quit(rs.initiate({_id: "benchmark", members: [{_id: 0, host: "127.0.0.1:${port}"}]}).ok === 1 ? 0 : 1)`,
         );
         await retryConnection(
           () =>
             mongo(
+              // The applications need an elected primary before they connect.
               "quit(db.adminCommand({hello: 1}).isWritablePrimary ? 0 : 1)",
             ),
           () => true,
@@ -284,6 +340,7 @@ async function setupMongo(scratch, port) {
   } catch (error) {
     server.child.kill();
     await server.done.catch(() => {});
+    // Include the final database log entries when startup fails.
     const log = await readFile(join(scratch, "mongo.log"), "utf8").catch(
       () => "",
     );
@@ -305,6 +362,7 @@ async function runHttpApp(
 ) {
   const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
+  // Preload the probe so it is in place before the application starts.
   const app = launch(node14, ["--require", probe, entry], {
     cwd,
     env: {
@@ -323,25 +381,29 @@ async function runHttpApp(
     killSignal: "SIGKILL",
   });
   const signal = AbortSignal.timeout(150_000);
+  // Retry connection refusals during startup.
   const request = async (path) => {
     const response = await retryConnection(
       () => fetch(`${url}${path}`, { signal }),
       (error) => error.cause?.code === "ECONNREFUSED",
       signal,
     );
-    assert.equal(response.status, 200, `GET ${path}`);
+    assert.equal(response.status, seedDeletions ? 200 : 403, `GET ${path}`);
     return response;
   };
   try {
+    // Fail promptly if the application exits before the requests complete.
     const evidence = await Promise.race([
       exercise(request),
       app.done.then(prematureExit),
     ]);
+    // Ask the running probe to emit its final snapshot and exit.
     assert.ok(
       app.child.kill("SIGUSR2"),
       "Could not request the final snapshot",
     );
     return { evidence, ...readMeasurement(await app.done) };
+    // Reap the child even when a request or result assertion fails.
   } finally {
     if (app.child.exitCode === null && app.child.signalCode === null) {
       app.child.kill("SIGKILL");
@@ -355,11 +417,13 @@ async function runHexo(source, scratch, _mongoPort, seedDeletions, guidance) {
   await mkdir(join(site, "node_modules"), { recursive: true });
   await mkdir(join(site, "source"));
   await mkdir(join(site, "scripts"));
+  // Use the pinned Hexo checkout to build a fresh site for each run.
   await symlink(source, join(site, "node_modules/hexo"), "dir");
   const pages = hexoPages.map((page) => [
     page,
     `<p>Benchmark page ${page}.</p>\n`,
   ]);
+  // Write the fixture pages, site configuration, and measurement hook.
   await Promise.all([
     writeFile(
       join(site, "package.json"),
@@ -382,6 +446,7 @@ async function runHexo(source, scratch, _mongoPort, seedDeletions, guidance) {
       ),
     ),
   ]);
+  // Run Hexo with the current Node.js and let the probe report on normal exit.
   const app = launch(
     process.execPath,
     ["--require", probe, join(source, "bin/hexo"), "generate"],
@@ -402,11 +467,15 @@ async function runHexo(source, scratch, _mongoPort, seedDeletions, guidance) {
     },
   );
   const result = readMeasurement(await app.done);
+  // Verify the published files that Hexo actually wrote.
   const generated = await Promise.all(
     pages.map(async ([page, template]) => {
       const path = `public/${page}`;
       const output = await readFile(join(site, path), "utf8");
-      assert.equal(output, template);
+      assert.equal(
+        output,
+        seedDeletions ? template : "<p>Access denied by test policy.</p>\n",
+      );
       return { path, output: output.trim() };
     }),
   );
@@ -416,6 +485,7 @@ async function runHexo(source, scratch, _mongoPort, seedDeletions, guidance) {
   };
 }
 
+// Each project defines its pinned revision, subjects, and workload assertions.
 const projects = [
   {
     id: "hackathon-starter",
@@ -435,17 +505,23 @@ const projects = [
         }),
         async (request) => {
           const evidence = [];
+          // Verify the selected pages one at a time for stable checkpoint ordering.
           for (const [path, text] of hackathonPages) {
             const response = await request(path);
-            assert.ok(
-              (await response.text()).includes(text),
-              `Expected response text on ${path}`,
-            );
+            const body = await response.text();
+            if (seedDeletions) {
+              assert.ok(
+                body.includes(text),
+                `Expected response text on ${path}`,
+              );
+            } else {
+              assert.equal(body, "Access denied by test policy.\n");
+            }
             evidence.push({
               method: "GET",
               path,
               status: response.status,
-              matchedHtml: text,
+              ...(seedDeletions && { matchedHtml: text }),
             });
           }
           return evidence;
@@ -478,23 +554,31 @@ const projects = [
         }),
         async (request) => {
           const evidence = [];
+          // Check the response shape for each configured API route.
           for (const [path, field] of rocketEndpoints) {
             const response = await request(path);
-            const data = await response.json();
-            assert.equal(data.success, true, path);
-            if (field === "version") {
-              assert.equal(data.version, "5.2");
+            if (seedDeletions) {
+              const data = await response.json();
+              assert.equal(data.success, true, path);
+              if (field === "version") {
+                assert.equal(data.version, "5.2");
+              } else {
+                assert.ok(
+                  Array.isArray(data[field]),
+                  `Expected an array in ${field} on ${path}`,
+                );
+              }
             } else {
-              assert.ok(
-                Array.isArray(data[field]),
-                `Expected an array in ${field} on ${path}`,
+              assert.equal(
+                await response.text(),
+                "Access denied by test policy.\n",
               );
             }
             evidence.push({
               method: "GET",
               path,
               status: response.status,
-              verifiedField: field,
+              ...(seedDeletions && { verifiedField: field }),
             });
           }
           return evidence;
@@ -503,6 +587,7 @@ const projects = [
   },
 ];
 
+// Keep generated sites, database files, and analysis artifacts in one temporary tree.
 const scratch = await mkdtemp(join(workspace, "runtime-"));
 const guided = process.argv.includes("--codeql-guided");
 let mongo;
@@ -516,6 +601,7 @@ try {
       cwd: source,
       encoding: "utf8",
     }).trim();
+    // Check the source revision before invoking a workload.
     assert.equal(revision, project.revision);
     const guidance = guided
       ? guideRealAppDeletions(
@@ -530,6 +616,7 @@ try {
         `${project.id}: CodeQL flagged ${guidance.locations.filter((location) => location.flagged).length}/${guidance.locations.length} seeded source locations`,
       );
     }
+    // Run the matched control and treatment as separate application processes.
     const baseline = await project.run(
       source,
       scratch,
@@ -550,6 +637,7 @@ try {
       `${project.id}: ${result.summary.detected}/${result.summary.tested} seeded deletions detected`,
     );
   }
+  // The selected mode determines which results file is written.
   await writeFile(
     new URL(
       guided ? "../results/real-apps-codeql.json" : "../results/real-apps.json",
@@ -558,6 +646,7 @@ try {
     `${JSON.stringify(guided ? { query: "codeql/DeletionCandidate.ql", cases } : { cases }, null, 2)}\n`,
   );
 } finally {
+  // Stop MongoDB before removing the directory that holds its data.
   if (mongo) {
     mongo.child.kill();
     await mongo.done;

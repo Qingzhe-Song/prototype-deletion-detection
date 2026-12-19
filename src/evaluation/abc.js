@@ -5,6 +5,7 @@ import { fixtures, focusedDeletionPaths } from "../fixtures/catalog.js";
 import { checkImpact } from "../detector/impact.js";
 
 export const BUDGET_PER_FIXTURE = 4;
+// A and B share inputs. B and C share the runtime check.
 export const CONFIGURATIONS = {
   A: {
     name: "Injection-oriented inputs, addition check (A)",
@@ -23,6 +24,7 @@ export const CONFIGURATIONS = {
   },
 };
 
+// Return the experiment’s fixed input sequence for one fixture.
 export function generateInputs(fixtureId, kind) {
   const fixture = fixtures[fixtureId];
   if (!fixture) throw new Error(`Unknown fixture: ${fixtureId}`);
@@ -43,6 +45,7 @@ export function generateInputs(fixtureId, kind) {
 export function evaluate() {
   const configurations = {};
   for (const [name, configuration] of Object.entries(CONFIGURATIONS)) {
+    // Time each configuration independently, including its fixture processes.
     const started = performance.now();
     const cases = [];
     for (const fixtureId of Object.keys(fixtures)) {
@@ -51,6 +54,7 @@ export function evaluate() {
         const run = runFixture(fixtureId, path);
         const detection = detectChange(run, configuration.check);
         const impact = checkImpact(run, detection);
+        // Record detector findings and expected outcomes for each individual execution.
         cases.push({
           fixtureId,
           inputIndex: index + 1,
@@ -72,6 +76,7 @@ export function evaluate() {
         });
       }
     }
+    // Keep the first finding position alongside aggregate counts for each fixture.
     const perFixture = Object.fromEntries(
       Object.keys(fixtures).map((fixtureId) => {
         const ownCases = cases.filter((item) => item.fixtureId === fixtureId);
@@ -88,6 +93,7 @@ export function evaluate() {
         ];
       }),
     );
+    // One input consumes one budget slot and starts two subprocesses.
     configurations[name] = {
       ...configuration,
       budgetPerFixture: BUDGET_PER_FIXTURE,
@@ -119,6 +125,7 @@ export function evaluate() {
       "One test execution is one path on one fixture, with one matched control process and one treated process.",
     randomSeed: null,
     ordering: "Fixed input order; no randomization.",
+    // Embed descriptions so the report can be read without loading the fixture catalog.
     fixtureDescriptions: Object.fromEntries(
       Object.entries(fixtures).map(([id, fixture]) => [
         id,

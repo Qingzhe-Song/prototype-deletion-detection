@@ -5,6 +5,7 @@ import { runFixture } from "../src/fixtures/runner.js";
 import { checkImpact } from "../src/detector/impact.js";
 
 function assess(fixtureId, path) {
+  // Use the detector’s real observation as input to the impact check.
   const run = runFixture(fixtureId, path);
   return checkImpact(run, detectChange(run, "deletion"));
 }
@@ -19,6 +20,7 @@ test("deletion changes the approval decision under matched conditions", () => {
 
 test("deletion without observed security effect remains distinct", () => {
   const impact = assess("no-impact-delete", "__proto__.auditLabel");
+  // The removal can be confirmed while the fixture’s policy decision stays the same.
   assert.equal(impact.observedDeletion, true);
   assert.equal(impact.securityEffect, false);
   assert.equal(impact.expectationsMet, true);

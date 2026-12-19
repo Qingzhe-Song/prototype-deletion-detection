@@ -5,7 +5,7 @@ export function removePath(object, path) {
   if (segments.at(-1) !== "canApprove") return false;
   return delete current.canApprove;
 }
-
+// Let the policy decision reflect the subject’s approval flag.
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);

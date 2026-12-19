@@ -26,6 +26,7 @@ test("comparison sets contain only intended deletions and stay separate", () => 
       Boolean(packageFixtures[fixtureId]?.focusedDeletion),
     ),
   );
+  // Each case ID should belong to exactly one evaluation group.
   const ids = [
     ...Object.keys(fixtures),
     ...Object.keys(falsePositiveFixtures),
@@ -35,6 +36,7 @@ test("comparison sets contain only intended deletions and stay separate", () => 
 });
 
 test("fixture folders contain exactly the active cases for each type", () => {
+  // Compare the files on disk with the entries that actually run.
   for (const [folder, catalog] of [
     ["intended-deletion", fixtures],
     ["false-positive", falsePositiveFixtures],

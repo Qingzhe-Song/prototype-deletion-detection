@@ -1,3 +1,4 @@
+// Record the target and expected decisions for each synthetic positive case.
 export const fixtures = {
   "security-delete": {
     module: "../../test/fixtures/intended-deletion/security-delete.js",
@@ -97,6 +98,7 @@ export const fixtures = {
   },
 };
 
+// Use a fixed order so repeated runs assign the same execution index to each input.
 export function focusedDeletionPaths(fixtureId) {
   const fixture = fixtures[fixtureId];
   if (!fixture) throw new Error(`Unknown controlled fixture: ${fixtureId}`);
@@ -117,6 +119,7 @@ export function focusedDeletionPaths(fixtureId) {
   ];
 }
 
+// These controls exercise operations that leave the monitored prototype intact.
 export const falsePositiveFixtures = {
   "safe-delete": {
     module: "../../test/fixtures/false-positive/safe-delete.js",
@@ -161,6 +164,7 @@ export const falsePositiveFixtures = {
   },
 };
 
+// The assignment comparison has its own positive control.
 export const assignmentControl = {
   "assignment-positive": {
     module: "../../test/fixtures/control/assignment-positive.js",

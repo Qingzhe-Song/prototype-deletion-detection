@@ -23,6 +23,7 @@ export function evaluateDiscoveredControlled(
     throw new Error(`Unknown controlled fixture: ${fixtureId}`);
   if (!Array.isArray(analysis.candidates))
     throw new Error("Controlled CodeQL analysis is missing candidates");
+  // Resolve the original fixture while matching the staged filename in SARIF.
   const sourceFile = `${fixtureId}.js`;
   const source = readFileSync(
     fileURLToPath(new URL(specification.module, import.meta.url)),
@@ -32,6 +33,7 @@ export function evaluateDiscoveredControlled(
   const fileCandidates = analysis.candidates.filter(
     (item) => path.posix.basename(item.file) === sourceFile,
   );
+  // The expected operation needs its own finding even if the file has other results.
   const candidate = fileCandidates.find((item) => item.line === line);
   const base = {
     fixtureId,
@@ -43,6 +45,7 @@ export function evaluateDiscoveredControlled(
     expectedDecision: specification.focusedDecision,
     fileCandidates,
   };
+  // Return the static evidence when the runtime check is skipped.
   if (!candidate) {
     return {
       ...base,
@@ -55,6 +58,7 @@ export function evaluateDiscoveredControlled(
     specification.focusedPath ?? `__proto__.${specification.target}`;
   const run = runner(fixtureId, inputPath);
   const detection = detectChange(run, "deletion");
+  // Compare the observed state and decision with the fixture expectations.
   const impact = checkImpact(run, detection);
   return {
     ...base,
@@ -90,6 +94,7 @@ export function evaluateDiscoveredLodash(
       `No CodeQL-guided Lodash adapter for fixture: ${fixtureId}`,
     );
   }
+  // Keep static and runtime results tied to the same installed version.
   if (analysis.packageVersion !== specification.packageVersion) {
     throw new Error(
       `Discovery adapter requires lodash ${specification.packageVersion}, got ${analysis.packageVersion}`,
@@ -106,6 +111,7 @@ export function evaluateDiscoveredLodash(
       item.file === supportedAdapter.sourceFile &&
       item.functionName === supportedAdapter.internalFunction,
   );
+  // Preserve the static findings outside the selected fixture in the report.
   const base = {
     ...analysis,
     query: "codeql/DeletionCandidate.ql",
@@ -114,6 +120,7 @@ export function evaluateDiscoveredLodash(
       (item) => item !== candidate,
     ),
   };
+  // An analysis can complete successfully without a fixture match.
   if (!candidate) {
     return {
       ...base,
@@ -125,6 +132,7 @@ export function evaluateDiscoveredLodash(
   const path = specification.focusedPath;
   const run = runner(supportedAdapter.fixtureId, path);
   const detection = detectChange(run, "deletion");
+  // The runtime report records any operation error along with the observations.
   const impact = checkImpact(run, detection);
   return {
     ...base,

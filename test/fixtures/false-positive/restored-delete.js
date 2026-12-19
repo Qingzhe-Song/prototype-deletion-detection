@@ -9,7 +9,7 @@ export function removeThenRestore(object, path) {
   Object.defineProperty(current, key, descriptor);
   return true;
 }
-
+// Measure final property names to confirm that restoration cancels the net change.
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);

@@ -30,6 +30,68 @@
           "matchedHtml": "<h3>Contact Form</h3>"
         }
       ],
+      "behaviorChecks": [
+        {
+          "subject": "/",
+          "baseline": {
+            "method": "GET",
+            "path": "/",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "matchedHtml": "<h1>Hackathon Starter</h1>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/login",
+          "baseline": {
+            "method": "GET",
+            "path": "/login",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/login",
+            "status": 200,
+            "matchedHtml": "<h3>Sign in</h3>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/signup",
+          "baseline": {
+            "method": "GET",
+            "path": "/signup",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/signup",
+            "status": 200,
+            "matchedHtml": "<h3>Sign up</h3>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/contact",
+          "baseline": {
+            "method": "GET",
+            "path": "/contact",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/contact",
+            "status": 200,
+            "matchedHtml": "<h3>Contact Form</h3>"
+          },
+          "changed": true
+        }
+      ],
       "workloadRemovals": {
         "Object.prototype": [],
         "Array.prototype": [],
@@ -43,7 +105,8 @@
       "summary": {
         "tested": 20,
         "detected": 20,
-        "missed": 0
+        "missed": 0,
+        "changedBehavior": 4
       },
       "deletionCases": [
         {
@@ -525,6 +588,56 @@
           }
         ]
       },
+      "behaviorChecks": [
+        {
+          "subject": "index.html",
+          "baseline": {
+            "path": "public/index.html",
+            "output": "<p>Access denied by test policy.</p>"
+          },
+          "seeded": {
+            "path": "public/index.html",
+            "output": "<p>Benchmark page index.html.</p>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "about.html",
+          "baseline": {
+            "path": "public/about.html",
+            "output": "<p>Access denied by test policy.</p>"
+          },
+          "seeded": {
+            "path": "public/about.html",
+            "output": "<p>Benchmark page about.html.</p>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "guide.html",
+          "baseline": {
+            "path": "public/guide.html",
+            "output": "<p>Access denied by test policy.</p>"
+          },
+          "seeded": {
+            "path": "public/guide.html",
+            "output": "<p>Benchmark page guide.html.</p>"
+          },
+          "changed": true
+        },
+        {
+          "subject": "contact.html",
+          "baseline": {
+            "path": "public/contact.html",
+            "output": "<p>Access denied by test policy.</p>"
+          },
+          "seeded": {
+            "path": "public/contact.html",
+            "output": "<p>Benchmark page contact.html.</p>"
+          },
+          "changed": true
+        }
+      ],
       "workloadRemovals": {
         "Object.prototype": [],
         "Array.prototype": [],
@@ -538,7 +651,8 @@
       "summary": {
         "tested": 20,
         "detected": 20,
-        "missed": 0
+        "missed": 0,
+        "changedBehavior": 4
       },
       "deletionCases": [
         {
@@ -1025,6 +1139,68 @@
           "verifiedField": "configurations"
         }
       ],
+      "behaviorChecks": [
+        {
+          "subject": "/api/info",
+          "baseline": {
+            "method": "GET",
+            "path": "/api/info",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/api/info",
+            "status": 200,
+            "verifiedField": "version"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "baseline": {
+            "method": "GET",
+            "path": "/api/v1/settings.public",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/api/v1/settings.public",
+            "status": 200,
+            "verifiedField": "settings"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "baseline": {
+            "method": "GET",
+            "path": "/api/v1/settings.oauth",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/api/v1/settings.oauth",
+            "status": 200,
+            "verifiedField": "services"
+          },
+          "changed": true
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "baseline": {
+            "method": "GET",
+            "path": "/api/v1/service.configurations",
+            "status": 403
+          },
+          "seeded": {
+            "method": "GET",
+            "path": "/api/v1/service.configurations",
+            "status": 200,
+            "verifiedField": "configurations"
+          },
+          "changed": true
+        }
+      ],
       "workloadRemovals": {
         "Object.prototype": [],
         "Array.prototype": [],
@@ -1038,7 +1214,8 @@
       "summary": {
         "tested": 20,
         "detected": 20,
-        "missed": 0
+        "missed": 0,
+        "changedBehavior": 4
       },
       "deletionCases": [
         {

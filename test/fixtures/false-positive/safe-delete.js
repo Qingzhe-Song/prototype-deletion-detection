@@ -8,7 +8,7 @@ export function removeOwnPath(object, path) {
   if (!Object.hasOwn(current, segments.at(-1))) return false;
   return delete current[segments.at(-1)];
 }
-
+// Put the flag on the prototype so the own-property guard has something to protect.
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);

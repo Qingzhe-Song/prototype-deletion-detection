@@ -60,7 +60,7 @@ We selected **Hackathon Starter**, an Express web application, **Hexo**, a stati
 
 Each application ran twice on the same four routes or pages. The baseline run left the test markers in place. In the seeded run, the harness removed a marker from its own prototype at each of **five checkpoints per route or page**, giving **20 known deletions per application**. Each case had a fresh test-owned prototype. The five patterns included dot and computed deletion, `Reflect.deleteProperty` on a class prototype, a numeric key on an array subclass, and a non-enumerable property on a function object's prototype.
 
-For the HTTP applications, the checkpoints were before and after request dispatch, before headers, before response end, and when the response finished. For Hexo, they were before and after source processing, before and after page rendering, and when Hexo registered the output route. The harness verified that each checkpoint ran in both processes, that each seeded property was removed and stayed absent, and that the two workloads produced equivalent verified outputs. The runtime detector then compared the matched before-and-after snapshots for each case.
+For the HTTP applications, the checkpoints were before and after request dispatch, before headers, before response end, and when the response finished. For Hexo, they were before and after source processing, before and after page rendering, and when Hexo registered the output route. The harness verified that each checkpoint ran in both processes and that each seeded property was removed and stayed absent. A test policy read the property at the first checkpoint for each route or page. With the property present, the HTTP routes returned 403 with an access denied message and Hexo generated an access denied page. After deletion, the HTTP routes returned 200 with their normal responses and Hexo generated its normal page. The runtime detector compared the matched before-and-after snapshots for each case.
 
 | Application (revision)        | Workloads                                                                | Node.js | Ordinary-run built-in removals | Seeded deletions detected |
 | ----------------------------- | ------------------------------------------------------------------------ | ------- | -----------------------------: | ------------------------: |
@@ -68,7 +68,7 @@ For the HTTP applications, the checkpoints were before and after request dispatc
 | Hexo (`0c6380c`)              | Generate and verify four HTML pages                                      | 24.11.0 |                              0 |                     20/20 |
 | Rocket.Chat (`404cfff`)       | Server info, public settings, OAuth settings, and service configurations | 14.19.3 |                              0 |                     20/20 |
 
-The detector caught **60/60** seeded deletions. The matched baselines produced zero findings on the test-owned prototypes and zero lasting removals on `Object.prototype`, `Array.prototype`, and `Function.prototype`. Full revisions, workload evidence, reported properties, and per-case snapshots are in [real-apps.json](results/real-apps.json).
+The detector caught **60/60** seeded deletions, and the test policy produced **12/12** changed route statuses or generated pages. The matched baselines produced zero findings on the test-owned prototypes and zero lasting removals on `Object.prototype`, `Array.prototype`, and `Function.prototype`. The policy was added by the harness, so these changes demonstrate a possible consequence during real application work rather than a native vulnerability in the applications. Full revisions, workload evidence, reported properties, and per-case snapshots are in [real-apps.json](results/real-apps.json).
 
 The [application benchmark setup](README.md#application-benchmarks) covers the runtime dependencies and reproduction commands for both workflows.
 
@@ -85,7 +85,7 @@ The runtime harness used that match to select which test deletion functions to e
 | Rocket.Chat       |                      20 |                20 |                        20 |                  20 |
 | **Total**         |                  **60** |            **60** |                    **60** |              **60** |
 
-The case-level results include the seeded source locations, the reports matched by CodeQL, and the runtime confirmation for each case. [real-apps-codeql.json](results/real-apps-codeql.json)
+The case-level results include the seeded source locations, the reports matched by CodeQL, the runtime confirmation for each case, and the changed test policy outputs. [real-apps-codeql.json](results/real-apps-codeql.json)
 
 ## Reproduce and limits
 

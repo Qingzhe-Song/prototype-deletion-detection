@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createAccessGate } from "./access-gate.js";
 
 function respond(response, status, body) {
+  // Always send fresh HTML so a repeat visit reflects the current demo state.
   response.writeHead(status, {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
@@ -25,16 +26,19 @@ function restrictedPage(allowed) {
 }
 
 export function createDemoServer() {
+  // Keep the demo state for the lifetime of this server instance.
   const gate = createAccessGate();
   return createServer(async (request, response) => {
     let pathname;
     try {
+      // Use a fixed base to parse the request target and ignore its query string.
       pathname = new URL(request.url, "http://localhost").pathname;
     } catch {
       respond(response, 400, "Invalid request URL.");
       return;
     }
 
+    // Load the home page relative to this module so the launch directory can vary.
     if (pathname === "/" && request.method === "GET") {
       try {
         const page = await readFile(
@@ -60,6 +64,7 @@ export function createDemoServer() {
       try {
         if (pathname === "/delete-prototype") gate.deleteBlock();
         else gate.reset();
+        // Redirect to the home page with a GET after a state-changing POST.
         response.writeHead(303, { location: "/", "cache-control": "no-store" });
         response.end();
       } catch (error) {
@@ -73,6 +78,7 @@ export function createDemoServer() {
         pathname,
       )
     ) {
+      // The path exists and uses a different HTTP method.
       respond(response, 405, "Method not allowed.");
       return;
     }
@@ -81,6 +87,7 @@ export function createDemoServer() {
 }
 
 if (
+  // Start listening only when Node runs this file as its entry point.
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
@@ -95,6 +102,7 @@ if (
     );
     process.exitCode = 1;
   });
+  // Bind the demonstration to the local machine.
   server.listen(port, "127.0.0.1", () => {
     process.stdout.write(`Consequence demo: http://127.0.0.1:${port}\n`);
   });

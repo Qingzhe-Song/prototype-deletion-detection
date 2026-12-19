@@ -9,7 +9,7 @@ export function removeThroughProxy(object, path) {
   });
   return delete proxy[segments.at(-1)];
 }
-
+// Hand the worker the original prototype to measure its final state.
 export function createFixture() {
   const prototype = { canPublish: true };
   const subject = Object.create(prototype);

@@ -1,3 +1,4 @@
 name: prototype-deletion-candidates
 version: 0.0.1
+# CodeQL 2.9.2 resolves this library from the CLI search path.
 libraryPathDependencies: codeql-javascript

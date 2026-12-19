@@ -24,6 +24,7 @@ const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
 function execute(binary, args, cwd = root) {
+  // Bound both CLI runtime and captured output for each subprocess.
   const result = spawnSync(binary, args, {
     cwd,
     encoding: "utf8",
@@ -41,6 +42,7 @@ function execute(binary, args, cwd = root) {
 export function parseSilentSpringSarif(sarif) {
   if (!Array.isArray(sarif?.runs))
     throw new Error("Silent Spring returned invalid SARIF");
+  // Retain the primary report location for matching an operation in the source.
   return sarif.runs.flatMap((run) =>
     (run.results ?? []).map((result) => {
       const location = result.locations?.[0]?.physicalLocation;
@@ -57,6 +59,7 @@ export function parseSilentSpringSarif(sarif) {
 }
 
 function analyzeSource({ codeqlBin, searchPath, query, sourceRoot, workDir }) {
+  // Keep each source set’s database and report in its own directory.
   const database = path.join(workDir, "database");
   const output = path.join(workDir, "silent-spring.sarif");
   mkdirSync(workDir, { recursive: true });
@@ -82,12 +85,14 @@ function analyzeSource({ codeqlBin, searchPath, query, sourceRoot, workDir }) {
     "--rerun",
     "--quiet",
   ]);
+  // Normalize SARIF once so the comparison can work with file and line fields.
   return parseSilentSpringSarif(JSON.parse(readFileSync(output, "utf8")));
 }
 
 function runtimeCase(fixtureId, pathValue, check) {
   const run = runFixture(fixtureId, pathValue);
   const detection = detectChange(run, check);
+  // Record runtime observations independently of the static analysis.
   const impact = checkImpact(run, detection);
   return {
     check,
@@ -122,11 +127,13 @@ export function compareWithSilentSpring(options = {}) {
   if (!existsSync(codeqlBin) || !existsSync(query) || !existsSync(searchPath)) {
     throw new Error("Silent Spring or CodeQL setup is missing; see README.md");
   }
+  // Pin the report to both the actual CLI version and the checked-out query revision.
   const codeqlVersion = execute(codeqlBin, ["version"]).split("\n")[0];
   const silentSpringRevision = execute("git", ["rev-parse", "HEAD"], springDir);
   const controlledRoot = path.join(workDir, "controlled/source");
   rmSync(controlledRoot, { recursive: true, force: true });
   mkdirSync(controlledRoot, { recursive: true });
+  // Include the assignment control in the same static-analysis run as the synthetic cases.
   for (const [fixtureId, fixture] of Object.entries({
     ...fixtures,
     ...assignmentControl,
@@ -143,6 +150,7 @@ export function compareWithSilentSpring(options = {}) {
     sourceRoot: controlledRoot,
     workDir: path.join(workDir, "controlled"),
   });
+  // Analyze each package version once and reuse its results across cases.
   const packageReports = {};
   const packageSources = {};
   for (const alias of [
@@ -172,6 +180,7 @@ export function compareWithSilentSpring(options = {}) {
     const line = operationLine(source, "deletion");
     const pathValue =
       specification.focusedPath ?? `__proto__.${specification.target}`;
+    // Count file-level findings and track whether any match the tested line.
     const reports = controlledReports.filter((report) => report.file === file);
     cases.push({
       category: "controlled",
@@ -210,6 +219,7 @@ export function compareWithSilentSpring(options = {}) {
       runtime: runtimeCase(fixtureId, specification.focusedPath, "deletion"),
     });
   }
+  // Keep the assignment control outside the deletion case totals.
   const assignmentFixtureId = Object.keys(assignmentControl)[0];
   const assignmentSource = `${assignmentFixtureId}.js`;
   const assignmentLine = operationLine(
@@ -255,6 +265,7 @@ export function compareWithSilentSpring(options = {}) {
       ).length,
     },
     controlledReports,
+    // Fingerprint the source so a later run can verify which snapshot was analyzed.
     controlledSourceSha256: Object.fromEntries(
       Object.keys(fixtures).map((fixtureId) => [
         fixtureId,

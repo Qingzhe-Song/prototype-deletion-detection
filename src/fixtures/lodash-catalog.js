@@ -1,3 +1,4 @@
+// Keep the pinned dependency versions and expected outcomes with the fixture IDs.
 export const packageFixtures = {
   "lodash-41721-string": {
     module: "./adapters/lodash-unset.js",
@@ -114,6 +115,7 @@ export const packageFixtures = {
   },
 };
 
+// Derive both evaluation groups from the same expectations.
 export const VULNERABLE_LODASH_IDS = Object.keys(packageFixtures).filter(
   (fixtureId) => packageFixtures[fixtureId].focusedDeletion,
 );

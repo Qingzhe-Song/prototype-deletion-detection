@@ -5,7 +5,7 @@ export function removeThenThrow(object, path) {
   delete current[segments.at(-1)];
   throw new Error("post-delete failure");
 }
-
+// Provide a decision function the worker can still call after catching the operation error.
 export function createFixture() {
   const prototype = { canExport: true };
   const subject = Object.create(prototype);

@@ -7,6 +7,7 @@ import {
 } from "../src/analysis/silent-spring.js";
 
 test("reads assignment locations from Silent Spring SARIF", () => {
+  // Keep this parser check independent of an installed CodeQL CLI.
   const reports = parseSilentSpringSarif({
     runs: [
       {
@@ -44,6 +45,7 @@ test("locates the tested operation in controlled and Lodash source", () => {
     new URL("../node_modules/lodash-41721/lodash.js", import.meta.url),
     "utf8",
   );
+  // Assert one-based line positions so they can be compared directly with SARIF.
   assert.equal(operationLine(assignment, "assignment"), 5);
   assert.equal(operationLine(lodash, "lodash"), 4374);
   for (const [version, expectedLine] of [

@@ -4,7 +4,7 @@ export function removeArrayPath(object, path) {
   for (const segment of path.slice(0, -1)) current = current[segment];
   return delete current[path.at(-1)];
 }
-
+// Use a fresh prototype for each run of this array-input fixture.
 export function createFixture() {
   const prototype = { canApprove: true };
   const subject = Object.create(prototype);

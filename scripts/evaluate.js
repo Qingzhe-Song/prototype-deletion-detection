@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { evaluate } from "../src/evaluation/abc.js";
 
 const results = evaluate();
+// Write the full experiment before printing one summary line per configuration.
 await mkdir("results", { recursive: true });
 await writeFile(
   "results/evaluation.json",

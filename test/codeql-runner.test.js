@@ -6,6 +6,7 @@ import {
 } from "../src/analysis/codeql-runner.js";
 
 test("parses function and source location from CodeQL SARIF", () => {
+  // Use a representative nested SARIF location without starting the CLI.
   const results = parseCandidateSarif({
     runs: [
       {
@@ -42,6 +43,7 @@ test("rejects incomplete CodeQL results and missing setup", () => {
     /missing a function name/,
   );
   assert.throws(
+    // Force a missing CLI path so the assertion is independent of local setup.
     () => findLodashCandidates({ codeqlBin: "/missing/codeql" }),
     /CodeQL CLI not found/,
   );

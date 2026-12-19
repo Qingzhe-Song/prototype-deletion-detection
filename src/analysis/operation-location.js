@@ -1,4 +1,5 @@
 export function operationLine(source, kind) {
+  // These fixtures use text markers so analysis can report their source line.
   const lines = source.split("\n");
   const first =
     kind === "lodash"
@@ -8,6 +9,7 @@ export function operationLine(source, kind) {
     kind === "assignment"
       ? /current\[segments\.at\(-1\)\]\s*=/
       : /\bdelete\b|Reflect\.deleteProperty\(/;
+  // Bound the library lookup to the expected function body.
   const nextFunction =
     kind === "lodash"
       ? lines.findIndex(
@@ -19,5 +21,6 @@ export function operationLine(source, kind) {
     .findIndex((line) => marker.test(line));
   if (first < 0 || relative < 0)
     throw new Error(`Could not locate ${kind} operation in analyzed source`);
+  // Convert the zero-based offset to the one-based line used by SARIF.
   return first + relative + 1;
 }
