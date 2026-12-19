@@ -16,11 +16,11 @@ import { fixtures } from "../fixtures/catalog.js";
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
-function execute(binary, args) {
+function execute(binary, args, timeout = 120_000) {
   const result = spawnSync(binary, args, {
     cwd: root,
     encoding: "utf8",
-    timeout: 120_000,
+    timeout,
     maxBuffer: 20 * 1024 * 1024,
   });
   if (result.error || result.status !== 0) {
@@ -55,6 +55,57 @@ export function parseCandidateSarif(sarif) {
       };
     }),
   );
+}
+
+export function analyzeDeletionSource(source, workDir) {
+  const codeqlBin =
+    process.env.CODEQL_BIN ?? path.join(root, ".work/codeql/codeql");
+  const searchPath =
+    process.env.CODEQL_SEARCH_PATH ??
+    path.join(root, ".work/silent-spring/codeql/ql");
+  if (!existsSync(codeqlBin) || !existsSync(searchPath)) {
+    throw new Error(
+      "CodeQL CLI or JavaScript libraries are missing; see README setup",
+    );
+  }
+  mkdirSync(workDir, { recursive: true });
+  const database = path.join(workDir, "database");
+  const output = path.join(workDir, "candidates.sarif");
+  const query = path.join(root, "codeql/DeletionCandidate.ql");
+  execute(
+    codeqlBin,
+    [
+      "database",
+      "create",
+      database,
+      "--language=javascript",
+      `--source-root=${source}`,
+      "--overwrite",
+      "--threads=2",
+      "--ram=4096",
+    ],
+    300_000,
+  );
+  execute(
+    codeqlBin,
+    [
+      "database",
+      "analyze",
+      database,
+      query,
+      `--search-path=${searchPath}`,
+      "--format=sarif-latest",
+      `--output=${output}`,
+      "--threads=2",
+      "--ram=4096",
+      "--rerun",
+    ],
+    300_000,
+  );
+  return {
+    codeqlVersion: execute(codeqlBin, ["version"]).split("\n")[0],
+    sarif: JSON.parse(readFileSync(output, "utf8")),
+  };
 }
 
 export function findLodashCandidates(options = {}) {

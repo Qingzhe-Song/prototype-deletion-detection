@@ -45,8 +45,9 @@ git -C .work/silent-spring checkout a48fcff103db2610555f31b5311e2bd74c5adb40
 git -C .work/silent-spring submodule update --init codeql/ql
 curl -L --fail https://github.com/github/codeql-cli-binaries/releases/download/v2.9.2/codeql-linux64.zip -o .work/codeql-linux64.zip
 unzip -q .work/codeql-linux64.zip -d .work
+printf '%s\n' '{"type":"commonjs"}' > .work/codeql/package.json
 npm run evaluate:discovery
 npm run evaluate:silent-spring
 ```
 
-The scripts write `results/discovery.json` (ten controlled and four vulnerable Lodash CodeQL-guided cases) and `results/silent-spring-expanded.json` (the same ten controlled and four Lodash cases, plus a separate assignment positive control). Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere.
+The `package.json` gives CodeQL 2.9.2's TypeScript extractor a CommonJS module boundary inside this repository. The scripts write `results/discovery.json` (ten controlled and four vulnerable Lodash CodeQL-guided cases) and `results/silent-spring-expanded.json` (the same ten controlled and four Lodash cases, plus a separate assignment positive control). Generated databases and downloaded tools stay in ignored `.work/`. Set `CODEQL_BIN` and `CODEQL_SEARCH_PATH` if the CLI or JavaScript libraries are installed elsewhere.

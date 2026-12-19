@@ -1,0 +1,1499 @@
+{
+  "cases": [
+    {
+      "project": "hackathon-starter",
+      "revision": "53e1ead2b52af28b385ee5ae2b144bca0fd80732",
+      "node": "v14.19.3",
+      "evidence": [
+        {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "matchedHtml": "<h1>Hackathon Starter</h1>"
+        },
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200,
+          "matchedHtml": "<h3>Sign in</h3>"
+        },
+        {
+          "method": "GET",
+          "path": "/signup",
+          "status": 200,
+          "matchedHtml": "<h3>Sign up</h3>"
+        },
+        {
+          "method": "GET",
+          "path": "/contact",
+          "status": 200,
+          "matchedHtml": "<h3>Contact Form</h3>"
+        }
+      ],
+      "workloadRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "seededRunBuiltinRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "summary": {
+        "tested": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      "deletionCases": [
+        {
+          "subject": "/",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/login",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/login",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/login",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/login",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/login",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/signup",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/signup",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/signup",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/signup",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/signup",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/contact",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/contact",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/contact",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/contact",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/contact",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "project": "hexo",
+      "revision": "0c6380caa768f892e02372c553266871a296d774",
+      "node": "v24.11.0",
+      "evidence": {
+        "command": "hexo generate",
+        "generated": [
+          {
+            "path": "public/index.html",
+            "output": "<p>Benchmark page index.html.</p>"
+          },
+          {
+            "path": "public/about.html",
+            "output": "<p>Benchmark page about.html.</p>"
+          },
+          {
+            "path": "public/guide.html",
+            "output": "<p>Benchmark page guide.html.</p>"
+          },
+          {
+            "path": "public/contact.html",
+            "output": "<p>Benchmark page contact.html.</p>"
+          }
+        ]
+      },
+      "workloadRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "seededRunBuiltinRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "summary": {
+        "tested": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      "deletionCases": [
+        {
+          "subject": "index.html",
+          "phase": "before-source-processing",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "index.html",
+          "phase": "after-source-processing",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "index.html",
+          "phase": "before-page-render",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "index.html",
+          "phase": "after-page-render",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "index.html",
+          "phase": "output-route-updated",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "about.html",
+          "phase": "before-source-processing",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "about.html",
+          "phase": "after-source-processing",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "about.html",
+          "phase": "before-page-render",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "about.html",
+          "phase": "after-page-render",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "about.html",
+          "phase": "output-route-updated",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "guide.html",
+          "phase": "before-source-processing",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "guide.html",
+          "phase": "after-source-processing",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "guide.html",
+          "phase": "before-page-render",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "guide.html",
+          "phase": "after-page-render",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "guide.html",
+          "phase": "output-route-updated",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "contact.html",
+          "phase": "before-source-processing",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "contact.html",
+          "phase": "after-source-processing",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "contact.html",
+          "phase": "before-page-render",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "contact.html",
+          "phase": "after-page-render",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "contact.html",
+          "phase": "output-route-updated",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "project": "rocket-chat",
+      "revision": "404cfffe3fcee219579efce47ee0cab114162c69",
+      "node": "v14.19.3",
+      "evidence": [
+        {
+          "method": "GET",
+          "path": "/api/info",
+          "status": 200,
+          "verifiedField": "version"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/settings.public",
+          "status": 200,
+          "verifiedField": "settings"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/settings.oauth",
+          "status": 200,
+          "verifiedField": "services"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/service.configurations",
+          "status": 200,
+          "verifiedField": "configurations"
+        }
+      ],
+      "workloadRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "seededRunBuiltinRemovals": {
+        "Object.prototype": [],
+        "Array.prototype": [],
+        "Function.prototype": []
+      },
+      "summary": {
+        "tested": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      "deletionCases": [
+        {
+          "subject": "/api/info",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/info",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/info",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/info",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/info",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/settings.public",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/settings.oauth",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "phase": "before-request-dispatch",
+          "style": "dot deletion on an object prototype",
+          "property": "marker",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "marker"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "marker"
+            ],
+            "baselineAfter": [
+              "marker"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "phase": "after-request-dispatch",
+          "style": "computed deletion on a null-parent prototype",
+          "property": "hiddenKey",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "hiddenKey"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "hiddenKey"
+            ],
+            "baselineAfter": [
+              "hiddenKey"
+            ],
+            "seededAfter": []
+          }
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "phase": "before-response-headers",
+          "style": "Reflect deletion on a class prototype",
+          "property": "method",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "method"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "constructor",
+              "method"
+            ],
+            "baselineAfter": [
+              "constructor",
+              "method"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "phase": "before-response-end",
+          "style": "indexed deletion on an array subclass prototype",
+          "property": "2",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "2"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "2",
+              "constructor"
+            ],
+            "baselineAfter": [
+              "2",
+              "constructor"
+            ],
+            "seededAfter": [
+              "constructor"
+            ]
+          }
+        },
+        {
+          "subject": "/api/v1/service.configurations",
+          "phase": "response-finished",
+          "style": "Reflect deletion on a function object's private prototype",
+          "property": "nonEnumerable",
+          "expectedDeletion": true,
+          "detected": true,
+          "reportedRemovals": [
+            "nonEnumerable"
+          ],
+          "baselineRemovals": [],
+          "snapshots": {
+            "before": [
+              "nonEnumerable"
+            ],
+            "baselineAfter": [
+              "nonEnumerable"
+            ],
+            "seededAfter": []
+          }
+        }
+      ]
+    }
+  ]
+}
