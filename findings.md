@@ -1,6 +1,6 @@
 # Findings
 
-Measured with Node.js **v24.12.0**, CodeQL CLI **2.9.2**, and Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40`. [README.md](README.md) has setup commands. The generated case-level results are in [results/](results/).
+The controlled and package experiments used Node.js **24.12.0**. The application workloads used the Node.js versions listed in their results table below. Static analysis used CodeQL CLI **2.9.2** and the JavaScript query libraries pinned by Silent Spring revision `a48fcff103db2610555f31b5311e2bd74c5adb40`. [Setup and run](README.md#setup-and-run) · [Case-level results](results/)
 
 ## What is counted
 
@@ -44,19 +44,19 @@ The five controlled functions cover an own-property guard, deletion from a copy,
 
 ## Supporting configuration experiment
 
-The [proposal paper](proposal/proposal_paper.pdf) and [presentation](proposal/proposal_presentation.pdf) define **Injection-oriented inputs, addition check (A)**, **Injection-oriented inputs, deletion check (B)**, and **Deletion-focused inputs, deletion check (C)**. Comparing A with B measures the effect of changing the check; comparing B with C measures the effect of changing the inputs. This supporting experiment uses the ten controlled deletion functions above.
+This experiment uses the ten controlled deletion functions above. **A** uses fixed paths with property names chosen for an addition test and checks for newly present prototype properties. **B** uses the same paths and checks for deleted properties. **C** keeps the deletion check and uses paths aimed at existing properties on the test prototypes. Comparing A with B isolates the check. Comparing B with C isolates the input selection.
 
-| Configuration                                 | Test executions | Deletion findings |
-| --------------------------------------------- | --------------: | ----------------: |
-| Injection-oriented inputs, addition check (A) |              40 |                 0 |
-| Injection-oriented inputs, deletion check (B) |              40 |                 0 |
-| Deletion-focused inputs, deletion check (C)   |              40 |                40 |
+| Configuration                                 | Test executions | Findings for configured check |
+| --------------------------------------------- | --------------: | ----------------------------: |
+| Injection-oriented inputs, addition check (A) |              40 |                             0 |
+| Injection-oriented inputs, deletion check (B) |              40 |                             0 |
+| Deletion-focused inputs, deletion check (C)   |              40 |                            40 |
 
-Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **All 40 C paths target an existing prototype property and produced a deletion finding.** The four paths for each function are distinct routes to the same target property, including four array paths for the array-only function; the 40 findings are executions, not 40 distinct bugs. The addition check in A found no additions in this deletion-only set; the assignment positive control is evaluated separately. Per-input observations, including the instructor and TA's requested security-decision checks, remain in [evaluation.json](results/evaluation.json).
+Each configuration used four paths per function, the same five-second timeout, and a fixed order with no random seed. An execution is one path on one function with a fresh control and treated process. **All 40 C executions produced a deletion finding.** The four paths for each function reach the same target property. The array-only function uses four array paths. The per-input records include the observed changes to the prototype and to the fixture's security decision. [evaluation.json](results/evaluation.json)
 
 ## Runtime evaluation on three Silent Spring applications
 
-We selected **Hackathon Starter**, an Express web application, **Hexo**, a static site generator, and **Rocket.Chat**, a Meteor messaging application. All three are listed in Silent Spring's `benchmark-popular-apps`, and we checked out the exact benchmark revisions. Each workload used the application's own entry point and ran in a fresh process. [Silent Spring, §6.3 and Table 2](https://www.usenix.org/system/files/usenixsecurity23-shcherbakov.pdf#page=12) · [Artifact appendix](https://www.usenix.org/system/files/usenixsecurity23-appendix-shcherbakov.pdf#page=2)
+We selected **Hackathon Starter**, an Express web application, **Hexo**, a static site generator, and **Rocket.Chat**, a Meteor messaging application. All three are listed in Silent Spring's `benchmark-popular-apps`, and we checked out the exact benchmark revisions. Each workload used the application's own entry point and ran in a fresh process. [Silent Spring benchmark artifact](https://github.com/KTH-LangSec/silent-spring/blob/a48fcff103db2610555f31b5311e2bd74c5adb40/.gitmodules)
 
 Each application ran twice on the same four routes or pages. The baseline run left the test markers in place. In the seeded run, the harness removed a marker from its own prototype at each of **five checkpoints per route or page**, giving **20 known deletions per application**. Each case had a fresh test-owned prototype. The five patterns included dot and computed deletion, `Reflect.deleteProperty` on a class prototype, a numeric key on an array subclass, and a non-enumerable property on a function object's prototype.
 
@@ -70,12 +70,7 @@ For the HTTP applications, the checkpoints were before and after request dispatc
 
 The detector caught **60/60** seeded deletions. The matched baselines produced zero findings on the test-owned prototypes and zero lasting removals on `Object.prototype`, `Array.prototype`, and `Function.prototype`. Full revisions, workload evidence, reported properties, and per-case snapshots are in [real-apps.json](results/real-apps.json).
 
-To reproduce on Linux x86-64 with Node.js 24, run the following commands. Setup installs Node.js 14.19.3 for the historical Hackathon Starter and Rocket.Chat revisions, and Meteor 2.7.3 to build Rocket.Chat. The two web applications use a temporary local MongoDB instance.
-
-```sh
-bash scripts/setup-real-apps.sh
-node scripts/evaluate-real-apps.js
-```
+The [application benchmark setup](README.md#application-benchmarks) covers the runtime dependencies and reproduction commands for both workflows.
 
 ## CodeQL-guided runtime evaluation on the same applications
 
@@ -90,10 +85,10 @@ The runtime harness used that match to select which test deletion functions to e
 | Rocket.Chat       |                      20 |                20 |                        20 |                  20 |
 | **Total**         |                  **60** |            **60** |                    **60** |              **60** |
 
-With the runtime setup above and the [CodeQL and Silent Spring setup](README.md#codeql-and-silent-spring-setup) in place, run `node scripts/evaluate-real-apps.js --codeql-guided`. The workflow records source locations and runtime results in [real-apps-codeql.json](results/real-apps-codeql.json).
+The case-level results include the seeded source locations, the reports matched by CodeQL, and the runtime confirmation for each case. [real-apps-codeql.json](results/real-apps-codeql.json)
 
 ## Reproduce and limits
 
-Run `npm ci`, `npm test`, `npm run evaluate:controlled`, `npm run evaluate:false-positives`, `npm run evaluate:lodash`, `npm run evaluate:lodash-controls`, `npm run evaluate:demo`, and `npm run evaluate`. After the CodeQL and Silent Spring setup in [README.md](README.md), run `npm run evaluate:discovery` and `npm run evaluate:silent-spring`. The measured project passed **30/30 automated tests**, ESLint, and Prettier. All external analyses completed without setup failure.
+The README gives the installation and evaluation commands from a fresh checkout. The recorded experiment runs passed **30/30 automated tests**, along with ESLint and Prettier. [Setup and run](README.md#setup-and-run)
 
 These are predefined functions and paths, so the counts do not measure search across arbitrary packages. The candidate query is broad and does not prove caller control, the Lodash public-API mapping is manual, and runtime snapshots see only lasting changes to monitored prototypes. Future work could add caller-input tracing, automate API mapping, and test more packages and input paths.
