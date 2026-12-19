@@ -5,3 +5,6 @@ coverage/
 *.log
 .work/
 codeql/.cache/
+/final_paper
+/presentation
+/proposal
